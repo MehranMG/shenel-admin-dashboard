@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="کیت رابط کاربری - منوی کشویی (Dropdown): پایه، دکمه&zwnj;ی دوتکه، رنگ و اندازه، جهت&zwnj;ها، محتوای منو، فرم، منوی اقدامات و انتخاب&zwnj;گر با جستجو.">
+  <title>منوی کشویی | پنل مدیریت</title>
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <!-- theme first: applies light/dark before paint (no flash) -->
+  <script src="assets/js/theme.js"></script>
+
+  <!-- vendor (all local - works offline; see assets/vendor) -->
+  <link href="assets/vendor/vazirmatn/vazirmatn.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- template styles -->
+  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/components.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ============ سایدبار ============ -->
+  <aside class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="sidebar" aria-label="منوی اصلی">
+    <div class="offcanvas-header d-lg-none pb-0">
+      <button type="button" class="btn-close me-auto" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="بستن"></button>
+    </div>
+
+    <div class="sidebar-inner">
+      <div class="profile text-center">
+        <div class="avatar-ring mx-auto">
+          <img src="assets/img/avatar.jpg" alt="آواتار میا" class="avatar-img">
+        </div>
+        <h2 class="profile-hello">سلام، میا! <span aria-hidden="true">👋</span></h2>
+      </div>
+
+      <!-- منوی سایدبار -->
+      <nav class="side-nav">
+        <a href="index.html" class="side-link"><i class="bi bi-house-door-fill ic-green"></i><span>داشبورد</span></a>
+        <a href="#navUsers" class="side-link side-toggle" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="navUsers">
+          <i class="bi bi-people-fill ic-green"></i><span>کاربران</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </a>
+        <div class="collapse" id="navUsers">
+          <div class="side-sub">
+            <a href="users-list.html" class="side-sublink"><i class="bi bi-list-ul"></i><span>لیست کاربران</span></a>
+            <a href="profile.html" class="side-sublink"><i class="bi bi-person-circle"></i><span>پروفایل من</span></a>
+            <a href="user-details.html" class="side-sublink"><i class="bi bi-person-vcard"></i><span>جزئیات کاربر</span></a>
+          </div>
+        </div>
+        <a href="#navOrders" class="side-link side-toggle" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="navOrders">
+          <i class="bi bi-bag-check-fill ic-green"></i><span>سفارش&zwnj;ها</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </a>
+        <div class="collapse" id="navOrders">
+          <div class="side-sub">
+            <a href="orders.html" class="side-sublink"><i class="bi bi-list-check"></i><span>لیست سفارش&zwnj;ها</span></a>
+            <a href="invoice.html" class="side-sublink"><i class="bi bi-receipt"></i><span>فاکتور</span></a>
+          </div>
+        </div>
+        <a href="products.html" class="side-link"><i class="bi bi-box-seam-fill ic-green"></i><span>محصولات</span></a>
+        <a href="reports.html" class="side-link"><i class="bi bi-graph-up-arrow ic-green"></i><span>گزارش&zwnj;ها</span></a>
+        <a href="#navUiBasic" class="side-link side-toggle" data-bs-toggle="collapse" role="button" aria-expanded="true" aria-controls="navUiBasic">
+          <i class="bi bi-grid-1x2-fill ic-green"></i><span>رابط کاربری پایه</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </a>
+        <div class="collapse show" id="navUiBasic">
+          <div class="side-sub">
+            <a href="buttons.html" class="side-sublink"><i class="bi bi-ui-radios"></i><span>دکمه&zwnj;ها</span></a>
+            <a href="alerts.html" class="side-sublink"><i class="bi bi-exclamation-octagon-fill"></i><span>هشدارها</span></a>
+            <a href="toasts.html" class="side-sublink"><i class="bi bi-chat-left-dots-fill"></i><span>اعلان&zwnj;های موقت</span></a>
+            <a href="badges.html" class="side-sublink"><i class="bi bi-tags-fill"></i><span>نشان&zwnj;ها</span></a>
+            <a href="cards.html" class="side-sublink"><i class="bi bi-postcard-fill"></i><span>کارت&zwnj;ها</span></a>
+            <a href="tabs.html" class="side-sublink"><i class="bi bi-segmented-nav"></i><span>تب&zwnj;ها</span></a>
+            <a href="breadcrumb.html" class="side-sublink"><i class="bi bi-signpost-split-fill"></i><span>نشانگر صفحات</span></a>
+            <a href="pagination.html" class="side-sublink"><i class="bi bi-123"></i><span>صفحه&zwnj;بندی</span></a>
+            <a href="collapse.html" class="side-sublink"><i class="bi bi-arrows-collapse-vertical"></i><span>جمع&zwnj;شونده</span></a>
+            <a href="accordion.html" class="side-sublink"><i class="bi bi-chevron-bar-expand"></i><span>آکاردئون</span></a>
+            <a href="dropdown.html" class="side-sublink active" aria-current="page"><i class="bi bi-menu-button-wide-fill"></i><span>منوی کشویی</span></a>
+            <a href="modal.html" class="side-sublink"><i class="bi bi-window-stack"></i><span>پنجره&zwnj;ی مودال</span></a>
+            <a href="offcanvas.html" class="side-sublink"><i class="bi bi-layout-sidebar-inset-reverse"></i><span>پنل کناری</span></a>
+            <a href="popovers.html" class="side-sublink"><i class="bi bi-chat-square-text-fill"></i><span>پاپ&zwnj;اوورها</span></a>
+            <a href="tooltips.html" class="side-sublink"><i class="bi bi-info-square-fill"></i><span>راهنمای ابزار</span></a>
+            <a href="progress.html" class="side-sublink"><i class="bi bi-bar-chart-steps"></i><span>نوار پیشرفت</span></a>
+            <a href="spinners.html" class="side-sublink"><i class="bi bi-arrow-repeat"></i><span>نشانگر بارگذاری</span></a>
+            <a href="placeholders.html" class="side-sublink"><i class="bi bi-hourglass-split"></i><span>جانگهدارها</span></a>
+            <a href="avatars.html" class="side-sublink"><i class="bi bi-person-circle"></i><span>آواتارها</span></a>
+          </div>
+        </div>
+        <a href="#navForms" class="side-link side-toggle" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="navForms">
+          <i class="bi bi-ui-checks ic-green"></i><span>فرم&zwnj;ها</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </a>
+        <div class="collapse" id="navForms">
+          <div class="side-sub">
+            <a href="forms-basic.html" class="side-sublink"><i class="bi bi-input-cursor-text"></i><span>عناصر پایه فرم</span></a>
+            <a href="datepicker.html" class="side-sublink"><i class="bi bi-calendar3"></i><span>انتخاب تاریخ</span></a>
+            <a href="forms-editors.html" class="side-sublink"><i class="bi bi-pencil-square"></i><span>ویرایشگر متن</span></a>
+          </div>
+        </div>
+        <a href="#navTables" class="side-link side-toggle" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="navTables">
+          <i class="bi bi-table ic-green"></i><span>جدول&zwnj;ها</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </a>
+        <div class="collapse" id="navTables">
+          <div class="side-sub">
+            <a href="tables-basic.html" class="side-sublink"><i class="bi bi-table"></i><span>جدول&zwnj;های ساده</span></a>
+            <a href="tables-advanced.html" class="side-sublink"><i class="bi bi-grid-3x3-gap-fill"></i><span>جدول&zwnj;های پیشرفته</span></a>
+          </div>
+        </div>
+        <a href="#navPages" class="side-link side-toggle" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="navPages">
+          <i class="bi bi-layers-fill ic-green"></i><span>صفحه&zwnj;های نمونه</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </a>
+        <div class="collapse" id="navPages">
+          <div class="side-sub">
+            <a href="pricing.html" class="side-sublink"><i class="bi bi-gem"></i><span>قیمت&zwnj;گذاری</span></a>
+            <a href="help.html" class="side-sublink"><i class="bi bi-question-circle-fill"></i><span>راهنما و پشتیبانی</span></a>
+            <a href="login.html" class="side-sublink"><i class="bi bi-box-arrow-in-left"></i><span>ورود</span></a>
+            <a href="register.html" class="side-sublink"><i class="bi bi-person-plus-fill"></i><span>ثبت&zwnj;نام</span></a>
+            <a href="forgot-password.html" class="side-sublink"><i class="bi bi-key-fill"></i><span>فراموشی رمز</span></a>
+            <a href="404.html" class="side-sublink"><i class="bi bi-exclamation-triangle-fill"></i><span>خطای ۴۰۴</span></a>
+          </div>
+        </div>
+        <a href="charts.html" class="side-link"><i class="bi bi-pie-chart-fill ic-green"></i><span>نمودارها</span></a>
+        <a href="#navApps" class="side-link side-toggle" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="navApps">
+          <i class="bi bi-grid-3x3-gap-fill ic-green"></i><span>اپلیکیشن&zwnj;ها</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </a>
+        <div class="collapse" id="navApps">
+          <div class="side-sub">
+            <a href="inbox.html" class="side-sublink"><i class="bi bi-envelope-fill"></i><span>صندوق پیام</span></a>
+            <a href="calendar.html" class="side-sublink"><i class="bi bi-calendar3"></i><span>تقویم</span></a>
+            <a href="notifications.html" class="side-sublink"><i class="bi bi-bell-fill"></i><span>اعلان&zwnj;ها</span></a>
+          </div>
+        </div>
+        <a href="settings.html" class="side-link"><i class="bi bi-gear-fill ic-green"></i><span>تنظیمات</span></a>
+      </nav>
+
+      <div class="premium-card text-center">
+        <img src="assets/img/crown.jpg" alt="" class="premium-crown">
+        <h3>سفارش قالب</h3>
+        <p>این قالب را برای پروژه&zwnj;ی خود تهیه کنید!</p>
+        <a href="pricing.html" class="btn btn-coral btn-sm">خرید</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ محتوای اصلی ============ -->
+  <main class="main">
+
+    <!-- ============ نوار بالا ============ -->
+    <header class="topbar">
+      <button class="icon-btn d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="باز کردن منو">
+        <i class="bi bi-list"></i>
+      </button>
+
+      <h1 class="page-title">منوی کشویی</h1>
+
+      <form class="search-box" role="search" onsubmit="return false">
+        <i class="bi bi-search"></i>
+        <input type="search" placeholder="جستجو..." aria-label="جستجو">
+      </form>
+
+      <div class="topbar-actions">
+
+        <!-- تم روشن / تیره (theme.js) -->
+        <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="تغییر به تم تیره" title="تم تیره">
+          <i class="bi bi-moon-stars-fill ic-moon"></i>
+        </button>
+
+        <!-- اعلان&zwnj;ها: هر .notif-item.unread یکی به شمارنده اضافه می&zwnj;کند (app.js) -->
+        <div class="dropdown">
+          <button class="icon-btn" type="button" id="notifBtn" data-bs-toggle="dropdown" data-bs-auto-close="outside" data-bs-offset="0,12" aria-expanded="false" aria-label="اعلان&zwnj;ها">
+            <i class="bi bi-bell-fill ic-gold"></i>
+            <span class="badge-dot" id="notifBadge"></span>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end menu-clay notif-menu" aria-labelledby="notifBtn">
+            <div class="menu-head">
+              <strong>اعلان&zwnj;ها</strong>
+              <span class="menu-count" id="notifCount"></span>
+              <button type="button" class="menu-link js-mark-all">خواندن همه</button>
+            </div>
+            <ul class="notif-list">
+            <li>
+              <a href="users-list.html" class="dropdown-item notif-item unread">
+                <span class="notif-icon tone-primary"><i class="bi bi-person-plus-fill"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text">کاربر جدید <b>سارا رحیمی</b> ثبت&zwnj;نام کرد.</span>
+                  <time>۵ دقیقه پیش</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="orders.html" class="dropdown-item notif-item unread">
+                <span class="notif-icon tone-success"><i class="bi bi-bag-check-fill"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text">سفارش <b>#۱۰۴۸</b> با موفقیت پرداخت شد.</span>
+                  <time>۱ ساعت پیش</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="settings.html" class="dropdown-item notif-item unread">
+                <span class="notif-icon tone-warning"><i class="bi bi-hdd-fill"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text">فضای ذخیره&zwnj;سازی سرور به <b>۸۵٪</b> رسیده است.</span>
+                  <time>امروز</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="reports.html" class="dropdown-item notif-item">
+                <span class="notif-icon tone-info"><i class="bi bi-chat-left-text-fill"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text"><b>علی مرادی</b> روی گزارش ماهانه نظر داد.</span>
+                  <time>دیروز</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="settings.html" class="dropdown-item notif-item">
+                <span class="notif-icon tone-secondary"><i class="bi bi-check2-circle"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text">پشتیبان&zwnj;گیری خودکار هفتگی انجام شد.</span>
+                  <time>۲ روز پیش</time>
+                </span>
+              </a>
+            </li>
+            </ul>
+            <p class="notif-empty" hidden><i class="bi bi-check2-all"></i> همه&zwnj;ی اعلان&zwnj;ها خوانده شد.</p>
+            <a href="notifications.html" class="menu-foot">مشاهده&zwnj;ی همه&zwnj;ی اعلان&zwnj;ها <i class="bi bi-arrow-left"></i></a>
+          </div>
+        </div>
+
+        <!-- پروفایل -->
+        <div class="dropdown">
+          <button class="icon-btn icon-btn-green" type="button" id="profileBtn" data-bs-toggle="dropdown" data-bs-offset="0,12" aria-expanded="false" aria-label="حساب کاربری">
+            <i class="bi bi-person-fill"></i>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end menu-clay profile-menu" aria-labelledby="profileBtn">
+            <div class="profile-card">
+              <img src="assets/img/avatar.jpg" alt="" class="profile-card-img">
+              <div class="profile-card-info">
+                <strong>میا رضایی</strong>
+                <span>mia@example.com</span>
+              </div>
+              <span class="plan-pill">رایگان</span>
+            </div>
+            <ul class="menu-list">
+              <li><a href="profile.html" class="dropdown-item menu-item"><i class="bi bi-person"></i> پروفایل من</a></li>
+              <li><a href="inbox.html" class="dropdown-item menu-item"><i class="bi bi-envelope"></i> پیام&zwnj;ها</a></li>
+              <li><a href="settings.html" class="dropdown-item menu-item"><i class="bi bi-gear"></i> تنظیمات</a></li>
+              <li><a href="pricing.html" class="dropdown-item menu-item menu-item-accent"><i class="bi bi-gem"></i> ارتقا به نسخه&zwnj;ی حرفه&zwnj;ای</a></li>
+              <li><a href="help.html" class="dropdown-item menu-item"><i class="bi bi-question-circle"></i> راهنما و پشتیبانی</a></li>
+              <li><hr class="menu-sep"></li>
+              <li><a href="login.html" class="dropdown-item menu-item menu-item-danger"><i class="bi bi-box-arrow-left"></i> خروج از حساب</a></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </header>
+    <!-- معرفی صفحه -->
+    <section class="page-intro">
+      <span class="intro-icon intro-coral"><i class="bi bi-menu-button-wide-fill"></i></span>
+      <p>فهرستی از گزینه&zwnj;ها که با کلیک باز می&zwnj;شود - برای اقدامات، انتخاب گزینه یا فیلتر.</p>
+      <nav class="crumbs" aria-label="مسیر صفحه">
+        <a href="index.html">داشبورد</a><i class="bi bi-chevron-left"></i><span>رابط کاربری پایه</span><i class="bi bi-chevron-left"></i><span aria-current="page">منوی کشویی</span>
+      </nav>
+    </section>
+
+    <div class="row g-3 g-xl-4">
+
+      <!-- ۱. پایه -->
+      <div class="col-12 col-xl-6">
+        <section class="panel kit-panel h-100">
+          <div class="panel-head">
+            <div>
+              <h2>مثال پایه</h2>
+              <p>دکمه با <code>.dropdown-toggle</code> و <code>data-bs-toggle="dropdown"</code> + فهرست <code>.dropdown-menu</code>؛ ظاهر قالب با کلاس <code>.menu-clay</code>.</p>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="pill-btn code-toggle" type="button" aria-expanded="false"><i class="bi bi-code-slash"></i> کد</button>
+            </div>
+          </div>
+          <div class="demo">
+            <div class="dropdown-demo">
+              <div class="dropdown">
+                <button class="btn btn-coral dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">دکمه&zwnj;ی منو</button>
+                <ul class="dropdown-menu menu-clay">
+                  <li><a class="dropdown-item" href="#">ویرایش</a></li>
+                  <li><a class="dropdown-item" href="#">کپی</a></li>
+                  <li><a class="dropdown-item" href="#">اشتراک&zwnj;گذاری</a></li>
+                </ul>
+              </div>
+              <div class="dropdown">
+                <a class="btn btn-outline-clay dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">لینک منو</a>
+                <ul class="dropdown-menu menu-clay">
+                  <li><a class="dropdown-item" href="#">ویرایش</a></li>
+                  <li><a class="dropdown-item" href="#">کپی</a></li>
+                  <li><a class="dropdown-item" href="#">اشتراک&zwnj;گذاری</a></li>
+                </ul>
+              </div>
+              <div class="btn-group">
+                <button type="button" class="btn btn-green">دکمه&zwnj;ی دوتکه</button>
+                <button type="button" class="btn btn-green dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false"><span class="visually-hidden">باز کردن منو</span></button>
+                <ul class="dropdown-menu menu-clay">
+                  <li><a class="dropdown-item" href="#">ویرایش</a></li>
+                  <li><a class="dropdown-item" href="#">کپی</a></li>
+                  <li><a class="dropdown-item" href="#">اشتراک&zwnj;گذاری</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ۲. رنگ و اندازه -->
+      <div class="col-12 col-xl-6">
+        <section class="panel kit-panel h-100">
+          <div class="panel-head">
+            <div>
+              <h2>رنگ&zwnj;ها و اندازه&zwnj;ها</h2>
+              <p>هر دکمه&zwnj;ی قالب (رنگی، نرم، کوچک، بزرگ) می&zwnj;تواند منوی کشویی داشته باشد.</p>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="pill-btn code-toggle" type="button" aria-expanded="false"><i class="bi bi-code-slash"></i> کد</button>
+            </div>
+          </div>
+          <div class="demo">
+            <div class="dropdown-demo">
+              <div class="dropdown">
+                <button class="btn btn-coral dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">اصلی</button>
+                <ul class="dropdown-menu menu-clay">
+                  <li><a class="dropdown-item" href="#">ویرایش</a></li>
+                  <li><a class="dropdown-item" href="#">کپی</a></li>
+                  <li><a class="dropdown-item" href="#">اشتراک&zwnj;گذاری</a></li>
+                </ul>
+              </div>
+              <div class="dropdown">
+                <button class="btn btn-green dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">ثانویه</button>
+                <ul class="dropdown-menu menu-clay">
+                  <li><a class="dropdown-item" href="#">ویرایش</a></li>
+                  <li><a class="dropdown-item" href="#">کپی</a></li>
+                  <li><a class="dropdown-item" href="#">اشتراک&zwnj;گذاری</a></li>
+                </ul>
+              </div>
+              <div class="dropdown">
+                <button class="btn btn-clay dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">خنثی</button>
+                <ul class="dropdown-menu menu-clay">
+                  <li><a class="dropdown-item" href="#">ویرایش</a></li>
+                  <li><a class="dropdown-item" href="#">کپی</a></li>
+                  <li><a class="dropdown-item" href="#">اشتراک&zwnj;گذاری</a></li>
+                </ul>
+              </div>
+              <div class="dropdown">
+                <button class="btn btn-soft-blue dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">اطلاعات</button>
+                <ul class="dropdown-menu menu-clay">
+                  <li><a class="dropdown-item" href="#">ویرایش</a></li>
+                  <li><a class="dropdown-item" href="#">کپی</a></li>
+                  <li><a class="dropdown-item" href="#">اشتراک&zwnj;گذاری</a></li>
+                </ul>
+              </div>
+              <div class="dropdown">
+                <button class="btn btn-soft-red dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">خطر</button>
+                <ul class="dropdown-menu menu-clay">
+                  <li><a class="dropdown-item" href="#">ویرایش</a></li>
+                  <li><a class="dropdown-item" href="#">کپی</a></li>
+                  <li><a class="dropdown-item" href="#">اشتراک&zwnj;گذاری</a></li>
+                </ul>
+              </div>
+              <div class="dropdown">
+                <button class="btn btn-clay btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">کوچک</button>
+                <ul class="dropdown-menu menu-clay">
+                  <li><a class="dropdown-item" href="#">ویرایش</a></li>
+                  <li><a class="dropdown-item" href="#">کپی</a></li>
+                  <li><a class="dropdown-item" href="#">اشتراک&zwnj;گذاری</a></li>
+                </ul>
+              </div>
+              <div class="dropdown">
+                <button class="btn btn-clay btn-lg dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">بزرگ</button>
+                <ul class="dropdown-menu menu-clay">
+                  <li><a class="dropdown-item" href="#">ویرایش</a></li>
+                  <li><a class="dropdown-item" href="#">کپی</a></li>
+                  <li><a class="dropdown-item" href="#">اشتراک&zwnj;گذاری</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ۳. جهت&zwnj;ها -->
+      <div class="col-12 col-xl-6">
+        <section class="panel kit-panel h-100">
+          <div class="panel-head">
+            <div>
+              <h2>جهت&zwnj;ها</h2>
+              <p>جهت باز شدن با کلاس روی والد: <code>.dropup</code>، <code>.dropstart</code>، <code>.dropend</code>، <code>.dropdown-center</code>؛ تراز منو با <code>.dropdown-menu-end</code>.</p>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="pill-btn code-toggle" type="button" aria-expanded="false"><i class="bi bi-code-slash"></i> کد</button>
+            </div>
+          </div>
+          <div class="demo">
+            <div class="dropdown-demo">
+              <div class="dropup">
+                <button class="btn btn-clay dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-arrow-up"></i> بالا</button>
+                <ul class="dropdown-menu menu-clay">
+                  <li><a class="dropdown-item" href="#">ویرایش</a></li>
+                  <li><a class="dropdown-item" href="#">کپی</a></li>
+                  <li><a class="dropdown-item" href="#">اشتراک&zwnj;گذاری</a></li>
+                </ul>
+              </div>
+              <div class="dropstart">
+                <button class="btn btn-clay dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-arrow-right"></i> شروع (راست)</button>
+                <ul class="dropdown-menu menu-clay">
+                  <li><a class="dropdown-item" href="#">ویرایش</a></li>
+                  <li><a class="dropdown-item" href="#">کپی</a></li>
+                  <li><a class="dropdown-item" href="#">اشتراک&zwnj;گذاری</a></li>
+                </ul>
+              </div>
+              <div class="dropend">
+                <button class="btn btn-clay dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-arrow-left"></i> پایان (چپ)</button>
+                <ul class="dropdown-menu menu-clay">
+                  <li><a class="dropdown-item" href="#">ویرایش</a></li>
+                  <li><a class="dropdown-item" href="#">کپی</a></li>
+                  <li><a class="dropdown-item" href="#">اشتراک&zwnj;گذاری</a></li>
+                </ul>
+              </div>
+              <div class="dropdown-center">
+                <button class="btn btn-clay dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-arrows-collapse"></i> وسط</button>
+                <ul class="dropdown-menu menu-clay">
+                  <li><a class="dropdown-item" href="#">ویرایش</a></li>
+                  <li><a class="dropdown-item" href="#">کپی</a></li>
+                  <li><a class="dropdown-item" href="#">اشتراک&zwnj;گذاری</a></li>
+                </ul>
+              </div>
+              <div class="dropup dropup-center">
+                <button class="btn btn-clay dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-arrow-up"></i> بالا-وسط</button>
+                <ul class="dropdown-menu menu-clay">
+                  <li><a class="dropdown-item" href="#">ویرایش</a></li>
+                  <li><a class="dropdown-item" href="#">کپی</a></li>
+                  <li><a class="dropdown-item" href="#">اشتراک&zwnj;گذاری</a></li>
+                </ul>
+              </div>
+              <div class="dropdown">
+                <button class="btn btn-clay dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">تراز به انتها</button>
+                <ul class="dropdown-menu menu-clay dropdown-menu-end">
+                  <li><a class="dropdown-item" href="#">ویرایش</a></li>
+                  <li><a class="dropdown-item" href="#">کپی</a></li>
+                  <li><a class="dropdown-item" href="#">اشتراک&zwnj;گذاری</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ۴. محتوای منو -->
+      <div class="col-12 col-xl-6">
+        <section class="panel kit-panel h-100">
+          <div class="panel-head">
+            <div>
+              <h2>محتوای منو</h2>
+              <p>عنوان گروه (<code>.dropdown-header</code>)، جداکننده، آیکون، نشان، میانبر (<code>.menu-kbd</code>)، مورد فعال، غیرفعال و خطر (<code>.is-danger</code>).</p>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="pill-btn code-toggle" type="button" aria-expanded="false"><i class="bi bi-code-slash"></i> کد</button>
+            </div>
+          </div>
+          <div class="demo">
+            <div class="dropdown-demo" style="min-height: 330px; align-items: flex-start;">
+              <div class="dropdown">
+                <button class="btn btn-coral dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-person-circle"></i> حساب من</button>
+                <ul class="dropdown-menu menu-clay">
+                  <li><h6 class="dropdown-header">حساب کاربری</h6></li>
+                  <li><a class="dropdown-item active" href="#" aria-current="true"><i class="bi bi-person"></i> پروفایل</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="bi bi-envelope"></i> پیام&zwnj;ها <span class="badge badge-solid tone-primary is-pill">۴</span></a></li>
+                  <li><a class="dropdown-item" href="#"><i class="bi bi-gear"></i> تنظیمات <kbd class="menu-kbd">Ctrl+,</kbd></a></li>
+                  <li><a class="dropdown-item disabled" aria-disabled="true"><i class="bi bi-credit-card"></i> صورت&zwnj;حساب (غیرفعال)</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><span class="dropdown-item-text">آخرین ورود: امروز ۱۰:۲۴</span></li>
+                  <li><a class="dropdown-item is-danger" href="#"><i class="bi bi-box-arrow-left"></i> خروج</a></li>
+                </ul>
+              </div>
+              <ul class="dropdown-menu menu-clay position-static d-block" aria-label="نمونه&zwnj;ی باز منو">
+                <li><h6 class="dropdown-header">حساب کاربری</h6></li>
+                <li><a class="dropdown-item active" href="#" aria-current="true"><i class="bi bi-person"></i> پروفایل</a></li>
+                <li><a class="dropdown-item" href="#"><i class="bi bi-envelope"></i> پیام&zwnj;ها <span class="badge badge-solid tone-primary is-pill">۴</span></a></li>
+                <li><a class="dropdown-item" href="#"><i class="bi bi-gear"></i> تنظیمات <kbd class="menu-kbd">Ctrl+,</kbd></a></li>
+                <li><a class="dropdown-item disabled" aria-disabled="true"><i class="bi bi-credit-card"></i> صورت&zwnj;حساب (غیرفعال)</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><span class="dropdown-item-text">آخرین ورود: امروز ۱۰:۲۴</span></li>
+                <li><a class="dropdown-item is-danger" href="#"><i class="bi bi-box-arrow-left"></i> خروج</a></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ۵. فرم -->
+      <div class="col-12 col-xl-6">
+        <section class="panel kit-panel h-100">
+          <div class="panel-head">
+            <div>
+              <h2>فرم داخل منو</h2>
+              <p>با <code>data-bs-auto-close="outside"</code> منو با کلیک داخل آن بسته نمی&zwnj;شود - مناسب فیلتر یا ورود سریع.</p>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="pill-btn code-toggle" type="button" aria-expanded="false"><i class="bi bi-code-slash"></i> کد</button>
+            </div>
+          </div>
+          <div class="demo">
+            <div class="dropdown-demo">
+              <div class="dropdown">
+                <button class="btn btn-clay dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false"><i class="bi bi-funnel"></i> فیلتر وضعیت</button>
+                <form class="dropdown-menu menu-clay menu-form" onsubmit="return false">
+                  <h6 class="dropdown-header px-0">نمایش سفارش&zwnj;های</h6>
+                  <div class="form-check"><input class="form-check-input check-clay" type="checkbox" id="dfPaid" checked><label class="form-check-label" for="dfPaid">پرداخت&zwnj;شده</label></div>
+                  <div class="form-check"><input class="form-check-input check-clay" type="checkbox" id="dfPending" checked><label class="form-check-label" for="dfPending">در انتظار پرداخت</label></div>
+                  <div class="form-check"><input class="form-check-input check-clay" type="checkbox" id="dfCancel"><label class="form-check-label" for="dfCancel">لغو شده</label></div>
+                  <hr class="dropdown-divider mx-0">
+                  <div class="d-flex gap-2"><button type="submit" class="btn btn-coral btn-sm flex-grow-1">اعمال</button><button type="reset" class="btn btn-ghost btn-sm">پاک کردن</button></div>
+                </form>
+              </div>
+              <div class="dropdown">
+                <button class="btn btn-green dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false"><i class="bi bi-box-arrow-in-left"></i> ورود سریع</button>
+                <form class="dropdown-menu menu-clay menu-form" onsubmit="return false">
+                  <label class="form-label-clay" for="ddEmail">ایمیل</label>
+                  <input type="email" class="form-control form-control-clay mb-2" id="ddEmail" placeholder="name@example.com" dir="ltr">
+                  <label class="form-label-clay" for="ddPass">رمز عبور</label>
+                  <input type="password" class="form-control form-control-clay mb-3" id="ddPass" placeholder="••••••••" dir="ltr">
+                  <button type="submit" class="btn btn-coral btn-sm w-100">ورود</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ۶. اقدامات -->
+      <div class="col-12 col-xl-6">
+        <section class="panel kit-panel h-100">
+          <div class="panel-head">
+            <div>
+              <h2>منوی اقدامات (⋮)</h2>
+              <p>دکمه&zwnj;ی سه&zwnj;نقطه کنار هر ردیف فهرست یا جدول؛ کلاس <code>.btn-kebab</code> فلش پیش&zwnj;فرض را پنهان می&zwnj;کند.</p>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="pill-btn code-toggle" type="button" aria-expanded="false"><i class="bi bi-code-slash"></i> کد</button>
+            </div>
+          </div>
+          <div class="demo">
+            <div class="action-list">
+              <div class="action-row">
+                <span class="avatar avatar-sm is-circle"><img src="assets/img/avatars/sara.svg" alt=""></span>
+                <div class="user-info"><strong>سارا رحیمی</strong><small>طراح رابط کاربری</small></div>
+                <div class="dropdown">
+                  <button class="btn btn-ghost btn-icon btn-sm btn-kebab dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="اقدامات برای سارا رحیمی"><i class="bi bi-three-dots-vertical"></i></button>
+                  <ul class="dropdown-menu menu-clay dropdown-menu-end">
+                    <li><a class="dropdown-item" href="#"><i class="bi bi-eye"></i> مشاهده</a></li>
+                    <li><a class="dropdown-item" href="#"><i class="bi bi-pencil"></i> ویرایش</a></li>
+                    <li><a class="dropdown-item" href="#"><i class="bi bi-files"></i> کپی</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item is-danger" href="#"><i class="bi bi-trash3"></i> حذف</a></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="action-row">
+                <span class="avatar avatar-sm is-circle"><img src="assets/img/avatars/ali.svg" alt=""></span>
+                <div class="user-info"><strong>علی مرادی</strong><small>برنامه&zwnj;نویس فرانت&zwnj;اند</small></div>
+                <div class="dropdown">
+                  <button class="btn btn-ghost btn-icon btn-sm btn-kebab dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="اقدامات برای علی مرادی"><i class="bi bi-three-dots-vertical"></i></button>
+                  <ul class="dropdown-menu menu-clay dropdown-menu-end">
+                    <li><a class="dropdown-item" href="#"><i class="bi bi-eye"></i> مشاهده</a></li>
+                    <li><a class="dropdown-item" href="#"><i class="bi bi-pencil"></i> ویرایش</a></li>
+                    <li><a class="dropdown-item" href="#"><i class="bi bi-files"></i> کپی</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item is-danger" href="#"><i class="bi bi-trash3"></i> حذف</a></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="action-row">
+                <span class="avatar avatar-sm is-circle"><img src="assets/img/avatars/negar.svg" alt=""></span>
+                <div class="user-info"><strong>نگار کاظمی</strong><small>مدیر محصول</small></div>
+                <div class="dropdown">
+                  <button class="btn btn-ghost btn-icon btn-sm btn-kebab dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="اقدامات برای نگار کاظمی"><i class="bi bi-three-dots-vertical"></i></button>
+                  <ul class="dropdown-menu menu-clay dropdown-menu-end">
+                    <li><a class="dropdown-item" href="#"><i class="bi bi-eye"></i> مشاهده</a></li>
+                    <li><a class="dropdown-item" href="#"><i class="bi bi-pencil"></i> ویرایش</a></li>
+                    <li><a class="dropdown-item" href="#"><i class="bi bi-files"></i> کپی</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item is-danger" href="#"><i class="bi bi-trash3"></i> حذف</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ۷. انتخاب&zwnj;گر -->
+      <div class="col-12 col-xl-6">
+        <section class="panel kit-panel h-100">
+          <div class="panel-head">
+            <div>
+              <h2>انتخاب&zwnj;گر و جستجو</h2>
+              <p>منویی که مقدار انتخاب&zwnj;شده را روی دکمه نشان می&zwnj;دهد (<code>.js-dd-select</code>) و منوی قابل جستجو (<code>.js-dd-search</code>).</p>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="pill-btn code-toggle" type="button" aria-expanded="false"><i class="bi bi-code-slash"></i> کد</button>
+            </div>
+          </div>
+          <div class="demo">
+            <div class="dropdown-demo">
+              <div class="dropdown js-dd-select">
+                <button class="btn btn-clay dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  <i class="bi bi-sort-down"></i> مرتب&zwnj;سازی: <span class="js-dd-label">جدیدترین</span>
+                </button>
+                <ul class="dropdown-menu menu-clay">
+                  <li><button class="dropdown-item active" type="button" data-value="newest"><i class="bi bi-check2"></i> جدیدترین</button></li>
+                  <li><button class="dropdown-item" type="button" data-value="oldest"><i class="bi bi-check2"></i> قدیمی&zwnj;ترین</button></li>
+                  <li><button class="dropdown-item" type="button" data-value="price-high"><i class="bi bi-check2"></i> گران&zwnj;ترین</button></li>
+                  <li><button class="dropdown-item" type="button" data-value="price-low"><i class="bi bi-check2"></i> ارزان&zwnj;ترین</button></li>
+                </ul>
+              </div>
+              <div class="dropdown js-dd-search">
+                <button class="btn btn-outline-clay dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                  <i class="bi bi-person-plus"></i> <span class="js-dd-label">انتخاب مسئول</span>
+                </button>
+                <div class="dropdown-menu menu-clay">
+                  <div class="menu-search">
+                    <i class="bi bi-search"></i>
+                    <input type="search" class="form-control form-control-clay" placeholder="جستجوی نام..." aria-label="جستجوی نام">
+                  </div>
+                  <ul class="list-unstyled mb-0 menu-scroll">
+                    <li><button class="dropdown-item" type="button"><span class="avatar is-circle"><img src="assets/img/avatars/sara.svg" alt=""></span> سارا رحیمی</button></li>
+                    <li><button class="dropdown-item" type="button"><span class="avatar is-circle"><img src="assets/img/avatars/ali.svg" alt=""></span> علی مرادی</button></li>
+                    <li><button class="dropdown-item" type="button"><span class="avatar is-circle"><img src="assets/img/avatars/negar.svg" alt=""></span> نگار کاظمی</button></li>
+                    <li><button class="dropdown-item" type="button"><span class="avatar is-circle"><img src="assets/img/avatars/reza.svg" alt=""></span> رضا امینی</button></li>
+                    <li><button class="dropdown-item" type="button"><span class="avatar is-circle"><img src="assets/img/avatars/maryam.svg" alt=""></span> مریم توکلی</button></li>
+                    <li><button class="dropdown-item" type="button"><span class="avatar is-circle"><img src="assets/img/avatars/arash.svg" alt=""></span> آرش بهرامی</button></li>
+                  </ul>
+                  <p class="menu-empty mb-0" hidden>نتیجه&zwnj;ای پیدا نشد.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- toast used by App.notify() -->
+<div class="toast-container position-fixed bottom-0 start-0 p-3">
+  <div id="appToast" class="toast align-items-center" role="status" aria-live="polite" aria-atomic="true">
+    <div class="d-flex">
+      <div class="toast-body"><i class="bi bi-check2-circle ms-1"></i> <span id="appToastText"></span></div>
+      <button type="button" class="btn-close ms-2 m-auto" data-bs-dismiss="toast" aria-label="بستن"></button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/ui-kit.js"></script>
+<script src="assets/js/dropdown.js"></script>
+</body>
+</html>

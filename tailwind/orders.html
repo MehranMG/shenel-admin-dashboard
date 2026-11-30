@@ -1,0 +1,1603 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="فهرست و مدیریت سفارش&zwnj;ها">
+  <title>لیست سفارش&zwnj;ها | پنل مدیریت</title>
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <!-- theme first: applies light/dark before paint (no flash) -->
+  <script src="assets/js/theme.js"></script>
+
+  <!-- vendor (all local - works offline; see assets/vendor) -->
+  <link href="assets/vendor/vazirmatn/vazirmatn.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- template styles: Tailwind CSS build of src/css (see README -> Build) -->
+  <link href="assets/css/app.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ============ سایدبار ============ -->
+  <aside class="sidebar hs-overlay hidden lg:flex [--auto-close:992]" tabindex="-1" id="sidebar" aria-label="منوی اصلی">
+    <div class="offcanvas-header lg:hidden pb-0">
+      <button type="button" class="btn-close me-auto" aria-label="بستن" data-hs-overlay="#sidebar"></button>
+    </div>
+
+    <div class="sidebar-inner">
+      <div class="profile text-center">
+        <div class="avatar-ring mx-auto">
+          <img src="assets/img/avatar.jpg" alt="آواتار میا" class="avatar-img">
+        </div>
+        <h2 class="profile-hello">سلام، میا! <span aria-hidden="true">👋</span></h2>
+      </div>
+
+      <!-- منوی سایدبار -->
+      <nav class="side-nav">
+        <a href="index.html" class="side-link"><i class="bi bi-house-door-fill ic-green"></i><span>داشبورد</span></a>
+        <button class="side-link side-toggle hs-collapse-toggle" aria-expanded="false" aria-controls="navUsers" type="button" data-hs-collapse="#navUsers">
+          <i class="bi bi-people-fill ic-green"></i><span>کاربران</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </button>
+        <div id="navUsers" class="hs-collapse hidden">
+          <div class="side-sub">
+            <a href="users-list.html" class="side-sublink"><i class="bi bi-list-ul"></i><span>لیست کاربران</span></a>
+            <a href="profile.html" class="side-sublink"><i class="bi bi-person-circle"></i><span>پروفایل من</span></a>
+            <a href="user-details.html" class="side-sublink"><i class="bi bi-person-vcard"></i><span>جزئیات کاربر</span></a>
+          </div>
+        </div>
+        <button class="side-link side-toggle hs-collapse-toggle open" aria-expanded="true" aria-controls="navOrders" type="button" data-hs-collapse="#navOrders">
+          <i class="bi bi-bag-check-fill ic-green"></i><span>سفارش&zwnj;ها</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </button>
+        <div id="navOrders" class="hs-collapse open">
+          <div class="side-sub">
+            <a href="orders.html" class="side-sublink active" aria-current="page"><i class="bi bi-list-check"></i><span>لیست سفارش&zwnj;ها</span></a>
+            <a href="invoice.html" class="side-sublink"><i class="bi bi-receipt"></i><span>فاکتور</span></a>
+          </div>
+        </div>
+        <a href="products.html" class="side-link"><i class="bi bi-box-seam-fill ic-green"></i><span>محصولات</span></a>
+        <a href="reports.html" class="side-link"><i class="bi bi-graph-up-arrow ic-green"></i><span>گزارش&zwnj;ها</span></a>
+        <button class="side-link side-toggle hs-collapse-toggle" aria-expanded="false" aria-controls="navUiBasic" type="button" data-hs-collapse="#navUiBasic">
+          <i class="bi bi-grid-1x2-fill ic-green"></i><span>رابط کاربری پایه</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </button>
+        <div id="navUiBasic" class="hs-collapse hidden">
+          <div class="side-sub">
+            <a href="buttons.html" class="side-sublink"><i class="bi bi-ui-radios"></i><span>دکمه&zwnj;ها</span></a>
+            <a href="alerts.html" class="side-sublink"><i class="bi bi-exclamation-octagon-fill"></i><span>هشدارها</span></a>
+            <a href="toasts.html" class="side-sublink"><i class="bi bi-chat-left-dots-fill"></i><span>اعلان&zwnj;های موقت</span></a>
+            <a href="badges.html" class="side-sublink"><i class="bi bi-tags-fill"></i><span>نشان&zwnj;ها</span></a>
+            <a href="cards.html" class="side-sublink"><i class="bi bi-postcard-fill"></i><span>کارت&zwnj;ها</span></a>
+            <a href="tabs.html" class="side-sublink"><i class="bi bi-segmented-nav"></i><span>تب&zwnj;ها</span></a>
+            <a href="breadcrumb.html" class="side-sublink"><i class="bi bi-signpost-split-fill"></i><span>نشانگر صفحات</span></a>
+            <a href="pagination.html" class="side-sublink"><i class="bi bi-123"></i><span>صفحه&zwnj;بندی</span></a>
+            <a href="collapse.html" class="side-sublink"><i class="bi bi-arrows-collapse-vertical"></i><span>جمع&zwnj;شونده</span></a>
+            <a href="accordion.html" class="side-sublink"><i class="bi bi-chevron-bar-expand"></i><span>آکاردئون</span></a>
+            <a href="dropdown.html" class="side-sublink"><i class="bi bi-menu-button-wide-fill"></i><span>منوی کشویی</span></a>
+            <a href="modal.html" class="side-sublink"><i class="bi bi-window-stack"></i><span>پنجره&zwnj;ی مودال</span></a>
+            <a href="offcanvas.html" class="side-sublink"><i class="bi bi-layout-sidebar-inset-reverse"></i><span>پنل کناری</span></a>
+            <a href="popovers.html" class="side-sublink"><i class="bi bi-chat-square-text-fill"></i><span>پاپ&zwnj;اوورها</span></a>
+            <a href="tooltips.html" class="side-sublink"><i class="bi bi-info-square-fill"></i><span>راهنمای ابزار</span></a>
+            <a href="progress.html" class="side-sublink"><i class="bi bi-bar-chart-steps"></i><span>نوار پیشرفت</span></a>
+            <a href="spinners.html" class="side-sublink"><i class="bi bi-arrow-repeat"></i><span>نشانگر بارگذاری</span></a>
+            <a href="placeholders.html" class="side-sublink"><i class="bi bi-hourglass-split"></i><span>جانگهدارها</span></a>
+            <a href="avatars.html" class="side-sublink"><i class="bi bi-person-circle"></i><span>آواتارها</span></a>
+          </div>
+        </div>
+        <button class="side-link side-toggle hs-collapse-toggle" aria-expanded="false" aria-controls="navForms" type="button" data-hs-collapse="#navForms">
+          <i class="bi bi-ui-checks ic-green"></i><span>فرم&zwnj;ها</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </button>
+        <div id="navForms" class="hs-collapse hidden">
+          <div class="side-sub">
+            <a href="forms-basic.html" class="side-sublink"><i class="bi bi-input-cursor-text"></i><span>عناصر پایه فرم</span></a>
+            <a href="datepicker.html" class="side-sublink"><i class="bi bi-calendar3"></i><span>انتخاب تاریخ</span></a>
+            <a href="forms-editors.html" class="side-sublink"><i class="bi bi-pencil-square"></i><span>ویرایشگر متن</span></a>
+          </div>
+        </div>
+        <button class="side-link side-toggle hs-collapse-toggle" aria-expanded="false" aria-controls="navTables" type="button" data-hs-collapse="#navTables">
+          <i class="bi bi-table ic-green"></i><span>جدول&zwnj;ها</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </button>
+        <div id="navTables" class="hs-collapse hidden">
+          <div class="side-sub">
+            <a href="tables-basic.html" class="side-sublink"><i class="bi bi-table"></i><span>جدول&zwnj;های ساده</span></a>
+            <a href="tables-advanced.html" class="side-sublink"><i class="bi bi-grid-3x3-gap-fill"></i><span>جدول&zwnj;های پیشرفته</span></a>
+          </div>
+        </div>
+        <button class="side-link side-toggle hs-collapse-toggle" aria-expanded="false" aria-controls="navPages" type="button" data-hs-collapse="#navPages">
+          <i class="bi bi-layers-fill ic-green"></i><span>صفحه&zwnj;های نمونه</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </button>
+        <div id="navPages" class="hs-collapse hidden">
+          <div class="side-sub">
+            <a href="pricing.html" class="side-sublink"><i class="bi bi-gem"></i><span>قیمت&zwnj;گذاری</span></a>
+            <a href="help.html" class="side-sublink"><i class="bi bi-question-circle-fill"></i><span>راهنما و پشتیبانی</span></a>
+            <a href="login.html" class="side-sublink"><i class="bi bi-box-arrow-in-left"></i><span>ورود</span></a>
+            <a href="register.html" class="side-sublink"><i class="bi bi-person-plus-fill"></i><span>ثبت&zwnj;نام</span></a>
+            <a href="forgot-password.html" class="side-sublink"><i class="bi bi-key-fill"></i><span>فراموشی رمز</span></a>
+            <a href="404.html" class="side-sublink"><i class="bi bi-exclamation-triangle-fill"></i><span>خطای ۴۰۴</span></a>
+          </div>
+        </div>
+        <a href="charts.html" class="side-link"><i class="bi bi-pie-chart-fill ic-green"></i><span>نمودارها</span></a>
+        <button class="side-link side-toggle hs-collapse-toggle" aria-expanded="false" aria-controls="navApps" type="button" data-hs-collapse="#navApps">
+          <i class="bi bi-grid-3x3-gap-fill ic-green"></i><span>اپلیکیشن&zwnj;ها</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </button>
+        <div id="navApps" class="hs-collapse hidden">
+          <div class="side-sub">
+            <a href="inbox.html" class="side-sublink"><i class="bi bi-envelope-fill"></i><span>صندوق پیام</span></a>
+            <a href="calendar.html" class="side-sublink"><i class="bi bi-calendar3"></i><span>تقویم</span></a>
+            <a href="notifications.html" class="side-sublink"><i class="bi bi-bell-fill"></i><span>اعلان&zwnj;ها</span></a>
+          </div>
+        </div>
+        <a href="settings.html" class="side-link"><i class="bi bi-gear-fill ic-green"></i><span>تنظیمات</span></a>
+      </nav>
+
+      <div class="premium-card text-center">
+        <img src="assets/img/crown.jpg" alt="" class="premium-crown">
+        <h3>سفارش قالب</h3>
+        <p>این قالب را برای پروژه&zwnj;ی خود تهیه کنید!</p>
+        <a href="pricing.html" class="btn btn-coral btn-sm">خرید</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ محتوای اصلی ============ -->
+  <main class="main">
+
+    <!-- ============ نوار بالا ============ -->
+    <header class="topbar">
+      <button class="icon-btn lg:hidden" type="button" aria-controls="sidebar" aria-label="باز کردن منو" data-hs-overlay="#sidebar" aria-haspopup="dialog" aria-expanded="false">
+        <i class="bi bi-list"></i>
+      </button>
+
+      <h1 class="page-title">لیست سفارش&zwnj;ها</h1>
+
+      <form class="search-box" role="search" onsubmit="return false">
+        <i class="bi bi-search"></i>
+        <input type="search" placeholder="جستجو..." aria-label="جستجو">
+      </form>
+
+      <div class="topbar-actions">
+
+        <!-- تم روشن / تیره (theme.js) -->
+        <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="تغییر به تم تیره" title="تم تیره">
+          <i class="bi bi-moon-stars-fill ic-moon"></i>
+        </button>
+
+        <!-- اعلان&zwnj;ها: هر .notif-item.unread یکی به شمارنده اضافه می&zwnj;کند (app.js) -->
+        <div class="hs-dropdown relative [--placement:bottom-right] [--offset:12] [--auto-close:inside]">
+          <button class="hs-dropdown-toggle icon-btn" type="button" id="notifBtn" aria-expanded="false" aria-label="اعلان&zwnj;ها" aria-haspopup="menu">
+            <i class="bi bi-bell-fill ic-gold"></i>
+            <span class="badge-dot" id="notifBadge"></span>
+          </button>
+          <div class="hs-dropdown-menu dropdown-menu menu-clay notif-menu hidden" aria-labelledby="notifBtn">
+            <div class="menu-head">
+              <strong>اعلان&zwnj;ها</strong>
+              <span class="menu-count" id="notifCount"></span>
+              <button type="button" class="menu-link js-mark-all">خواندن همه</button>
+            </div>
+            <ul class="notif-list">
+            <li>
+              <a href="users-list.html" class="dropdown-item notif-item unread">
+                <span class="notif-icon tone-primary"><i class="bi bi-person-plus-fill"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text">کاربر جدید <b>سارا رحیمی</b> ثبت&zwnj;نام کرد.</span>
+                  <time>۵ دقیقه پیش</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="orders.html" class="dropdown-item notif-item unread">
+                <span class="notif-icon tone-success"><i class="bi bi-bag-check-fill"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text">سفارش <b>#۱۰۴۸</b> با موفقیت پرداخت شد.</span>
+                  <time>۱ ساعت پیش</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="settings.html" class="dropdown-item notif-item unread">
+                <span class="notif-icon tone-warning"><i class="bi bi-hdd-fill"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text">فضای ذخیره&zwnj;سازی سرور به <b>۸۵٪</b> رسیده است.</span>
+                  <time>امروز</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="reports.html" class="dropdown-item notif-item">
+                <span class="notif-icon tone-info"><i class="bi bi-chat-left-text-fill"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text"><b>علی مرادی</b> روی گزارش ماهانه نظر داد.</span>
+                  <time>دیروز</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="settings.html" class="dropdown-item notif-item">
+                <span class="notif-icon tone-secondary"><i class="bi bi-check2-circle"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text">پشتیبان&zwnj;گیری خودکار هفتگی انجام شد.</span>
+                  <time>۲ روز پیش</time>
+                </span>
+              </a>
+            </li>
+            </ul>
+            <p class="notif-empty" hidden><i class="bi bi-check2-all"></i> همه&zwnj;ی اعلان&zwnj;ها خوانده شد.</p>
+            <a href="notifications.html" class="menu-foot">مشاهده&zwnj;ی همه&zwnj;ی اعلان&zwnj;ها <i class="bi bi-arrow-left"></i></a>
+          </div>
+        </div>
+
+        <!-- پروفایل -->
+        <div class="hs-dropdown relative [--placement:bottom-right] [--offset:12]">
+          <button class="hs-dropdown-toggle icon-btn icon-btn-green" type="button" id="profileBtn" aria-expanded="false" aria-label="حساب کاربری" aria-haspopup="menu">
+            <i class="bi bi-person-fill"></i>
+          </button>
+          <div class="hs-dropdown-menu dropdown-menu menu-clay profile-menu hidden" aria-labelledby="profileBtn">
+            <div class="profile-card">
+              <img src="assets/img/avatar.jpg" alt="" class="profile-card-img">
+              <div class="profile-card-info">
+                <strong>میا رضایی</strong>
+                <span>mia@example.com</span>
+              </div>
+              <span class="plan-pill">رایگان</span>
+            </div>
+            <ul class="menu-list">
+              <li><a href="profile.html" class="dropdown-item menu-item"><i class="bi bi-person"></i> پروفایل من</a></li>
+              <li><a href="inbox.html" class="dropdown-item menu-item"><i class="bi bi-envelope"></i> پیام&zwnj;ها</a></li>
+              <li><a href="settings.html" class="dropdown-item menu-item"><i class="bi bi-gear"></i> تنظیمات</a></li>
+              <li><a href="pricing.html" class="dropdown-item menu-item menu-item-accent"><i class="bi bi-gem"></i> ارتقا به نسخه&zwnj;ی حرفه&zwnj;ای</a></li>
+              <li><a href="help.html" class="dropdown-item menu-item"><i class="bi bi-question-circle"></i> راهنما و پشتیبانی</a></li>
+              <li><hr class="menu-sep"></li>
+              <li><a href="login.html" class="dropdown-item menu-item menu-item-danger"><i class="bi bi-box-arrow-left"></i> خروج از حساب</a></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </header>
+    <!-- معرفی صفحه -->
+    <section class="page-intro">
+      <span class="intro-icon intro-coral"><i class="bi bi-bag-check-fill"></i></span>
+      <p>همه&zwnj;ی سفارش&zwnj;ها با جستجو، فیلتر وضعیت و روش پرداخت، جزئیات هر سفارش و عملیات گروهی مثل ثبت ارسال یا لغو.</p>
+      <nav class="crumbs" aria-label="مسیر صفحه">
+        <a href="index.html">داشبورد</a><i class="bi bi-chevron-left"></i><span>سفارش&zwnj;ها</span><i class="bi bi-chevron-left"></i><span aria-current="page">لیست سفارش&zwnj;ها</span>
+      </nav>
+    </section>
+
+    <div class="up-stats mb-4 xl:mb-6">
+      <div class="up-stat"><span class="stat-ico tone-primary"><i class="bi bi-bag"></i></span><div><b>۵۶</b><span>کل سفارش&zwnj;های این ماه</span></div></div>
+      <div class="up-stat"><span class="stat-ico tone-warning"><i class="bi bi-hourglass-split"></i></span><div><b>۱۰</b><span>در انتظار پرداخت</span></div></div>
+      <div class="up-stat"><span class="stat-ico tone-info"><i class="bi bi-truck"></i></span><div><b>۱۰</b><span>در حال ارسال</span></div></div>
+      <div class="up-stat"><span class="stat-ico tone-success"><i class="bi bi-check2-circle"></i></span><div><b>۲۰</b><span>تحویل&zwnj;شده</span></div></div>
+    </div>
+
+    <section class="panel">
+      <div class="panel-title">
+        <h3>همه&zwnj;ی سفارش&zwnj;ها</h3>
+        <a href="invoice.html" class="btn btn-coral btn-sm"><i class="bi bi-plus-lg"></i> ثبت سفارش دستی</a>
+      </div>
+
+      <!-- جدول سفارش&zwnj;ها - datatable.js -->
+      <div class="dt" id="ordersTable" data-datatable data-page-size="10" data-select data-export="orders">
+        <div class="dt-bar">
+          <label class="search-box">
+            <i class="bi bi-search"></i>
+            <input type="search" placeholder="جستجوی شماره، مشتری یا شهر..." aria-label="جستجوی سفارش&zwnj;ها" data-dt-search>
+          </label>
+          <select class="form-select" data-dt-filter="status" aria-label="فیلتر وضعیت">
+            <option value="">همه&zwnj;ی وضعیت&zwnj;ها</option>
+            <option value="pending">در انتظار پرداخت</option>
+            <option value="paid">پرداخت&zwnj;شده</option>
+            <option value="shipped">ارسال&zwnj;شده</option>
+            <option value="delivered">تحویل&zwnj;شده</option>
+            <option value="cancelled">لغوشده</option>
+          </select>
+          <select class="form-select" data-dt-filter="payment" aria-label="فیلتر روش پرداخت">
+            <option value="">همه&zwnj;ی روش&zwnj;های پرداخت</option>
+            <option value="card">کارت بانکی</option>
+            <option value="online">درگاه آنلاین</option>
+            <option value="wallet">کیف پول</option>
+            <option value="cod">پرداخت در محل</option>
+          </select>
+          <div class="dt-bar-end">
+            <div class="hs-dropdown relative [--placement:bottom-right] [--offset:2] [--auto-close:inside] dt-cols" data-dt-columns>
+              <button class="hs-dropdown-toggle btn btn-clay btn-sm dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="menu"><i class="bi bi-layout-three-columns"></i> ستون&zwnj;ها</button>
+              <div class="hs-dropdown-menu dropdown-menu menu-clay hidden"></div>
+            </div>
+            <button type="button" class="btn btn-clay btn-sm" data-dt-export><i class="bi bi-download"></i> خروجی CSV</button>
+          </div>
+        </div>
+
+        <div class="dt-bulk" data-dt-bulk hidden>
+          <span data-dt-count></span>
+          <button type="button" class="btn btn-clay" data-dt-action="ship"><i class="bi bi-truck"></i> ثبت ارسال</button>
+          <button type="button" class="btn btn-clay" data-dt-action="export"><i class="bi bi-filetype-csv"></i> خروجی</button>
+          <button type="button" class="btn btn-soft-red" data-dt-action="cancel"><i class="bi bi-x-circle"></i> لغو سفارش</button>
+          <button type="button" class="btn btn-ghost" data-dt-action="clear">لغو انتخاب</button>
+        </div>
+
+        <div class="dt-wrap">
+          <table class="table table-hover dt-table">
+            <thead>
+              <tr>
+                <th data-key="id" data-type="number">شماره</th>
+                <th data-key="customer">مشتری</th>
+                <th data-key="date">تاریخ</th>
+                <th data-key="city">شهر</th>
+                <th data-key="items" data-type="number">اقلام</th>
+                <th data-key="amount" data-type="number">مبلغ (تومان)</th>
+                <th data-key="payment">پرداخت</th>
+                <th data-key="status">وضعیت</th>
+                <th data-sortable="false" data-export="false" class="text-end">عملیات</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num-cell font-bold" data-value="1180">#۱۱۸۰</td>
+                <td data-value="آرش موسوی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/sara.svg" alt=""></span>آرش موسوی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۷/۲۶</td>
+                <td>تبریز</td>
+                <td class="num-cell" data-value="5">۵ کالا</td>
+                <td class="num-cell" data-value="6220000">۶٬۲۲۰٬۰۰۰</td>
+                <td data-value="online" data-export="درگاه آنلاین">درگاه آنلاین</td>
+                <td data-value="shipped" data-export="ارسال&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-info">ارسال&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۸۰" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۸۰" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>تبریز، خیابان نیایش، پلاک ۶۲</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>کیف لپ&zwnj;تاپ × ۲</li><li>پاوربانک × ۱</li><li>کیبورد مکانیکی × ۲</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۱۰۵۳۳۶۲</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">IR۵۸۰۰۰۰</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1179">#۱۱۷۹</td>
+                <td data-value="سارا حسینی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/ali.svg" alt=""></span>سارا حسینی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۷/۲۵</td>
+                <td>تبریز</td>
+                <td class="num-cell" data-value="3">۳ کالا</td>
+                <td class="num-cell" data-value="6370000">۶٬۳۷۰٬۰۰۰</td>
+                <td data-value="cod" data-export="پرداخت در محل">پرداخت در محل</td>
+                <td data-value="paid" data-export="پرداخت&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-success">پرداخت&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۷۹" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۷۹" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>تبریز، خیابان بهار، پلاک ۱۰</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>کیف لپ&zwnj;تاپ × ۱</li><li>هدفون بی&zwnj;سیم × ۱</li><li>ساعت هوشمند × ۱</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۶۵۱۸۵۱۸</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">-</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1178">#۱۱۷۸</td>
+                <td data-value="کاوه قاسمی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/negar.svg" alt=""></span>کاوه قاسمی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۷/۲۴</td>
+                <td>تهران</td>
+                <td class="num-cell" data-value="1">۱ کالا</td>
+                <td class="num-cell" data-value="780000">۷۸۰٬۰۰۰</td>
+                <td data-value="card" data-export="کارت بانکی">کارت بانکی</td>
+                <td data-value="pending" data-export="در انتظار پرداخت"><span class="badge badge-soft badge-status is-pill tone-warning">در انتظار پرداخت</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۷۸" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۷۸" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>تهران، خیابان ولیعصر، پلاک ۱۱۸</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>پاوربانک × ۱</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۳۷۰۲۷۸۶</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">-</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1177">#۱۱۷۷</td>
+                <td data-value="نرگس موسوی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/reza.svg" alt=""></span>نرگس موسوی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۷/۲۳</td>
+                <td>تهران</td>
+                <td class="num-cell" data-value="3">۳ کالا</td>
+                <td class="num-cell" data-value="10200000">۱۰٬۲۰۰٬۰۰۰</td>
+                <td data-value="online" data-export="درگاه آنلاین">درگاه آنلاین</td>
+                <td data-value="shipped" data-export="ارسال&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-info">ارسال&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۷۷" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۷۷" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>تهران، خیابان آزادی، پلاک ۵۵</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>کیبورد مکانیکی × ۱</li><li>ساعت هوشمند × ۲</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۲۱۸۹۹۵۴</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">IR۵۸۰۱۱۱</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1176">#۱۱۷۶</td>
+                <td data-value="رضا صادقی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/maryam.svg" alt=""></span>رضا صادقی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۷/۲۲</td>
+                <td>شیراز</td>
+                <td class="num-cell" data-value="3">۳ کالا</td>
+                <td class="num-cell" data-value="6040000">۶٬۰۴۰٬۰۰۰</td>
+                <td data-value="cod" data-export="پرداخت در محل">پرداخت در محل</td>
+                <td data-value="shipped" data-export="ارسال&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-info">ارسال&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۷۶" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۷۶" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>شیراز، خیابان انقلاب، پلاک ۱۱۷</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>کیف لپ&zwnj;تاپ × ۲</li><li>ساعت هوشمند × ۱</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۹۴۱۲۷۵۲</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">IR۵۸۰۱۴۸</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1175">#۱۱۷۵</td>
+                <td data-value="لیلا حسینی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/arash.svg" alt=""></span>لیلا حسینی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۷/۲۱</td>
+                <td>تهران</td>
+                <td class="num-cell" data-value="2">۲ کالا</td>
+                <td class="num-cell" data-value="2720000">۲٬۷۲۰٬۰۰۰</td>
+                <td data-value="cod" data-export="پرداخت در محل">پرداخت در محل</td>
+                <td data-value="paid" data-export="پرداخت&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-success">پرداخت&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۷۵" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۷۵" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>تهران، خیابان بهار، پلاک ۱۹</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>کیف لپ&zwnj;تاپ × ۱</li><li>کیبورد مکانیکی × ۱</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۹۷۶۰۶۰۶</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">-</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1174">#۱۱۷۴</td>
+                <td data-value="حسین رحیمی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/sara.svg" alt=""></span>حسین رحیمی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۷/۲۰</td>
+                <td>شیراز</td>
+                <td class="num-cell" data-value="3">۳ کالا</td>
+                <td class="num-cell" data-value="3150000">۳٬۱۵۰٬۰۰۰</td>
+                <td data-value="wallet" data-export="کیف پول">کیف پول</td>
+                <td data-value="delivered" data-export="تحویل&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-secondary">تحویل&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۷۴" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۷۴" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>شیراز، خیابان نیایش، پلاک ۸۰</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>پاوربانک × ۱</li><li>اسپیکر بلوتوث × ۱</li><li>کیف لپ&zwnj;تاپ × ۱</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۵۱۲۳۲۵۹</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">IR۵۸۰۲۲۲</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1173">#۱۱۷۳</td>
+                <td data-value="رضا احمدی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/ali.svg" alt=""></span>رضا احمدی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۷/۱۹</td>
+                <td>کرج</td>
+                <td class="num-cell" data-value="2">۲ کالا</td>
+                <td class="num-cell" data-value="3600000">۳٬۶۰۰٬۰۰۰</td>
+                <td data-value="card" data-export="کارت بانکی">کارت بانکی</td>
+                <td data-value="paid" data-export="پرداخت&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-success">پرداخت&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۷۳" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۷۳" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>کرج، خیابان نیایش، پلاک ۱۷۰</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>کیبورد مکانیکی × ۲</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۵۰۵۲۵۸۶</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">-</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1172">#۱۱۷۲</td>
+                <td data-value="پویا احمدی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/negar.svg" alt=""></span>پویا احمدی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۷/۱۸</td>
+                <td>مشهد</td>
+                <td class="num-cell" data-value="4">۴ کالا</td>
+                <td class="num-cell" data-value="5250000">۵٬۲۵۰٬۰۰۰</td>
+                <td data-value="card" data-export="کارت بانکی">کارت بانکی</td>
+                <td data-value="paid" data-export="پرداخت&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-success">پرداخت&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۷۲" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۷۲" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>مشهد، خیابان بهار، پلاک ۱۲۵</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>هدفون بی&zwnj;سیم × ۲</li><li>کیبورد مکانیکی × ۱</li><li>ماوس گیمینگ × ۱</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۱۹۶۳۵۳۱</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">-</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1171">#۱۱۷۱</td>
+                <td data-value="امیر محمدی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/reza.svg" alt=""></span>امیر محمدی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۷/۱۷</td>
+                <td>شیراز</td>
+                <td class="num-cell" data-value="3">۳ کالا</td>
+                <td class="num-cell" data-value="4150000">۴٬۱۵۰٬۰۰۰</td>
+                <td data-value="card" data-export="کارت بانکی">کارت بانکی</td>
+                <td data-value="paid" data-export="پرداخت&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-success">پرداخت&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۷۱" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۷۱" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>شیراز، خیابان آزادی، پلاک ۴۰</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>اسپیکر بلوتوث × ۲</li><li>هدفون بی&zwnj;سیم × ۱</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۹۰۳۵۸۳۶</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">-</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1170">#۱۱۷۰</td>
+                <td data-value="علی نوری"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/maryam.svg" alt=""></span>علی نوری</div></td>
+                <td class="num-cell">۱۴۰۵/۰۷/۱۶</td>
+                <td>اصفهان</td>
+                <td class="num-cell" data-value="1">۱ کالا</td>
+                <td class="num-cell" data-value="180000">۱۸۰٬۰۰۰</td>
+                <td data-value="wallet" data-export="کیف پول">کیف پول</td>
+                <td data-value="cancelled" data-export="لغوشده"><span class="badge badge-soft badge-status is-pill tone-danger">لغوشده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۷۰" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۷۰" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>اصفهان، خیابان انقلاب، پلاک ۱۵۵</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>کابل شارژ × ۱</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۸۱۴۸۴۷۸</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">-</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1169">#۱۱۶۹</td>
+                <td data-value="کاوه رحیمی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/arash.svg" alt=""></span>کاوه رحیمی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۷/۱۵</td>
+                <td>مشهد</td>
+                <td class="num-cell" data-value="3">۳ کالا</td>
+                <td class="num-cell" data-value="7100000">۷٬۱۰۰٬۰۰۰</td>
+                <td data-value="card" data-export="کارت بانکی">کارت بانکی</td>
+                <td data-value="delivered" data-export="تحویل&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-secondary">تحویل&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۶۹" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۶۹" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>مشهد، خیابان آزادی، پلاک ۸</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>اسپیکر بلوتوث × ۲</li><li>ساعت هوشمند × ۱</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۵۴۳۶۲۴۸</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">IR۵۸۰۴۰۷</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1168">#۱۱۶۸</td>
+                <td data-value="نرگس کاظمی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/sara.svg" alt=""></span>نرگس کاظمی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۷/۱۴</td>
+                <td>اصفهان</td>
+                <td class="num-cell" data-value="2">۲ کالا</td>
+                <td class="num-cell" data-value="1840000">۱٬۸۴۰٬۰۰۰</td>
+                <td data-value="online" data-export="درگاه آنلاین">درگاه آنلاین</td>
+                <td data-value="delivered" data-export="تحویل&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-secondary">تحویل&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۶۸" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۶۸" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>اصفهان، خیابان آزادی، پلاک ۲۶</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>کیف لپ&zwnj;تاپ × ۲</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۷۶۵۹۸۹۸</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">IR۵۸۰۴۴۴</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1167">#۱۱۶۷</td>
+                <td data-value="رضا احمدی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/ali.svg" alt=""></span>رضا احمدی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۷/۱۳</td>
+                <td>کرج</td>
+                <td class="num-cell" data-value="1">۱ کالا</td>
+                <td class="num-cell" data-value="180000">۱۸۰٬۰۰۰</td>
+                <td data-value="card" data-export="کارت بانکی">کارت بانکی</td>
+                <td data-value="pending" data-export="در انتظار پرداخت"><span class="badge badge-soft badge-status is-pill tone-warning">در انتظار پرداخت</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۶۷" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۶۷" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>کرج، خیابان انقلاب، پلاک ۳۴</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>کابل شارژ × ۱</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۶۱۰۰۷۰۹</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">-</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1166">#۱۱۶۶</td>
+                <td data-value="نرگس موسوی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/negar.svg" alt=""></span>نرگس موسوی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۷/۱۲</td>
+                <td>اصفهان</td>
+                <td class="num-cell" data-value="2">۲ کالا</td>
+                <td class="num-cell" data-value="2400000">۲٬۴۰۰٬۰۰۰</td>
+                <td data-value="cod" data-export="پرداخت در محل">پرداخت در محل</td>
+                <td data-value="paid" data-export="پرداخت&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-success">پرداخت&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۶۶" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۶۶" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>اصفهان، خیابان نیایش، پلاک ۱۳</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>ماوس گیمینگ × ۱</li><li>اسپیکر بلوتوث × ۱</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۹۴۷۰۴۷۶</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">-</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1165">#۱۱۶۵</td>
+                <td data-value="علی محمدی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/reza.svg" alt=""></span>علی محمدی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۷/۱۱</td>
+                <td>کرج</td>
+                <td class="num-cell" data-value="3">۳ کالا</td>
+                <td class="num-cell" data-value="2020000">۲٬۰۲۰٬۰۰۰</td>
+                <td data-value="online" data-export="درگاه آنلاین">درگاه آنلاین</td>
+                <td data-value="delivered" data-export="تحویل&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-secondary">تحویل&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۶۵" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۶۵" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>کرج، خیابان آزادی، پلاک ۶۶</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>کابل شارژ × ۱</li><li>کیف لپ&zwnj;تاپ × ۲</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۶۲۶۱۶۲۴</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">IR۵۸۰۵۵۵</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1164">#۱۱۶۴</td>
+                <td data-value="علی کریمی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/maryam.svg" alt=""></span>علی کریمی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۷/۱۰</td>
+                <td>تبریز</td>
+                <td class="num-cell" data-value="4">۴ کالا</td>
+                <td class="num-cell" data-value="3960000">۳٬۹۶۰٬۰۰۰</td>
+                <td data-value="card" data-export="کارت بانکی">کارت بانکی</td>
+                <td data-value="cancelled" data-export="لغوشده"><span class="badge badge-soft badge-status is-pill tone-danger">لغوشده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۶۴" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۶۴" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>تبریز، خیابان نیایش، پلاک ۱۷</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>کیبورد مکانیکی × ۲</li><li>کابل شارژ × ۲</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۹۵۲۶۳۹۱</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">-</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1163">#۱۱۶۳</td>
+                <td data-value="نرگس صادقی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/arash.svg" alt=""></span>نرگس صادقی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۷/۰۹</td>
+                <td>اصفهان</td>
+                <td class="num-cell" data-value="2">۲ کالا</td>
+                <td class="num-cell" data-value="2230000">۲٬۲۳۰٬۰۰۰</td>
+                <td data-value="wallet" data-export="کیف پول">کیف پول</td>
+                <td data-value="delivered" data-export="تحویل&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-secondary">تحویل&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۶۳" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۶۳" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>اصفهان، خیابان انقلاب، پلاک ۱۸</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>اسپیکر بلوتوث × ۱</li><li>پاوربانک × ۱</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۶۳۳۶۸۰۳</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">IR۵۸۰۶۲۹</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1162">#۱۱۶۲</td>
+                <td data-value="پویا رضایی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/sara.svg" alt=""></span>پویا رضایی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۷/۰۸</td>
+                <td>کرج</td>
+                <td class="num-cell" data-value="2">۲ کالا</td>
+                <td class="num-cell" data-value="8400000">۸٬۴۰۰٬۰۰۰</td>
+                <td data-value="card" data-export="کارت بانکی">کارت بانکی</td>
+                <td data-value="shipped" data-export="ارسال&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-info">ارسال&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۶۲" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۶۲" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>کرج، خیابان بهار، پلاک ۱۲۲</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>ساعت هوشمند × ۲</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۹۶۸۰۹۷۴</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">IR۵۸۰۶۶۶</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1161">#۱۱۶۱</td>
+                <td data-value="لیلا موسوی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/ali.svg" alt=""></span>لیلا موسوی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۷/۰۷</td>
+                <td>تهران</td>
+                <td class="num-cell" data-value="1">۱ کالا</td>
+                <td class="num-cell" data-value="950000">۹۵۰٬۰۰۰</td>
+                <td data-value="cod" data-export="پرداخت در محل">پرداخت در محل</td>
+                <td data-value="pending" data-export="در انتظار پرداخت"><span class="badge badge-soft badge-status is-pill tone-warning">در انتظار پرداخت</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۶۱" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۶۱" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>تهران، خیابان آزادی، پلاک ۷۲</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>ماوس گیمینگ × ۱</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۷۷۸۷۷۷۳</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">-</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1160">#۱۱۶۰</td>
+                <td data-value="پویا جعفری"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/negar.svg" alt=""></span>پویا جعفری</div></td>
+                <td class="num-cell">۱۴۰۵/۰۵/۱۳</td>
+                <td>مشهد</td>
+                <td class="num-cell" data-value="2">۲ کالا</td>
+                <td class="num-cell" data-value="1730000">۱٬۷۳۰٬۰۰۰</td>
+                <td data-value="online" data-export="درگاه آنلاین">درگاه آنلاین</td>
+                <td data-value="pending" data-export="در انتظار پرداخت"><span class="badge badge-soft badge-status is-pill tone-warning">در انتظار پرداخت</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۶۰" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۶۰" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>مشهد، خیابان انقلاب، پلاک ۱۵۶</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>پاوربانک × ۱</li><li>ماوس گیمینگ × ۱</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۴۶۲۲۳۰۸</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">-</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1159">#۱۱۵۹</td>
+                <td data-value="الهام کاظمی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/reza.svg" alt=""></span>الهام کاظمی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۶/۰۸</td>
+                <td>اصفهان</td>
+                <td class="num-cell" data-value="4">۴ کالا</td>
+                <td class="num-cell" data-value="2260000">۲٬۲۶۰٬۰۰۰</td>
+                <td data-value="card" data-export="کارت بانکی">کارت بانکی</td>
+                <td data-value="delivered" data-export="تحویل&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-secondary">تحویل&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۵۹" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۵۹" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>اصفهان، خیابان انقلاب، پلاک ۵۳</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>کابل شارژ × ۲</li><li>ماوس گیمینگ × ۲</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۶۲۳۰۰۰۵</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">IR۵۸۰۷۷۷</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1158">#۱۱۵۸</td>
+                <td data-value="لیلا قاسمی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/maryam.svg" alt=""></span>لیلا قاسمی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۵/۰۳</td>
+                <td>کرج</td>
+                <td class="num-cell" data-value="6">۶ کالا</td>
+                <td class="num-cell" data-value="9000000">۹٬۰۰۰٬۰۰۰</td>
+                <td data-value="online" data-export="درگاه آنلاین">درگاه آنلاین</td>
+                <td data-value="cancelled" data-export="لغوشده"><span class="badge badge-soft badge-status is-pill tone-danger">لغوشده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۵۸" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۵۸" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>کرج، خیابان بهار، پلاک ۵۴</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>کیبورد مکانیکی × ۲</li><li>هدفون بی&zwnj;سیم × ۲</li><li>اسپیکر بلوتوث × ۲</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۶۶۲۵۲۹۵</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">-</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1157">#۱۱۵۷</td>
+                <td data-value="مهدی کاظمی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/arash.svg" alt=""></span>مهدی کاظمی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۵/۰۹</td>
+                <td>کرج</td>
+                <td class="num-cell" data-value="2">۲ کالا</td>
+                <td class="num-cell" data-value="2500000">۲٬۵۰۰٬۰۰۰</td>
+                <td data-value="online" data-export="درگاه آنلاین">درگاه آنلاین</td>
+                <td data-value="shipped" data-export="ارسال&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-info">ارسال&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۵۷" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۵۷" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>کرج، خیابان نیایش، پلاک ۵۳</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>هدفون بی&zwnj;سیم × ۲</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۴۹۹۹۴۳۴</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">IR۵۸۰۸۵۱</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1156">#۱۱۵۶</td>
+                <td data-value="فاطمه قاسمی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/sara.svg" alt=""></span>فاطمه قاسمی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۶/۰۶</td>
+                <td>کرج</td>
+                <td class="num-cell" data-value="4">۴ کالا</td>
+                <td class="num-cell" data-value="2260000">۲٬۲۶۰٬۰۰۰</td>
+                <td data-value="wallet" data-export="کیف پول">کیف پول</td>
+                <td data-value="delivered" data-export="تحویل&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-secondary">تحویل&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۵۶" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۵۶" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>کرج، خیابان آزادی، پلاک ۱۷۲</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>کابل شارژ × ۲</li><li>ماوس گیمینگ × ۲</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۷۴۵۳۰۹۴</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">IR۵۸۰۸۸۸</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1155">#۱۱۵۵</td>
+                <td data-value="فاطمه رضایی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/ali.svg" alt=""></span>فاطمه رضایی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۵/۰۷</td>
+                <td>مشهد</td>
+                <td class="num-cell" data-value="2">۲ کالا</td>
+                <td class="num-cell" data-value="1560000">۱٬۵۶۰٬۰۰۰</td>
+                <td data-value="card" data-export="کارت بانکی">کارت بانکی</td>
+                <td data-value="pending" data-export="در انتظار پرداخت"><span class="badge badge-soft badge-status is-pill tone-warning">در انتظار پرداخت</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۵۵" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۵۵" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>مشهد، خیابان نیایش، پلاک ۱۱۴</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>پاوربانک × ۲</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۸۵۴۳۶۶۰</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">-</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1154">#۱۱۵۴</td>
+                <td data-value="حسین محمدی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/negar.svg" alt=""></span>حسین محمدی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۵/۰۴</td>
+                <td>تبریز</td>
+                <td class="num-cell" data-value="3">۳ کالا</td>
+                <td class="num-cell" data-value="2080000">۲٬۰۸۰٬۰۰۰</td>
+                <td data-value="online" data-export="درگاه آنلاین">درگاه آنلاین</td>
+                <td data-value="paid" data-export="پرداخت&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-success">پرداخت&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۵۴" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۵۴" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>تبریز، خیابان بهار، پلاک ۱۳۷</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>ماوس گیمینگ × ۲</li><li>کابل شارژ × ۱</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۱۸۲۴۷۵۳</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">-</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1153">#۱۱۵۳</td>
+                <td data-value="امیر کریمی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/reza.svg" alt=""></span>امیر کریمی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۶/۱۳</td>
+                <td>اصفهان</td>
+                <td class="num-cell" data-value="4">۴ کالا</td>
+                <td class="num-cell" data-value="7550000">۷٬۵۵۰٬۰۰۰</td>
+                <td data-value="online" data-export="درگاه آنلاین">درگاه آنلاین</td>
+                <td data-value="pending" data-export="در انتظار پرداخت"><span class="badge badge-soft badge-status is-pill tone-warning">در انتظار پرداخت</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۵۳" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۵۳" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>اصفهان، خیابان ولیعصر، پلاک ۱۲۹</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>ماوس گیمینگ × ۲</li><li>ساعت هوشمند × ۱</li><li>اسپیکر بلوتوث × ۱</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۹۸۳۴۲۴۷</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">-</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1152">#۱۱۵۲</td>
+                <td data-value="کاوه جعفری"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/maryam.svg" alt=""></span>کاوه جعفری</div></td>
+                <td class="num-cell">۱۴۰۵/۰۶/۰۵</td>
+                <td>تهران</td>
+                <td class="num-cell" data-value="4">۴ کالا</td>
+                <td class="num-cell" data-value="3960000">۳٬۹۶۰٬۰۰۰</td>
+                <td data-value="card" data-export="کارت بانکی">کارت بانکی</td>
+                <td data-value="delivered" data-export="تحویل&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-secondary">تحویل&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۵۲" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۵۲" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>تهران، خیابان ولیعصر، پلاک ۴۹</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>کیبورد مکانیکی × ۲</li><li>کابل شارژ × ۲</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۹۵۸۵۸۳۵</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">IR۵۸۱۰۳۶</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1151">#۱۱۵۱</td>
+                <td data-value="رضا کاظمی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/arash.svg" alt=""></span>رضا کاظمی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۵/۱۲</td>
+                <td>کرج</td>
+                <td class="num-cell" data-value="2">۲ کالا</td>
+                <td class="num-cell" data-value="2030000">۲٬۰۳۰٬۰۰۰</td>
+                <td data-value="wallet" data-export="کیف پول">کیف پول</td>
+                <td data-value="shipped" data-export="ارسال&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-info">ارسال&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۵۱" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۵۱" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>کرج، خیابان بهار، پلاک ۴۲</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>پاوربانک × ۱</li><li>هدفون بی&zwnj;سیم × ۱</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۱۵۴۴۲۴۴</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">IR۵۸۱۰۷۳</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1150">#۱۱۵۰</td>
+                <td data-value="رضا کریمی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/sara.svg" alt=""></span>رضا کریمی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۶/۱۸</td>
+                <td>اصفهان</td>
+                <td class="num-cell" data-value="3">۳ کالا</td>
+                <td class="num-cell" data-value="9320000">۹٬۳۲۰٬۰۰۰</td>
+                <td data-value="online" data-export="درگاه آنلاین">درگاه آنلاین</td>
+                <td data-value="pending" data-export="در انتظار پرداخت"><span class="badge badge-soft badge-status is-pill tone-warning">در انتظار پرداخت</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۵۰" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۵۰" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>اصفهان، خیابان نیایش، پلاک ۱۲</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>کیف لپ&zwnj;تاپ × ۱</li><li>ساعت هوشمند × ۲</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۶۹۱۰۱۵۹</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">-</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1149">#۱۱۴۹</td>
+                <td data-value="آرش محمدی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/ali.svg" alt=""></span>آرش محمدی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۶/۱۶</td>
+                <td>اصفهان</td>
+                <td class="num-cell" data-value="3">۳ کالا</td>
+                <td class="num-cell" data-value="4520000">۴٬۵۲۰٬۰۰۰</td>
+                <td data-value="card" data-export="کارت بانکی">کارت بانکی</td>
+                <td data-value="delivered" data-export="تحویل&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-secondary">تحویل&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۴۹" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۴۹" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>اصفهان، خیابان نیایش، پلاک ۱۳۸</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>کیبورد مکانیکی × ۲</li><li>کیف لپ&zwnj;تاپ × ۱</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۲۸۷۴۷۱۵</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">IR۵۸۱۱۴۷</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1148">#۱۱۴۸</td>
+                <td data-value="امیر موسوی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/negar.svg" alt=""></span>امیر موسوی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۵/۱۵</td>
+                <td>اصفهان</td>
+                <td class="num-cell" data-value="4">۴ کالا</td>
+                <td class="num-cell" data-value="5080000">۵٬۰۸۰٬۰۰۰</td>
+                <td data-value="online" data-export="درگاه آنلاین">درگاه آنلاین</td>
+                <td data-value="delivered" data-export="تحویل&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-secondary">تحویل&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۴۸" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۴۸" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>اصفهان، خیابان نیایش، پلاک ۱۳۰</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>پاوربانک × ۱</li><li>هدفون بی&zwnj;سیم × ۲</li><li>کیبورد مکانیکی × ۱</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۷۹۲۱۴۱۲</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">IR۵۸۱۱۸۴</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1147">#۱۱۴۷</td>
+                <td data-value="زهرا کریمی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/reza.svg" alt=""></span>زهرا کریمی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۶/۲۵</td>
+                <td>تبریز</td>
+                <td class="num-cell" data-value="3">۳ کالا</td>
+                <td class="num-cell" data-value="3280000">۳٬۲۸۰٬۰۰۰</td>
+                <td data-value="wallet" data-export="کیف پول">کیف پول</td>
+                <td data-value="shipped" data-export="ارسال&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-info">ارسال&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۴۷" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۴۷" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>تبریز، خیابان انقلاب، پلاک ۱۴۸</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>پاوربانک × ۱</li><li>هدفون بی&zwnj;سیم × ۲</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۳۱۹۸۷۱۷</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">IR۵۸۱۲۲۱</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1146">#۱۱۴۶</td>
+                <td data-value="سارا موسوی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/maryam.svg" alt=""></span>سارا موسوی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۵/۲۲</td>
+                <td>کرج</td>
+                <td class="num-cell" data-value="5">۵ کالا</td>
+                <td class="num-cell" data-value="5010000">۵٬۰۱۰٬۰۰۰</td>
+                <td data-value="online" data-export="درگاه آنلاین">درگاه آنلاین</td>
+                <td data-value="pending" data-export="در انتظار پرداخت"><span class="badge badge-soft badge-status is-pill tone-warning">در انتظار پرداخت</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۴۶" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۴۶" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>کرج، خیابان بهار، پلاک ۱۵۹</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>ماوس گیمینگ × ۱</li><li>پاوربانک × ۲</li><li>هدفون بی&zwnj;سیم × ۲</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۸۷۹۳۹۵۷</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">-</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1145">#۱۱۴۵</td>
+                <td data-value="کاوه کریمی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/arash.svg" alt=""></span>کاوه کریمی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۵/۰۹</td>
+                <td>شیراز</td>
+                <td class="num-cell" data-value="2">۲ کالا</td>
+                <td class="num-cell" data-value="1840000">۱٬۸۴۰٬۰۰۰</td>
+                <td data-value="cod" data-export="پرداخت در محل">پرداخت در محل</td>
+                <td data-value="paid" data-export="پرداخت&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-success">پرداخت&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۴۵" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۴۵" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>شیراز، خیابان ولیعصر، پلاک ۱۳۹</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>کیف لپ&zwnj;تاپ × ۲</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۸۶۹۷۰۸۲</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">-</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1144">#۱۱۴۴</td>
+                <td data-value="زهرا محمدی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/sara.svg" alt=""></span>زهرا محمدی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۶/۱۹</td>
+                <td>اصفهان</td>
+                <td class="num-cell" data-value="2">۲ کالا</td>
+                <td class="num-cell" data-value="2230000">۲٬۲۳۰٬۰۰۰</td>
+                <td data-value="cod" data-export="پرداخت در محل">پرداخت در محل</td>
+                <td data-value="cancelled" data-export="لغوشده"><span class="badge badge-soft badge-status is-pill tone-danger">لغوشده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۴۴" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۴۴" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>اصفهان، خیابان بهار، پلاک ۱۰</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>اسپیکر بلوتوث × ۱</li><li>پاوربانک × ۱</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۱۰۶۲۸۳۷</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">-</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1143">#۱۱۴۳</td>
+                <td data-value="امیر رحیمی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/ali.svg" alt=""></span>امیر رحیمی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۶/۰۷</td>
+                <td>مشهد</td>
+                <td class="num-cell" data-value="3">۳ کالا</td>
+                <td class="num-cell" data-value="2820000">۲٬۸۲۰٬۰۰۰</td>
+                <td data-value="online" data-export="درگاه آنلاین">درگاه آنلاین</td>
+                <td data-value="pending" data-export="در انتظار پرداخت"><span class="badge badge-soft badge-status is-pill tone-warning">در انتظار پرداخت</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۴۳" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۴۳" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>مشهد، خیابان انقلاب، پلاک ۱۲۰</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>ماوس گیمینگ × ۲</li><li>کیف لپ&zwnj;تاپ × ۱</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۶۹۴۴۳۳۷</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">-</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1142">#۱۱۴۲</td>
+                <td data-value="لیلا رحیمی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/negar.svg" alt=""></span>لیلا رحیمی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۶/۲۰</td>
+                <td>تهران</td>
+                <td class="num-cell" data-value="5">۵ کالا</td>
+                <td class="num-cell" data-value="9640000">۹٬۶۴۰٬۰۰۰</td>
+                <td data-value="cod" data-export="پرداخت در محل">پرداخت در محل</td>
+                <td data-value="delivered" data-export="تحویل&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-secondary">تحویل&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۴۲" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۴۲" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>تهران، خیابان آزادی، پلاک ۱۵۴</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>ساعت هوشمند × ۱</li><li>کیف لپ&zwnj;تاپ × ۲</li><li>کیبورد مکانیکی × ۲</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۶۵۹۰۰۶۷</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">IR۵۸۱۴۰۶</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1141">#۱۱۴۱</td>
+                <td data-value="نگار قاسمی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/reza.svg" alt=""></span>نگار قاسمی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۶/۰۸</td>
+                <td>مشهد</td>
+                <td class="num-cell" data-value="4">۴ کالا</td>
+                <td class="num-cell" data-value="10380000">۱۰٬۳۸۰٬۰۰۰</td>
+                <td data-value="online" data-export="درگاه آنلاین">درگاه آنلاین</td>
+                <td data-value="shipped" data-export="ارسال&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-info">ارسال&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۴۱" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۴۱" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>مشهد، خیابان بهار، پلاک ۵۷</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>کیبورد مکانیکی × ۱</li><li>ساعت هوشمند × ۲</li><li>کابل شارژ × ۱</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۱۵۳۹۵۷۹</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">IR۵۸۱۴۴۳</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1140">#۱۱۴۰</td>
+                <td data-value="نرگس کاظمی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/maryam.svg" alt=""></span>نرگس کاظمی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۶/۰۱</td>
+                <td>تهران</td>
+                <td class="num-cell" data-value="2">۲ کالا</td>
+                <td class="num-cell" data-value="3600000">۳٬۶۰۰٬۰۰۰</td>
+                <td data-value="cod" data-export="پرداخت در محل">پرداخت در محل</td>
+                <td data-value="pending" data-export="در انتظار پرداخت"><span class="badge badge-soft badge-status is-pill tone-warning">در انتظار پرداخت</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۴۰" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۴۰" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>تهران، خیابان ولیعصر، پلاک ۱۵۶</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>کیبورد مکانیکی × ۲</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۹۵۷۲۶۷۴</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">-</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1139">#۱۱۳۹</td>
+                <td data-value="سارا قاسمی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/arash.svg" alt=""></span>سارا قاسمی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۵/۲۰</td>
+                <td>اصفهان</td>
+                <td class="num-cell" data-value="5">۵ کالا</td>
+                <td class="num-cell" data-value="3710000">۳٬۷۱۰٬۰۰۰</td>
+                <td data-value="wallet" data-export="کیف پول">کیف پول</td>
+                <td data-value="delivered" data-export="تحویل&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-secondary">تحویل&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۳۹" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۳۹" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>اصفهان، خیابان انقلاب، پلاک ۱۰۴</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>کابل شارژ × ۲</li><li>ماوس گیمینگ × ۲</li><li>اسپیکر بلوتوث × ۱</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۸۴۴۴۰۸۳</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">IR۵۸۱۵۱۷</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1138">#۱۱۳۸</td>
+                <td data-value="الهام قاسمی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/sara.svg" alt=""></span>الهام قاسمی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۵/۱۵</td>
+                <td>شیراز</td>
+                <td class="num-cell" data-value="2">۲ کالا</td>
+                <td class="num-cell" data-value="2500000">۲٬۵۰۰٬۰۰۰</td>
+                <td data-value="card" data-export="کارت بانکی">کارت بانکی</td>
+                <td data-value="delivered" data-export="تحویل&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-secondary">تحویل&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۳۸" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۳۸" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>شیراز، خیابان بهار، پلاک ۴۱</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>هدفون بی&zwnj;سیم × ۲</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۳۷۶۹۴۶۵</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">IR۵۸۱۵۵۴</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1137">#۱۱۳۷</td>
+                <td data-value="سارا نوری"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/ali.svg" alt=""></span>سارا نوری</div></td>
+                <td class="num-cell">۱۴۰۵/۰۶/۲۳</td>
+                <td>تهران</td>
+                <td class="num-cell" data-value="3">۳ کالا</td>
+                <td class="num-cell" data-value="9850000">۹٬۸۵۰٬۰۰۰</td>
+                <td data-value="online" data-export="درگاه آنلاین">درگاه آنلاین</td>
+                <td data-value="paid" data-export="پرداخت&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-success">پرداخت&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۳۷" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۳۷" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>تهران، خیابان نیایش، پلاک ۴۲</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>اسپیکر بلوتوث × ۱</li><li>ساعت هوشمند × ۲</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۳۵۶۸۷۵۶</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">-</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1136">#۱۱۳۶</td>
+                <td data-value="حسین صادقی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/negar.svg" alt=""></span>حسین صادقی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۵/۰۶</td>
+                <td>تبریز</td>
+                <td class="num-cell" data-value="3">۳ کالا</td>
+                <td class="num-cell" data-value="5930000">۵٬۹۳۰٬۰۰۰</td>
+                <td data-value="online" data-export="درگاه آنلاین">درگاه آنلاین</td>
+                <td data-value="delivered" data-export="تحویل&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-secondary">تحویل&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۳۶" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۳۶" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>تبریز، خیابان ولیعصر، پلاک ۲۳</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>ساعت هوشمند × ۱</li><li>پاوربانک × ۱</li><li>ماوس گیمینگ × ۱</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۵۰۶۹۱۳۳</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">IR۵۸۱۶۲۸</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1135">#۱۱۳۵</td>
+                <td data-value="حسین رحیمی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/reza.svg" alt=""></span>حسین رحیمی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۵/۰۸</td>
+                <td>کرج</td>
+                <td class="num-cell" data-value="1">۱ کالا</td>
+                <td class="num-cell" data-value="920000">۹۲۰٬۰۰۰</td>
+                <td data-value="wallet" data-export="کیف پول">کیف پول</td>
+                <td data-value="paid" data-export="پرداخت&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-success">پرداخت&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۳۵" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۳۵" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>کرج، خیابان انقلاب، پلاک ۱۰۸</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>کیف لپ&zwnj;تاپ × ۱</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۱۵۷۵۷۶۹</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">-</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1134">#۱۱۳۴</td>
+                <td data-value="کاوه محمدی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/maryam.svg" alt=""></span>کاوه محمدی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۶/۲۵</td>
+                <td>شیراز</td>
+                <td class="num-cell" data-value="5">۵ کالا</td>
+                <td class="num-cell" data-value="11080000">۱۱٬۰۸۰٬۰۰۰</td>
+                <td data-value="online" data-export="درگاه آنلاین">درگاه آنلاین</td>
+                <td data-value="delivered" data-export="تحویل&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-secondary">تحویل&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۳۴" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۳۴" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>شیراز، خیابان انقلاب، پلاک ۹۶</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>کابل شارژ × ۱</li><li>ساعت هوشمند × ۲</li><li>هدفون بی&zwnj;سیم × ۲</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۹۲۳۷۲۷۷</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">IR۵۸۱۷۰۲</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1133">#۱۱۳۳</td>
+                <td data-value="فاطمه موسوی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/arash.svg" alt=""></span>فاطمه موسوی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۶/۰۲</td>
+                <td>کرج</td>
+                <td class="num-cell" data-value="1">۱ کالا</td>
+                <td class="num-cell" data-value="1450000">۱٬۴۵۰٬۰۰۰</td>
+                <td data-value="online" data-export="درگاه آنلاین">درگاه آنلاین</td>
+                <td data-value="shipped" data-export="ارسال&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-info">ارسال&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۳۳" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۳۳" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>کرج، خیابان آزادی، پلاک ۸۱</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>اسپیکر بلوتوث × ۱</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۶۱۷۳۹۵۱</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">IR۵۸۱۷۳۹</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1132">#۱۱۳۲</td>
+                <td data-value="لیلا رضایی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/sara.svg" alt=""></span>لیلا رضایی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۶/۲۲</td>
+                <td>اصفهان</td>
+                <td class="num-cell" data-value="5">۵ کالا</td>
+                <td class="num-cell" data-value="10010000">۱۰٬۰۱۰٬۰۰۰</td>
+                <td data-value="cod" data-export="پرداخت در محل">پرداخت در محل</td>
+                <td data-value="delivered" data-export="تحویل&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-secondary">تحویل&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۳۲" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۳۲" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>اصفهان، خیابان نیایش، پلاک ۹۵</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>کابل شارژ × ۲</li><li>ساعت هوشمند × ۲</li><li>هدفون بی&zwnj;سیم × ۱</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۴۳۲۸۰۳۴</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">IR۵۸۱۷۷۶</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1131">#۱۱۳۱</td>
+                <td data-value="علی جعفری"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/ali.svg" alt=""></span>علی جعفری</div></td>
+                <td class="num-cell">۱۴۰۵/۰۶/۲۰</td>
+                <td>تهران</td>
+                <td class="num-cell" data-value="3">۳ کالا</td>
+                <td class="num-cell" data-value="9320000">۹٬۳۲۰٬۰۰۰</td>
+                <td data-value="online" data-export="درگاه آنلاین">درگاه آنلاین</td>
+                <td data-value="shipped" data-export="ارسال&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-info">ارسال&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۳۱" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۳۱" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>تهران، خیابان آزادی، پلاک ۵۶</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>کیف لپ&zwnj;تاپ × ۱</li><li>ساعت هوشمند × ۲</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۳۷۷۴۵۱۷</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">IR۵۸۱۸۱۳</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1130">#۱۱۳۰</td>
+                <td data-value="نرگس محمدی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/negar.svg" alt=""></span>نرگس محمدی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۵/۲۸</td>
+                <td>کرج</td>
+                <td class="num-cell" data-value="5">۵ کالا</td>
+                <td class="num-cell" data-value="9540000">۹٬۵۴۰٬۰۰۰</td>
+                <td data-value="online" data-export="درگاه آنلاین">درگاه آنلاین</td>
+                <td data-value="paid" data-export="پرداخت&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-success">پرداخت&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۳۰" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۳۰" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>کرج، خیابان انقلاب، پلاک ۱۲۴</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>کابل شارژ × ۲</li><li>ساعت هوشمند × ۲</li><li>پاوربانک × ۱</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۳۴۰۴۴۹۸</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">-</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1129">#۱۱۲۹</td>
+                <td data-value="نرگس حسینی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/reza.svg" alt=""></span>نرگس حسینی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۵/۱۰</td>
+                <td>کرج</td>
+                <td class="num-cell" data-value="6">۶ کالا</td>
+                <td class="num-cell" data-value="11260000">۱۱٬۲۶۰٬۰۰۰</td>
+                <td data-value="online" data-export="درگاه آنلاین">درگاه آنلاین</td>
+                <td data-value="delivered" data-export="تحویل&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-secondary">تحویل&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۲۹" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۲۹" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>کرج، خیابان بهار، پلاک ۹</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>ساعت هوشمند × ۲</li><li>هدفون بی&zwnj;سیم × ۲</li><li>کابل شارژ × ۲</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۵۵۷۸۴۰۰</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">IR۵۸۱۸۸۷</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1128">#۱۱۲۸</td>
+                <td data-value="فاطمه کریمی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/maryam.svg" alt=""></span>فاطمه کریمی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۵/۲۶</td>
+                <td>مشهد</td>
+                <td class="num-cell" data-value="1">۱ کالا</td>
+                <td class="num-cell" data-value="1250000">۱٬۲۵۰٬۰۰۰</td>
+                <td data-value="online" data-export="درگاه آنلاین">درگاه آنلاین</td>
+                <td data-value="delivered" data-export="تحویل&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-secondary">تحویل&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۲۸" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۲۸" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>مشهد، خیابان نیایش، پلاک ۵۶</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>هدفون بی&zwnj;سیم × ۱</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۳۷۹۸۳۲۳</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">IR۵۸۱۹۲۴</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1127">#۱۱۲۷</td>
+                <td data-value="پویا موسوی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/arash.svg" alt=""></span>پویا موسوی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۶/۲۵</td>
+                <td>تهران</td>
+                <td class="num-cell" data-value="1">۱ کالا</td>
+                <td class="num-cell" data-value="920000">۹۲۰٬۰۰۰</td>
+                <td data-value="card" data-export="کارت بانکی">کارت بانکی</td>
+                <td data-value="paid" data-export="پرداخت&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-success">پرداخت&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۲۷" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۲۷" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>تهران، خیابان آزادی، پلاک ۱۱۸</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>کیف لپ&zwnj;تاپ × ۱</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۲۸۶۱۸۵۹</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">-</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1126">#۱۱۲۶</td>
+                <td data-value="کاوه محمدی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/sara.svg" alt=""></span>کاوه محمدی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۵/۲۱</td>
+                <td>مشهد</td>
+                <td class="num-cell" data-value="4">۴ کالا</td>
+                <td class="num-cell" data-value="8760000">۸٬۷۶۰٬۰۰۰</td>
+                <td data-value="wallet" data-export="کیف پول">کیف پول</td>
+                <td data-value="delivered" data-export="تحویل&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-secondary">تحویل&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۲۶" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۲۶" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>مشهد، خیابان بهار، پلاک ۱۴۳</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>ساعت هوشمند × ۲</li><li>کابل شارژ × ۲</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۲۹۴۳۷۷۰</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">IR۵۸۱۹۹۸</span></div>
+                </template>
+              </tr>
+              <tr>
+                <td class="num-cell font-bold" data-value="1125">#۱۱۲۵</td>
+                <td data-value="فاطمه حسینی"><div class="cell-user"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/ali.svg" alt=""></span>فاطمه حسینی</div></td>
+                <td class="num-cell">۱۴۰۵/۰۵/۲۳</td>
+                <td>تبریز</td>
+                <td class="num-cell" data-value="4">۴ کالا</td>
+                <td class="num-cell" data-value="4800000">۴٬۸۰۰٬۰۰۰</td>
+                <td data-value="online" data-export="درگاه آنلاین">درگاه آنلاین</td>
+                <td data-value="delivered" data-export="تحویل&zwnj;شده"><span class="badge badge-soft badge-status is-pill tone-secondary">تحویل&zwnj;شده</span></td>
+                <td>
+                  <div class="cell-actions">
+                    <a href="invoice.html" class="btn btn-ghost btn-icon btn-sm" aria-label="فاکتور سفارش ۱۱۲۵" title="فاکتور"><i class="bi bi-receipt"></i></a>
+                    <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سفارش ۱۱۲۵" title="حذف"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </td>
+                <template data-detail>
+                  <div><small>نشانی ارسال</small>تبریز، خیابان انقلاب، پلاک ۱۶۸</div>
+                  <div><small>کالاها</small><ul class="list-unstyled mb-0"><li>اسپیکر بلوتوث × ۲</li><li>ماوس گیمینگ × ۲</li></ul></div>
+                  <div><small>تلفن</small><span class="dir-ltr">۰۹۱۲۶۹۱۲۲۴۲</span></div>
+                  <div><small>کد پیگیری پستی</small><span class="dir-ltr">IR۵۸۲۰۳۵</span></div>
+                </template>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="dt-foot">
+          <span data-dt-info></span>
+          <label class="inline-flex items-center gap-2">نمایش
+            <select class="form-select form-select-sm" data-dt-size aria-label="تعداد در هر صفحه">
+              <option value="10" selected>۱۰</option><option value="25">۲۵</option><option value="50">۵۰</option>
+            </select>
+          </label>
+          <nav aria-label="صفحه&zwnj;بندی سفارش&zwnj;ها"><ul class="pagination pg-clay pagination-sm mb-0" data-dt-pages></ul></nav>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- toast used by App.notify() -->
+<div class="toast-container fixed bottom-0 start-0 p-4">
+  <div id="appToast" class="toast items-center" role="status" aria-live="polite" aria-atomic="true">
+    <div class="flex">
+      <div class="toast-body"><i class="bi bi-check2-circle ms-1"></i> <span id="appToastText"></span></div>
+      <button type="button" class="btn-close ms-2 m-auto" aria-label="بستن" data-toast-dismiss></button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/vendor/preline/preline.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/datatable.js"></script>
+<script src="assets/js/orders.js"></script>
+</body>
+</html>

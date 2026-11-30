@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="فهرست و مدیریت محصولات">
+  <title>محصولات | پنل مدیریت</title>
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <!-- theme first: applies light/dark before paint (no flash) -->
+  <script src="assets/js/theme.js"></script>
+
+  <!-- vendor (all local - works offline; see assets/vendor) -->
+  <link href="assets/vendor/vazirmatn/vazirmatn.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- template styles -->
+  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/components.css" rel="stylesheet">
+  <link href="assets/css/apps.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ============ سایدبار ============ -->
+  <aside class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="sidebar" aria-label="منوی اصلی">
+    <div class="offcanvas-header d-lg-none pb-0">
+      <button type="button" class="btn-close me-auto" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="بستن"></button>
+    </div>
+
+    <div class="sidebar-inner">
+      <div class="profile text-center">
+        <div class="avatar-ring mx-auto">
+          <img src="assets/img/avatar.jpg" alt="آواتار میا" class="avatar-img">
+        </div>
+        <h2 class="profile-hello">سلام، میا! <span aria-hidden="true">👋</span></h2>
+      </div>
+
+      <!-- منوی سایدبار -->
+      <nav class="side-nav">
+        <a href="index.html" class="side-link"><i class="bi bi-house-door-fill ic-green"></i><span>داشبورد</span></a>
+        <a href="#navUsers" class="side-link side-toggle" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="navUsers">
+          <i class="bi bi-people-fill ic-green"></i><span>کاربران</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </a>
+        <div class="collapse" id="navUsers">
+          <div class="side-sub">
+            <a href="users-list.html" class="side-sublink"><i class="bi bi-list-ul"></i><span>لیست کاربران</span></a>
+            <a href="profile.html" class="side-sublink"><i class="bi bi-person-circle"></i><span>پروفایل من</span></a>
+            <a href="user-details.html" class="side-sublink"><i class="bi bi-person-vcard"></i><span>جزئیات کاربر</span></a>
+          </div>
+        </div>
+        <a href="#navOrders" class="side-link side-toggle" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="navOrders">
+          <i class="bi bi-bag-check-fill ic-green"></i><span>سفارش&zwnj;ها</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </a>
+        <div class="collapse" id="navOrders">
+          <div class="side-sub">
+            <a href="orders.html" class="side-sublink"><i class="bi bi-list-check"></i><span>لیست سفارش&zwnj;ها</span></a>
+            <a href="invoice.html" class="side-sublink"><i class="bi bi-receipt"></i><span>فاکتور</span></a>
+          </div>
+        </div>
+        <a href="products.html" class="side-link active" aria-current="page"><i class="bi bi-box-seam-fill ic-green"></i><span>محصولات</span></a>
+        <a href="reports.html" class="side-link"><i class="bi bi-graph-up-arrow ic-green"></i><span>گزارش&zwnj;ها</span></a>
+        <a href="#navUiBasic" class="side-link side-toggle" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="navUiBasic">
+          <i class="bi bi-grid-1x2-fill ic-green"></i><span>رابط کاربری پایه</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </a>
+        <div class="collapse" id="navUiBasic">
+          <div class="side-sub">
+            <a href="buttons.html" class="side-sublink"><i class="bi bi-ui-radios"></i><span>دکمه&zwnj;ها</span></a>
+            <a href="alerts.html" class="side-sublink"><i class="bi bi-exclamation-octagon-fill"></i><span>هشدارها</span></a>
+            <a href="toasts.html" class="side-sublink"><i class="bi bi-chat-left-dots-fill"></i><span>اعلان&zwnj;های موقت</span></a>
+            <a href="badges.html" class="side-sublink"><i class="bi bi-tags-fill"></i><span>نشان&zwnj;ها</span></a>
+            <a href="cards.html" class="side-sublink"><i class="bi bi-postcard-fill"></i><span>کارت&zwnj;ها</span></a>
+            <a href="tabs.html" class="side-sublink"><i class="bi bi-segmented-nav"></i><span>تب&zwnj;ها</span></a>
+            <a href="breadcrumb.html" class="side-sublink"><i class="bi bi-signpost-split-fill"></i><span>نشانگر صفحات</span></a>
+            <a href="pagination.html" class="side-sublink"><i class="bi bi-123"></i><span>صفحه&zwnj;بندی</span></a>
+            <a href="collapse.html" class="side-sublink"><i class="bi bi-arrows-collapse-vertical"></i><span>جمع&zwnj;شونده</span></a>
+            <a href="accordion.html" class="side-sublink"><i class="bi bi-chevron-bar-expand"></i><span>آکاردئون</span></a>
+            <a href="dropdown.html" class="side-sublink"><i class="bi bi-menu-button-wide-fill"></i><span>منوی کشویی</span></a>
+            <a href="modal.html" class="side-sublink"><i class="bi bi-window-stack"></i><span>پنجره&zwnj;ی مودال</span></a>
+            <a href="offcanvas.html" class="side-sublink"><i class="bi bi-layout-sidebar-inset-reverse"></i><span>پنل کناری</span></a>
+            <a href="popovers.html" class="side-sublink"><i class="bi bi-chat-square-text-fill"></i><span>پاپ&zwnj;اوورها</span></a>
+            <a href="tooltips.html" class="side-sublink"><i class="bi bi-info-square-fill"></i><span>راهنمای ابزار</span></a>
+            <a href="progress.html" class="side-sublink"><i class="bi bi-bar-chart-steps"></i><span>نوار پیشرفت</span></a>
+            <a href="spinners.html" class="side-sublink"><i class="bi bi-arrow-repeat"></i><span>نشانگر بارگذاری</span></a>
+            <a href="placeholders.html" class="side-sublink"><i class="bi bi-hourglass-split"></i><span>جانگهدارها</span></a>
+            <a href="avatars.html" class="side-sublink"><i class="bi bi-person-circle"></i><span>آواتارها</span></a>
+          </div>
+        </div>
+        <a href="#navForms" class="side-link side-toggle" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="navForms">
+          <i class="bi bi-ui-checks ic-green"></i><span>فرم&zwnj;ها</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </a>
+        <div class="collapse" id="navForms">
+          <div class="side-sub">
+            <a href="forms-basic.html" class="side-sublink"><i class="bi bi-input-cursor-text"></i><span>عناصر پایه فرم</span></a>
+            <a href="datepicker.html" class="side-sublink"><i class="bi bi-calendar3"></i><span>انتخاب تاریخ</span></a>
+            <a href="forms-editors.html" class="side-sublink"><i class="bi bi-pencil-square"></i><span>ویرایشگر متن</span></a>
+          </div>
+        </div>
+        <a href="#navTables" class="side-link side-toggle" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="navTables">
+          <i class="bi bi-table ic-green"></i><span>جدول&zwnj;ها</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </a>
+        <div class="collapse" id="navTables">
+          <div class="side-sub">
+            <a href="tables-basic.html" class="side-sublink"><i class="bi bi-table"></i><span>جدول&zwnj;های ساده</span></a>
+            <a href="tables-advanced.html" class="side-sublink"><i class="bi bi-grid-3x3-gap-fill"></i><span>جدول&zwnj;های پیشرفته</span></a>
+          </div>
+        </div>
+        <a href="#navPages" class="side-link side-toggle" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="navPages">
+          <i class="bi bi-layers-fill ic-green"></i><span>صفحه&zwnj;های نمونه</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </a>
+        <div class="collapse" id="navPages">
+          <div class="side-sub">
+            <a href="pricing.html" class="side-sublink"><i class="bi bi-gem"></i><span>قیمت&zwnj;گذاری</span></a>
+            <a href="help.html" class="side-sublink"><i class="bi bi-question-circle-fill"></i><span>راهنما و پشتیبانی</span></a>
+            <a href="login.html" class="side-sublink"><i class="bi bi-box-arrow-in-left"></i><span>ورود</span></a>
+            <a href="register.html" class="side-sublink"><i class="bi bi-person-plus-fill"></i><span>ثبت&zwnj;نام</span></a>
+            <a href="forgot-password.html" class="side-sublink"><i class="bi bi-key-fill"></i><span>فراموشی رمز</span></a>
+            <a href="404.html" class="side-sublink"><i class="bi bi-exclamation-triangle-fill"></i><span>خطای ۴۰۴</span></a>
+          </div>
+        </div>
+        <a href="charts.html" class="side-link"><i class="bi bi-pie-chart-fill ic-green"></i><span>نمودارها</span></a>
+        <a href="#navApps" class="side-link side-toggle" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="navApps">
+          <i class="bi bi-grid-3x3-gap-fill ic-green"></i><span>اپلیکیشن&zwnj;ها</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </a>
+        <div class="collapse" id="navApps">
+          <div class="side-sub">
+            <a href="inbox.html" class="side-sublink"><i class="bi bi-envelope-fill"></i><span>صندوق پیام</span></a>
+            <a href="calendar.html" class="side-sublink"><i class="bi bi-calendar3"></i><span>تقویم</span></a>
+            <a href="notifications.html" class="side-sublink"><i class="bi bi-bell-fill"></i><span>اعلان&zwnj;ها</span></a>
+          </div>
+        </div>
+        <a href="settings.html" class="side-link"><i class="bi bi-gear-fill ic-green"></i><span>تنظیمات</span></a>
+      </nav>
+
+      <div class="premium-card text-center">
+        <img src="assets/img/crown.jpg" alt="" class="premium-crown">
+        <h3>سفارش قالب</h3>
+        <p>این قالب را برای پروژه&zwnj;ی خود تهیه کنید!</p>
+        <a href="pricing.html" class="btn btn-coral btn-sm">خرید</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ محتوای اصلی ============ -->
+  <main class="main">
+
+    <!-- ============ نوار بالا ============ -->
+    <header class="topbar">
+      <button class="icon-btn d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="باز کردن منو">
+        <i class="bi bi-list"></i>
+      </button>
+
+      <h1 class="page-title">محصولات</h1>
+
+      <form class="search-box" role="search" onsubmit="return false">
+        <i class="bi bi-search"></i>
+        <input type="search" placeholder="جستجو..." aria-label="جستجو">
+      </form>
+
+      <div class="topbar-actions">
+
+        <!-- تم روشن / تیره (theme.js) -->
+        <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="تغییر به تم تیره" title="تم تیره">
+          <i class="bi bi-moon-stars-fill ic-moon"></i>
+        </button>
+
+        <!-- اعلان&zwnj;ها: هر .notif-item.unread یکی به شمارنده اضافه می&zwnj;کند (app.js) -->
+        <div class="dropdown">
+          <button class="icon-btn" type="button" id="notifBtn" data-bs-toggle="dropdown" data-bs-auto-close="outside" data-bs-offset="0,12" aria-expanded="false" aria-label="اعلان&zwnj;ها">
+            <i class="bi bi-bell-fill ic-gold"></i>
+            <span class="badge-dot" id="notifBadge"></span>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end menu-clay notif-menu" aria-labelledby="notifBtn">
+            <div class="menu-head">
+              <strong>اعلان&zwnj;ها</strong>
+              <span class="menu-count" id="notifCount"></span>
+              <button type="button" class="menu-link js-mark-all">خواندن همه</button>
+            </div>
+            <ul class="notif-list">
+            <li>
+              <a href="users-list.html" class="dropdown-item notif-item unread">
+                <span class="notif-icon tone-primary"><i class="bi bi-person-plus-fill"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text">کاربر جدید <b>سارا رحیمی</b> ثبت&zwnj;نام کرد.</span>
+                  <time>۵ دقیقه پیش</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="orders.html" class="dropdown-item notif-item unread">
+                <span class="notif-icon tone-success"><i class="bi bi-bag-check-fill"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text">سفارش <b>#۱۰۴۸</b> با موفقیت پرداخت شد.</span>
+                  <time>۱ ساعت پیش</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="settings.html" class="dropdown-item notif-item unread">
+                <span class="notif-icon tone-warning"><i class="bi bi-hdd-fill"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text">فضای ذخیره&zwnj;سازی سرور به <b>۸۵٪</b> رسیده است.</span>
+                  <time>امروز</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="reports.html" class="dropdown-item notif-item">
+                <span class="notif-icon tone-info"><i class="bi bi-chat-left-text-fill"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text"><b>علی مرادی</b> روی گزارش ماهانه نظر داد.</span>
+                  <time>دیروز</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="settings.html" class="dropdown-item notif-item">
+                <span class="notif-icon tone-secondary"><i class="bi bi-check2-circle"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text">پشتیبان&zwnj;گیری خودکار هفتگی انجام شد.</span>
+                  <time>۲ روز پیش</time>
+                </span>
+              </a>
+            </li>
+            </ul>
+            <p class="notif-empty" hidden><i class="bi bi-check2-all"></i> همه&zwnj;ی اعلان&zwnj;ها خوانده شد.</p>
+            <a href="notifications.html" class="menu-foot">مشاهده&zwnj;ی همه&zwnj;ی اعلان&zwnj;ها <i class="bi bi-arrow-left"></i></a>
+          </div>
+        </div>
+
+        <!-- پروفایل -->
+        <div class="dropdown">
+          <button class="icon-btn icon-btn-green" type="button" id="profileBtn" data-bs-toggle="dropdown" data-bs-offset="0,12" aria-expanded="false" aria-label="حساب کاربری">
+            <i class="bi bi-person-fill"></i>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end menu-clay profile-menu" aria-labelledby="profileBtn">
+            <div class="profile-card">
+              <img src="assets/img/avatar.jpg" alt="" class="profile-card-img">
+              <div class="profile-card-info">
+                <strong>میا رضایی</strong>
+                <span>mia@example.com</span>
+              </div>
+              <span class="plan-pill">رایگان</span>
+            </div>
+            <ul class="menu-list">
+              <li><a href="profile.html" class="dropdown-item menu-item"><i class="bi bi-person"></i> پروفایل من</a></li>
+              <li><a href="inbox.html" class="dropdown-item menu-item"><i class="bi bi-envelope"></i> پیام&zwnj;ها</a></li>
+              <li><a href="settings.html" class="dropdown-item menu-item"><i class="bi bi-gear"></i> تنظیمات</a></li>
+              <li><a href="pricing.html" class="dropdown-item menu-item menu-item-accent"><i class="bi bi-gem"></i> ارتقا به نسخه&zwnj;ی حرفه&zwnj;ای</a></li>
+              <li><a href="help.html" class="dropdown-item menu-item"><i class="bi bi-question-circle"></i> راهنما و پشتیبانی</a></li>
+              <li><hr class="menu-sep"></li>
+              <li><a href="login.html" class="dropdown-item menu-item menu-item-danger"><i class="bi bi-box-arrow-left"></i> خروج از حساب</a></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </header>
+    <!-- معرفی صفحه -->
+    <section class="page-intro">
+      <span class="intro-icon intro-green"><i class="bi bi-box-seam-fill"></i></span>
+      <p>همه&zwnj;ی محصولات با جستجو، فیلتر دسته و موجودی، مرتب&zwnj;سازی، نمایش شبکه&zwnj;ای یا فهرستی و افزودن محصول جدید.</p>
+      <nav class="crumbs" aria-label="مسیر صفحه">
+        <a href="index.html">داشبورد</a><i class="bi bi-chevron-left"></i><span aria-current="page">محصولات</span>
+      </nav>
+    </section>
+
+    <div class="up-stats mb-3 mb-xl-4">
+      <div class="up-stat"><span class="stat-ico tone-primary"><i class="bi bi-box-seam"></i></span><div><b>۱۲</b><span>محصول فعال</span></div></div>
+      <div class="up-stat"><span class="stat-ico tone-success"><i class="bi bi-cash-coin"></i></span><div><b>۴۸٫۶ م</b><span>فروش امروز (تومان)</span></div></div>
+      <div class="up-stat"><span class="stat-ico tone-warning"><i class="bi bi-exclamation-triangle"></i></span><div><b>۴</b><span>رو به اتمام</span></div></div>
+      <div class="up-stat"><span class="stat-ico tone-danger"><i class="bi bi-x-octagon"></i></span><div><b>۲</b><span>ناموجود</span></div></div>
+    </div>
+
+    <section class="panel">
+      <!-- نوار ابزار: جستجو، فیلتر، مرتب&zwnj;سازی و نوع نمایش (products.js) -->
+      <div class="product-toolbar">
+        <label class="search-box">
+          <i class="bi bi-search"></i>
+          <input type="search" placeholder="جستجوی نام یا کد کالا..." aria-label="جستجوی محصولات" class="js-p-search">
+        </label>
+        <select class="form-select js-p-cat" aria-label="دسته&zwnj;بندی">
+          <option value="">همه&zwnj;ی دسته&zwnj;ها</option>
+          <option value="audio">صوتی</option>
+          <option value="wear">پوشیدنی</option>
+          <option value="acc">لوازم جانبی</option>
+          <option value="mobile">موبایل</option>
+        </select>
+        <select class="form-select js-p-state" aria-label="وضعیت موجودی">
+          <option value="">همه&zwnj;ی وضعیت&zwnj;ها</option><option value="in">موجود</option><option value="low">رو به اتمام</option><option value="out">ناموجود</option>
+        </select>
+        <select class="form-select js-p-sort" aria-label="مرتب&zwnj;سازی">
+          <option value="age">جدیدترین</option><option value="sales">پرفروش&zwnj;ترین</option><option value="price-asc">ارزان&zwnj;ترین</option><option value="price-desc">گران&zwnj;ترین</option><option value="stock">کمترین موجودی</option>
+        </select>
+        <div class="product-toolbar-end">
+          <div class="seg-group js-p-view" role="group" aria-label="نوع نمایش">
+            <button type="button" class="seg active" aria-pressed="true" data-view="grid" aria-label="نمایش شبکه&zwnj;ای"><i class="bi bi-grid-3x3-gap"></i></button>
+            <button type="button" class="seg" aria-pressed="false" data-view="list" aria-label="نمایش فهرستی"><i class="bi bi-list-ul"></i></button>
+          </div>
+          <button type="button" class="btn btn-coral" data-bs-toggle="modal" data-bs-target="#productModal"><i class="bi bi-plus-lg"></i> افزودن محصول</button>
+        </div>
+      </div>
+      <p class="product-count js-p-count" aria-live="polite"></p>
+
+      <div class="product-grid js-p-grid">
+        <article class="product-card" data-name="هدفون بی&zwnj;سیم" data-cat="audio" data-state="in" data-price="1250000" data-stock="34" data-sales="248" data-age="12">
+          <div class="product-art tone-primary"><i class="bi bi-headphones"></i><span class="badge badge-soft badge-status is-pill tone-success">موجود</span></div>
+          <div class="product-body">
+            <div class="product-main">
+              <span class="product-cat">صوتی، <span class="dir-ltr">HP-200</span></span>
+              <h3>هدفون بی&zwnj;سیم</h3>
+              <div class="product-price">۱٬۲۵۰٬۰۰۰ <small>تومان</small></div>
+            </div>
+            <div class="product-meta">
+              <div class="product-stock"><span>موجودی: <b>۳۴</b></span><div class="progress-mini"><span style="width:23%"></span></div></div>
+              <span class="product-sales"><i class="bi bi-graph-up"></i> ۲۴۸ فروش</span>
+            </div>
+            <div class="product-actions">
+              <button type="button" class="btn btn-clay btn-sm js-edit"><i class="bi bi-pencil"></i> ویرایش</button>
+              <button type="button" class="btn btn-soft-red btn-icon btn-sm js-delete" aria-label="حذف هدفون بی&zwnj;سیم"><i class="bi bi-trash3"></i></button>
+            </div>
+          </div>
+        </article>
+        <article class="product-card" data-name="ساعت هوشمند" data-cat="wear" data-state="in" data-price="4200000" data-stock="12" data-sales="186" data-age="30">
+          <div class="product-art tone-success"><i class="bi bi-smartwatch"></i><span class="badge badge-soft badge-status is-pill tone-success">موجود</span></div>
+          <div class="product-body">
+            <div class="product-main">
+              <span class="product-cat">پوشیدنی، <span class="dir-ltr">SW-5</span></span>
+              <h3>ساعت هوشمند</h3>
+              <div class="product-price">۴٬۲۰۰٬۰۰۰ <small>تومان</small></div>
+            </div>
+            <div class="product-meta">
+              <div class="product-stock"><span>موجودی: <b>۱۲</b></span><div class="progress-mini"><span style="width:8%"></span></div></div>
+              <span class="product-sales"><i class="bi bi-graph-up"></i> ۱۸۶ فروش</span>
+            </div>
+            <div class="product-actions">
+              <button type="button" class="btn btn-clay btn-sm js-edit"><i class="bi bi-pencil"></i> ویرایش</button>
+              <button type="button" class="btn btn-soft-red btn-icon btn-sm js-delete" aria-label="حذف ساعت هوشمند"><i class="bi bi-trash3"></i></button>
+            </div>
+          </div>
+        </article>
+        <article class="product-card" data-name="کیبورد مکانیکی" data-cat="acc" data-state="out" data-price="1800000" data-stock="0" data-sales="142" data-age="45">
+          <div class="product-art tone-warning"><i class="bi bi-keyboard"></i><span class="badge badge-soft badge-status is-pill tone-danger">ناموجود</span></div>
+          <div class="product-body">
+            <div class="product-main">
+              <span class="product-cat">لوازم جانبی، <span class="dir-ltr">KB-87</span></span>
+              <h3>کیبورد مکانیکی</h3>
+              <div class="product-price">۱٬۸۰۰٬۰۰۰ <small>تومان</small></div>
+            </div>
+            <div class="product-meta">
+              <div class="product-stock"><span>موجودی: <b>۰</b></span><div class="progress-mini"><span style="width:0%"></span></div></div>
+              <span class="product-sales"><i class="bi bi-graph-up"></i> ۱۴۲ فروش</span>
+            </div>
+            <div class="product-actions">
+              <button type="button" class="btn btn-clay btn-sm js-edit"><i class="bi bi-pencil"></i> ویرایش</button>
+              <button type="button" class="btn btn-soft-red btn-icon btn-sm js-delete" aria-label="حذف کیبورد مکانیکی"><i class="bi bi-trash3"></i></button>
+            </div>
+          </div>
+        </article>
+        <article class="product-card" data-name="ماوس گیمینگ" data-cat="acc" data-state="in" data-price="950000" data-stock="58" data-sales="121" data-age="8">
+          <div class="product-art tone-info"><i class="bi bi-mouse3"></i><span class="badge badge-soft badge-status is-pill tone-success">موجود</span></div>
+          <div class="product-body">
+            <div class="product-main">
+              <span class="product-cat">لوازم جانبی، <span class="dir-ltr">MS-7</span></span>
+              <h3>ماوس گیمینگ</h3>
+              <div class="product-price">۹۵۰٬۰۰۰ <small>تومان</small></div>
+            </div>
+            <div class="product-meta">
+              <div class="product-stock"><span>موجودی: <b>۵۸</b></span><div class="progress-mini"><span style="width:39%"></span></div></div>
+              <span class="product-sales"><i class="bi bi-graph-up"></i> ۱۲۱ فروش</span>
+            </div>
+            <div class="product-actions">
+              <button type="button" class="btn btn-clay btn-sm js-edit"><i class="bi bi-pencil"></i> ویرایش</button>
+              <button type="button" class="btn btn-soft-red btn-icon btn-sm js-delete" aria-label="حذف ماوس گیمینگ"><i class="bi bi-trash3"></i></button>
+            </div>
+          </div>
+        </article>
+        <article class="product-card" data-name="اسپیکر بلوتوث" data-cat="audio" data-state="in" data-price="1450000" data-stock="21" data-sales="98" data-age="20">
+          <div class="product-art tone-secondary"><i class="bi bi-speaker"></i><span class="badge badge-soft badge-status is-pill tone-success">موجود</span></div>
+          <div class="product-body">
+            <div class="product-main">
+              <span class="product-cat">صوتی، <span class="dir-ltr">SP-3</span></span>
+              <h3>اسپیکر بلوتوث</h3>
+              <div class="product-price">۱٬۴۵۰٬۰۰۰ <small>تومان</small></div>
+            </div>
+            <div class="product-meta">
+              <div class="product-stock"><span>موجودی: <b>۲۱</b></span><div class="progress-mini"><span style="width:14%"></span></div></div>
+              <span class="product-sales"><i class="bi bi-graph-up"></i> ۹۸ فروش</span>
+            </div>
+            <div class="product-actions">
+              <button type="button" class="btn btn-clay btn-sm js-edit"><i class="bi bi-pencil"></i> ویرایش</button>
+              <button type="button" class="btn btn-soft-red btn-icon btn-sm js-delete" aria-label="حذف اسپیکر بلوتوث"><i class="bi bi-trash3"></i></button>
+            </div>
+          </div>
+        </article>
+        <article class="product-card" data-name="پاوربانک ۲۰ هزار" data-cat="mobile" data-state="in" data-price="780000" data-stock="73" data-sales="264" data-age="2">
+          <div class="product-art tone-primary"><i class="bi bi-battery-charging"></i><span class="badge badge-soft badge-status is-pill tone-success">موجود</span></div>
+          <div class="product-body">
+            <div class="product-main">
+              <span class="product-cat">موبایل، <span class="dir-ltr">PB-20</span></span>
+              <h3>پاوربانک ۲۰ هزار</h3>
+              <div class="product-price">۷۸۰٬۰۰۰ <small>تومان</small></div>
+            </div>
+            <div class="product-meta">
+              <div class="product-stock"><span>موجودی: <b>۷۳</b></span><div class="progress-mini"><span style="width:49%"></span></div></div>
+              <span class="product-sales"><i class="bi bi-graph-up"></i> ۲۶۴ فروش</span>
+            </div>
+            <div class="product-actions">
+              <button type="button" class="btn btn-clay btn-sm js-edit"><i class="bi bi-pencil"></i> ویرایش</button>
+              <button type="button" class="btn btn-soft-red btn-icon btn-sm js-delete" aria-label="حذف پاوربانک ۲۰ هزار"><i class="bi bi-trash3"></i></button>
+            </div>
+          </div>
+        </article>
+        <article class="product-card" data-name="کیف لپ&zwnj;تاپ" data-cat="acc" data-state="low" data-price="920000" data-stock="9" data-sales="57" data-age="60">
+          <div class="product-art tone-dark"><i class="bi bi-briefcase"></i><span class="badge badge-soft badge-status is-pill tone-warning">رو به اتمام</span></div>
+          <div class="product-body">
+            <div class="product-main">
+              <span class="product-cat">لوازم جانبی، <span class="dir-ltr">BG-15</span></span>
+              <h3>کیف لپ&zwnj;تاپ</h3>
+              <div class="product-price">۹۲۰٬۰۰۰ <small>تومان</small></div>
+            </div>
+            <div class="product-meta">
+              <div class="product-stock"><span>موجودی: <b>۹</b></span><div class="progress-mini"><span style="width:6%"></span></div></div>
+              <span class="product-sales"><i class="bi bi-graph-up"></i> ۵۷ فروش</span>
+            </div>
+            <div class="product-actions">
+              <button type="button" class="btn btn-clay btn-sm js-edit"><i class="bi bi-pencil"></i> ویرایش</button>
+              <button type="button" class="btn btn-soft-red btn-icon btn-sm js-delete" aria-label="حذف کیف لپ&zwnj;تاپ"><i class="bi bi-trash3"></i></button>
+            </div>
+          </div>
+        </article>
+        <article class="product-card" data-name="کابل شارژ USB-C" data-cat="mobile" data-state="in" data-price="180000" data-stock="150" data-sales="410" data-age="4">
+          <div class="product-art tone-info"><i class="bi bi-usb-c"></i><span class="badge badge-soft badge-status is-pill tone-success">موجود</span></div>
+          <div class="product-body">
+            <div class="product-main">
+              <span class="product-cat">موبایل، <span class="dir-ltr">CB-1</span></span>
+              <h3>کابل شارژ USB-C</h3>
+              <div class="product-price">۱۸۰٬۰۰۰ <small>تومان</small></div>
+            </div>
+            <div class="product-meta">
+              <div class="product-stock"><span>موجودی: <b>۱۵۰</b></span><div class="progress-mini"><span style="width:100%"></span></div></div>
+              <span class="product-sales"><i class="bi bi-graph-up"></i> ۴۱۰ فروش</span>
+            </div>
+            <div class="product-actions">
+              <button type="button" class="btn btn-clay btn-sm js-edit"><i class="bi bi-pencil"></i> ویرایش</button>
+              <button type="button" class="btn btn-soft-red btn-icon btn-sm js-delete" aria-label="حذف کابل شارژ USB-C"><i class="bi bi-trash3"></i></button>
+            </div>
+          </div>
+        </article>
+        <article class="product-card" data-name="وب&zwnj;کم فول&zwnj;اچ&zwnj;دی" data-cat="acc" data-state="low" data-price="1650000" data-stock="5" data-sales="33" data-age="75">
+          <div class="product-art tone-success"><i class="bi bi-webcam"></i><span class="badge badge-soft badge-status is-pill tone-warning">رو به اتمام</span></div>
+          <div class="product-body">
+            <div class="product-main">
+              <span class="product-cat">لوازم جانبی، <span class="dir-ltr">WC-1080</span></span>
+              <h3>وب&zwnj;کم فول&zwnj;اچ&zwnj;دی</h3>
+              <div class="product-price">۱٬۶۵۰٬۰۰۰ <small>تومان</small></div>
+            </div>
+            <div class="product-meta">
+              <div class="product-stock"><span>موجودی: <b>۵</b></span><div class="progress-mini"><span style="width:3%"></span></div></div>
+              <span class="product-sales"><i class="bi bi-graph-up"></i> ۳۳ فروش</span>
+            </div>
+            <div class="product-actions">
+              <button type="button" class="btn btn-clay btn-sm js-edit"><i class="bi bi-pencil"></i> ویرایش</button>
+              <button type="button" class="btn btn-soft-red btn-icon btn-sm js-delete" aria-label="حذف وب&zwnj;کم فول&zwnj;اچ&zwnj;دی"><i class="bi bi-trash3"></i></button>
+            </div>
+          </div>
+        </article>
+        <article class="product-card" data-name="تبلت ۱۰ اینچ" data-cat="mobile" data-state="low" data-price="9800000" data-stock="7" data-sales="41" data-age="90">
+          <div class="product-art tone-warning"><i class="bi bi-tablet"></i><span class="badge badge-soft badge-status is-pill tone-warning">رو به اتمام</span></div>
+          <div class="product-body">
+            <div class="product-main">
+              <span class="product-cat">موبایل، <span class="dir-ltr">TB-10</span></span>
+              <h3>تبلت ۱۰ اینچ</h3>
+              <div class="product-price">۹٬۸۰۰٬۰۰۰ <small>تومان</small></div>
+            </div>
+            <div class="product-meta">
+              <div class="product-stock"><span>موجودی: <b>۷</b></span><div class="progress-mini"><span style="width:5%"></span></div></div>
+              <span class="product-sales"><i class="bi bi-graph-up"></i> ۴۱ فروش</span>
+            </div>
+            <div class="product-actions">
+              <button type="button" class="btn btn-clay btn-sm js-edit"><i class="bi bi-pencil"></i> ویرایش</button>
+              <button type="button" class="btn btn-soft-red btn-icon btn-sm js-delete" aria-label="حذف تبلت ۱۰ اینچ"><i class="bi bi-trash3"></i></button>
+            </div>
+          </div>
+        </article>
+        <article class="product-card" data-name="هندزفری بی&zwnj;سیم" data-cat="audio" data-state="in" data-price="2100000" data-stock="26" data-sales="175" data-age="15">
+          <div class="product-art tone-danger"><i class="bi bi-earbuds"></i><span class="badge badge-soft badge-status is-pill tone-success">موجود</span></div>
+          <div class="product-body">
+            <div class="product-main">
+              <span class="product-cat">صوتی، <span class="dir-ltr">EB-2</span></span>
+              <h3>هندزفری بی&zwnj;سیم</h3>
+              <div class="product-price">۲٬۱۰۰٬۰۰۰ <small>تومان</small></div>
+            </div>
+            <div class="product-meta">
+              <div class="product-stock"><span>موجودی: <b>۲۶</b></span><div class="progress-mini"><span style="width:17%"></span></div></div>
+              <span class="product-sales"><i class="bi bi-graph-up"></i> ۱۷۵ فروش</span>
+            </div>
+            <div class="product-actions">
+              <button type="button" class="btn btn-clay btn-sm js-edit"><i class="bi bi-pencil"></i> ویرایش</button>
+              <button type="button" class="btn btn-soft-red btn-icon btn-sm js-delete" aria-label="حذف هندزفری بی&zwnj;سیم"><i class="bi bi-trash3"></i></button>
+            </div>
+          </div>
+        </article>
+        <article class="product-card" data-name="دستبند سلامت" data-cat="wear" data-state="out" data-price="1100000" data-stock="0" data-sales="66" data-age="110">
+          <div class="product-art tone-danger"><i class="bi bi-heart-pulse"></i><span class="badge badge-soft badge-status is-pill tone-danger">ناموجود</span></div>
+          <div class="product-body">
+            <div class="product-main">
+              <span class="product-cat">پوشیدنی، <span class="dir-ltr">FB-4</span></span>
+              <h3>دستبند سلامت</h3>
+              <div class="product-price">۱٬۱۰۰٬۰۰۰ <small>تومان</small></div>
+            </div>
+            <div class="product-meta">
+              <div class="product-stock"><span>موجودی: <b>۰</b></span><div class="progress-mini"><span style="width:0%"></span></div></div>
+              <span class="product-sales"><i class="bi bi-graph-up"></i> ۶۶ فروش</span>
+            </div>
+            <div class="product-actions">
+              <button type="button" class="btn btn-clay btn-sm js-edit"><i class="bi bi-pencil"></i> ویرایش</button>
+              <button type="button" class="btn btn-soft-red btn-icon btn-sm js-delete" aria-label="حذف دستبند سلامت"><i class="bi bi-trash3"></i></button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="product-empty js-p-empty" hidden>
+        <i class="bi bi-search"></i>
+        <p>محصولی با این مشخصات پیدا نشد.</p>
+        <button type="button" class="btn btn-clay btn-sm js-p-reset">پاک کردن فیلترها</button>
+      </div>
+    </section>
+
+    <!-- پنجره&zwnj;ی افزودن / ویرایش محصول -->
+    <div class="modal fade modal-clay" id="productModal" tabindex="-1" aria-labelledby="productModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <form class="modal-content js-p-form" novalidate>
+          <div class="modal-header">
+            <h3 class="modal-title" id="productModalTitle">افزودن محصول</h3>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="بستن"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label class="product-upload">
+                  <input type="file" accept="image/png,image/jpeg,image/webp" class="js-p-image" aria-label="تصویر محصول">
+                  <span class="product-upload-preview js-p-preview"><i class="bi bi-image"></i><span>انتخاب تصویر</span></span>
+                </label>
+              </div>
+              <div class="col-md-8">
+                <div class="row g-3">
+                  <div class="col-12">
+                    <label class="form-label" for="pName">نام محصول</label>
+                    <input type="text" class="form-control" id="pName" name="name" required>
+                    <div class="invalid-feedback">نام محصول را وارد کنید.</div>
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label" for="pCat">دسته</label>
+                    <select class="form-select" id="pCat" name="cat">
+                      <option value="audio">صوتی</option>
+                      <option value="wear">پوشیدنی</option>
+                      <option value="acc">لوازم جانبی</option>
+                      <option value="mobile">موبایل</option>
+                    </select>
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label" for="pSku">کد کالا (SKU)</label>
+                    <input type="text" class="form-control" id="pSku" name="sku" dir="ltr" placeholder="HP-200">
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label" for="pPrice">قیمت (تومان)</label>
+                    <input type="number" class="form-control" id="pPrice" name="price" min="1000" step="1000" required>
+                    <div class="invalid-feedback">قیمت باید حداقل ۱٬۰۰۰ تومان باشد.</div>
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label" for="pStock">موجودی</label>
+                    <input type="number" class="form-control" id="pStock" name="stock" min="0" value="10" required>
+                    <div class="invalid-feedback">موجودی را وارد کنید.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="pDesc">توضیحات</label>
+                <textarea class="form-control" id="pDesc" name="desc" rows="3" placeholder="ویژگی&zwnj;های اصلی محصول..."></textarea>
+              </div>
+              <div class="col-12">
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" role="switch" id="pActive" name="active" checked>
+                  <label class="form-check-label" for="pActive">نمایش در فروشگاه</label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">انصراف</button>
+            <button type="submit" class="btn btn-coral"><i class="bi bi-check-lg"></i> ذخیره&zwnj;ی محصول</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- toast used by App.notify() -->
+<div class="toast-container position-fixed bottom-0 start-0 p-3">
+  <div id="appToast" class="toast align-items-center" role="status" aria-live="polite" aria-atomic="true">
+    <div class="d-flex">
+      <div class="toast-body"><i class="bi bi-check2-circle ms-1"></i> <span id="appToastText"></span></div>
+      <button type="button" class="btn-close ms-2 m-auto" data-bs-dismiss="toast" aria-label="بستن"></button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/products.js"></script>
+</body>
+</html>

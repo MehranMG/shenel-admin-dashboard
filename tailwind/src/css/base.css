@@ -1,0 +1,75 @@
+/* =========================================================
+   base.css - typography defaults on top of Tailwind's preflight
+   ---------------------------------------------------------
+   Tailwind's preflight removes every browser default (heading
+   sizes, paragraph spacing, list bullets...). These few rules give
+   plain content sensible defaults again, so text that has no
+   utility classes still reads well. Utilities always win over
+   these rules, e.g. <h3 class="mb-0 text-lg">.
+   ========================================================= */
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  margin-top: 0;
+  margin-bottom: .5rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+h1 { font-size: calc(1.375rem + 1.5vw); }
+h2 { font-size: calc(1.325rem + .9vw); }
+h3 { font-size: calc(1.3rem + .6vw); }
+h4 { font-size: calc(1.275rem + .3vw); }
+h5 { font-size: 1.25rem; }
+h6 { font-size: 1rem; }
+@media (min-width: 1200px) {
+  h1 { font-size: 2.5rem; }
+  h2 { font-size: 2rem; }
+  h3 { font-size: 1.75rem; }
+  h4 { font-size: 1.5rem; }
+}
+
+/* Text blocks */
+p { margin-top: 0; margin-bottom: 1rem; }
+ol, dl { margin-top: 0; margin-bottom: 1rem; }
+ol { padding-inline-start: 2rem; list-style: decimal; }
+ol ol, ul ul, ol ul, ul ol { margin-bottom: 0; }
+dt { font-weight: 700; }
+dd { margin-bottom: .5rem; margin-inline-start: 0; }
+b, strong { font-weight: bolder; }
+small { font-size: .875em; }
+mark { padding: .1875em; background-color: #fcf8e3; color: inherit; }
+hr { margin: 1rem 0; color: inherit; border: 0; border-top: 1px solid; opacity: .25; }
+code { font-size: .875em; color: #d63384; overflow-wrap: break-word; }
+a > code { color: inherit; }
+kbd { padding: .1875rem .375rem; font-size: .875em; color: #fff; background-color: #212529; border-radius: .25rem; }
+pre { margin-top: 0; margin-bottom: 1rem; overflow: auto; font-size: .875em; }
+pre code { font-size: inherit; color: inherit; word-break: normal; }
+abbr[title] { text-decoration: underline dotted; cursor: help; text-decoration-skip-ink: none; }
+
+/* Media: inline (not block) like the original layout, but never wider than the box */
+img, svg { vertical-align: middle; }
+svg { display: inline; }
+
+/* Tables */
+table { caption-side: bottom; border-collapse: collapse; }
+caption { padding-top: .5rem; padding-bottom: .5rem; color: var(--c-text-soft); text-align: start; }
+th { text-align: inherit; text-align: -webkit-match-parent; font-weight: inherit; }
+thead, tbody, tfoot, tr, td, th { border-color: inherit; border-style: solid; border-width: 0; }
+
+/* Forms */
+label { display: inline-block; }
+button:not(:disabled), [role="button"]:not(:disabled), [type="button"]:not(:disabled),
+[type="reset"]:not(:disabled), [type="submit"]:not(:disabled), summary { cursor: pointer; }
+legend { float: inline-start; width: 100%; padding: 0; margin-bottom: .5rem; font-size: calc(1.275rem + .3vw); line-height: inherit; }
+@media (min-width: 1200px) { legend { font-size: 1.5rem; } }
+legend + * { clear: inline-start; }
+fieldset { min-width: 0; padding: 0; margin: 0; border: 0; }
+option { padding-block: 0 1px; padding-inline: 2px; }   /* browser default, removed by preflight */
+input[type="search"] { -webkit-appearance: textfield; outline-offset: -2px; }

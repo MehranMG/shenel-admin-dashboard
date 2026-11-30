@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="کیت رابط کاربری - آواتارها: اندازه&zwnj;ها، اشکال، حروف اول، وضعیت، گروه، استوری و آپلود تصویر.">
+  <title>آواتارها | پنل مدیریت</title>
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <!-- theme first: applies light/dark before paint (no flash) -->
+  <script src="assets/js/theme.js"></script>
+
+  <!-- vendor (all local - works offline; see assets/vendor) -->
+  <link href="assets/vendor/vazirmatn/vazirmatn.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- template styles -->
+  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/components.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ============ سایدبار ============ -->
+  <aside class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="sidebar" aria-label="منوی اصلی">
+    <div class="offcanvas-header d-lg-none pb-0">
+      <button type="button" class="btn-close me-auto" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="بستن"></button>
+    </div>
+
+    <div class="sidebar-inner">
+      <div class="profile text-center">
+        <div class="avatar-ring mx-auto">
+          <img src="assets/img/avatar.jpg" alt="آواتار میا" class="avatar-img">
+        </div>
+        <h2 class="profile-hello">سلام، میا! <span aria-hidden="true">👋</span></h2>
+      </div>
+
+      <!-- منوی سایدبار -->
+      <nav class="side-nav">
+        <a href="index.html" class="side-link"><i class="bi bi-house-door-fill ic-green"></i><span>داشبورد</span></a>
+        <a href="#navUsers" class="side-link side-toggle" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="navUsers">
+          <i class="bi bi-people-fill ic-green"></i><span>کاربران</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </a>
+        <div class="collapse" id="navUsers">
+          <div class="side-sub">
+            <a href="users-list.html" class="side-sublink"><i class="bi bi-list-ul"></i><span>لیست کاربران</span></a>
+            <a href="profile.html" class="side-sublink"><i class="bi bi-person-circle"></i><span>پروفایل من</span></a>
+            <a href="user-details.html" class="side-sublink"><i class="bi bi-person-vcard"></i><span>جزئیات کاربر</span></a>
+          </div>
+        </div>
+        <a href="#navOrders" class="side-link side-toggle" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="navOrders">
+          <i class="bi bi-bag-check-fill ic-green"></i><span>سفارش&zwnj;ها</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </a>
+        <div class="collapse" id="navOrders">
+          <div class="side-sub">
+            <a href="orders.html" class="side-sublink"><i class="bi bi-list-check"></i><span>لیست سفارش&zwnj;ها</span></a>
+            <a href="invoice.html" class="side-sublink"><i class="bi bi-receipt"></i><span>فاکتور</span></a>
+          </div>
+        </div>
+        <a href="products.html" class="side-link"><i class="bi bi-box-seam-fill ic-green"></i><span>محصولات</span></a>
+        <a href="reports.html" class="side-link"><i class="bi bi-graph-up-arrow ic-green"></i><span>گزارش&zwnj;ها</span></a>
+        <a href="#navUiBasic" class="side-link side-toggle" data-bs-toggle="collapse" role="button" aria-expanded="true" aria-controls="navUiBasic">
+          <i class="bi bi-grid-1x2-fill ic-green"></i><span>رابط کاربری پایه</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </a>
+        <div class="collapse show" id="navUiBasic">
+          <div class="side-sub">
+            <a href="buttons.html" class="side-sublink"><i class="bi bi-ui-radios"></i><span>دکمه&zwnj;ها</span></a>
+            <a href="alerts.html" class="side-sublink"><i class="bi bi-exclamation-octagon-fill"></i><span>هشدارها</span></a>
+            <a href="toasts.html" class="side-sublink"><i class="bi bi-chat-left-dots-fill"></i><span>اعلان&zwnj;های موقت</span></a>
+            <a href="badges.html" class="side-sublink"><i class="bi bi-tags-fill"></i><span>نشان&zwnj;ها</span></a>
+            <a href="cards.html" class="side-sublink"><i class="bi bi-postcard-fill"></i><span>کارت&zwnj;ها</span></a>
+            <a href="tabs.html" class="side-sublink"><i class="bi bi-segmented-nav"></i><span>تب&zwnj;ها</span></a>
+            <a href="breadcrumb.html" class="side-sublink"><i class="bi bi-signpost-split-fill"></i><span>نشانگر صفحات</span></a>
+            <a href="pagination.html" class="side-sublink"><i class="bi bi-123"></i><span>صفحه&zwnj;بندی</span></a>
+            <a href="collapse.html" class="side-sublink"><i class="bi bi-arrows-collapse-vertical"></i><span>جمع&zwnj;شونده</span></a>
+            <a href="accordion.html" class="side-sublink"><i class="bi bi-chevron-bar-expand"></i><span>آکاردئون</span></a>
+            <a href="dropdown.html" class="side-sublink"><i class="bi bi-menu-button-wide-fill"></i><span>منوی کشویی</span></a>
+            <a href="modal.html" class="side-sublink"><i class="bi bi-window-stack"></i><span>پنجره&zwnj;ی مودال</span></a>
+            <a href="offcanvas.html" class="side-sublink"><i class="bi bi-layout-sidebar-inset-reverse"></i><span>پنل کناری</span></a>
+            <a href="popovers.html" class="side-sublink"><i class="bi bi-chat-square-text-fill"></i><span>پاپ&zwnj;اوورها</span></a>
+            <a href="tooltips.html" class="side-sublink"><i class="bi bi-info-square-fill"></i><span>راهنمای ابزار</span></a>
+            <a href="progress.html" class="side-sublink"><i class="bi bi-bar-chart-steps"></i><span>نوار پیشرفت</span></a>
+            <a href="spinners.html" class="side-sublink"><i class="bi bi-arrow-repeat"></i><span>نشانگر بارگذاری</span></a>
+            <a href="placeholders.html" class="side-sublink"><i class="bi bi-hourglass-split"></i><span>جانگهدارها</span></a>
+            <a href="avatars.html" class="side-sublink active" aria-current="page"><i class="bi bi-person-circle"></i><span>آواتارها</span></a>
+          </div>
+        </div>
+        <a href="#navForms" class="side-link side-toggle" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="navForms">
+          <i class="bi bi-ui-checks ic-green"></i><span>فرم&zwnj;ها</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </a>
+        <div class="collapse" id="navForms">
+          <div class="side-sub">
+            <a href="forms-basic.html" class="side-sublink"><i class="bi bi-input-cursor-text"></i><span>عناصر پایه فرم</span></a>
+            <a href="datepicker.html" class="side-sublink"><i class="bi bi-calendar3"></i><span>انتخاب تاریخ</span></a>
+            <a href="forms-editors.html" class="side-sublink"><i class="bi bi-pencil-square"></i><span>ویرایشگر متن</span></a>
+          </div>
+        </div>
+        <a href="#navTables" class="side-link side-toggle" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="navTables">
+          <i class="bi bi-table ic-green"></i><span>جدول&zwnj;ها</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </a>
+        <div class="collapse" id="navTables">
+          <div class="side-sub">
+            <a href="tables-basic.html" class="side-sublink"><i class="bi bi-table"></i><span>جدول&zwnj;های ساده</span></a>
+            <a href="tables-advanced.html" class="side-sublink"><i class="bi bi-grid-3x3-gap-fill"></i><span>جدول&zwnj;های پیشرفته</span></a>
+          </div>
+        </div>
+        <a href="#navPages" class="side-link side-toggle" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="navPages">
+          <i class="bi bi-layers-fill ic-green"></i><span>صفحه&zwnj;های نمونه</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </a>
+        <div class="collapse" id="navPages">
+          <div class="side-sub">
+            <a href="pricing.html" class="side-sublink"><i class="bi bi-gem"></i><span>قیمت&zwnj;گذاری</span></a>
+            <a href="help.html" class="side-sublink"><i class="bi bi-question-circle-fill"></i><span>راهنما و پشتیبانی</span></a>
+            <a href="login.html" class="side-sublink"><i class="bi bi-box-arrow-in-left"></i><span>ورود</span></a>
+            <a href="register.html" class="side-sublink"><i class="bi bi-person-plus-fill"></i><span>ثبت&zwnj;نام</span></a>
+            <a href="forgot-password.html" class="side-sublink"><i class="bi bi-key-fill"></i><span>فراموشی رمز</span></a>
+            <a href="404.html" class="side-sublink"><i class="bi bi-exclamation-triangle-fill"></i><span>خطای ۴۰۴</span></a>
+          </div>
+        </div>
+        <a href="charts.html" class="side-link"><i class="bi bi-pie-chart-fill ic-green"></i><span>نمودارها</span></a>
+        <a href="#navApps" class="side-link side-toggle" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="navApps">
+          <i class="bi bi-grid-3x3-gap-fill ic-green"></i><span>اپلیکیشن&zwnj;ها</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </a>
+        <div class="collapse" id="navApps">
+          <div class="side-sub">
+            <a href="inbox.html" class="side-sublink"><i class="bi bi-envelope-fill"></i><span>صندوق پیام</span></a>
+            <a href="calendar.html" class="side-sublink"><i class="bi bi-calendar3"></i><span>تقویم</span></a>
+            <a href="notifications.html" class="side-sublink"><i class="bi bi-bell-fill"></i><span>اعلان&zwnj;ها</span></a>
+          </div>
+        </div>
+        <a href="settings.html" class="side-link"><i class="bi bi-gear-fill ic-green"></i><span>تنظیمات</span></a>
+      </nav>
+
+      <div class="premium-card text-center">
+        <img src="assets/img/crown.jpg" alt="" class="premium-crown">
+        <h3>سفارش قالب</h3>
+        <p>این قالب را برای پروژه&zwnj;ی خود تهیه کنید!</p>
+        <a href="pricing.html" class="btn btn-coral btn-sm">خرید</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ محتوای اصلی ============ -->
+  <main class="main">
+
+    <!-- ============ نوار بالا ============ -->
+    <header class="topbar">
+      <button class="icon-btn d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="باز کردن منو">
+        <i class="bi bi-list"></i>
+      </button>
+
+      <h1 class="page-title">آواتارها</h1>
+
+      <form class="search-box" role="search" onsubmit="return false">
+        <i class="bi bi-search"></i>
+        <input type="search" placeholder="جستجو..." aria-label="جستجو">
+      </form>
+
+      <div class="topbar-actions">
+
+        <!-- تم روشن / تیره (theme.js) -->
+        <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="تغییر به تم تیره" title="تم تیره">
+          <i class="bi bi-moon-stars-fill ic-moon"></i>
+        </button>
+
+        <!-- اعلان&zwnj;ها: هر .notif-item.unread یکی به شمارنده اضافه می&zwnj;کند (app.js) -->
+        <div class="dropdown">
+          <button class="icon-btn" type="button" id="notifBtn" data-bs-toggle="dropdown" data-bs-auto-close="outside" data-bs-offset="0,12" aria-expanded="false" aria-label="اعلان&zwnj;ها">
+            <i class="bi bi-bell-fill ic-gold"></i>
+            <span class="badge-dot" id="notifBadge"></span>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end menu-clay notif-menu" aria-labelledby="notifBtn">
+            <div class="menu-head">
+              <strong>اعلان&zwnj;ها</strong>
+              <span class="menu-count" id="notifCount"></span>
+              <button type="button" class="menu-link js-mark-all">خواندن همه</button>
+            </div>
+            <ul class="notif-list">
+            <li>
+              <a href="users-list.html" class="dropdown-item notif-item unread">
+                <span class="notif-icon tone-primary"><i class="bi bi-person-plus-fill"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text">کاربر جدید <b>سارا رحیمی</b> ثبت&zwnj;نام کرد.</span>
+                  <time>۵ دقیقه پیش</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="orders.html" class="dropdown-item notif-item unread">
+                <span class="notif-icon tone-success"><i class="bi bi-bag-check-fill"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text">سفارش <b>#۱۰۴۸</b> با موفقیت پرداخت شد.</span>
+                  <time>۱ ساعت پیش</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="settings.html" class="dropdown-item notif-item unread">
+                <span class="notif-icon tone-warning"><i class="bi bi-hdd-fill"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text">فضای ذخیره&zwnj;سازی سرور به <b>۸۵٪</b> رسیده است.</span>
+                  <time>امروز</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="reports.html" class="dropdown-item notif-item">
+                <span class="notif-icon tone-info"><i class="bi bi-chat-left-text-fill"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text"><b>علی مرادی</b> روی گزارش ماهانه نظر داد.</span>
+                  <time>دیروز</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="settings.html" class="dropdown-item notif-item">
+                <span class="notif-icon tone-secondary"><i class="bi bi-check2-circle"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text">پشتیبان&zwnj;گیری خودکار هفتگی انجام شد.</span>
+                  <time>۲ روز پیش</time>
+                </span>
+              </a>
+            </li>
+            </ul>
+            <p class="notif-empty" hidden><i class="bi bi-check2-all"></i> همه&zwnj;ی اعلان&zwnj;ها خوانده شد.</p>
+            <a href="notifications.html" class="menu-foot">مشاهده&zwnj;ی همه&zwnj;ی اعلان&zwnj;ها <i class="bi bi-arrow-left"></i></a>
+          </div>
+        </div>
+
+        <!-- پروفایل -->
+        <div class="dropdown">
+          <button class="icon-btn icon-btn-green" type="button" id="profileBtn" data-bs-toggle="dropdown" data-bs-offset="0,12" aria-expanded="false" aria-label="حساب کاربری">
+            <i class="bi bi-person-fill"></i>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end menu-clay profile-menu" aria-labelledby="profileBtn">
+            <div class="profile-card">
+              <img src="assets/img/avatar.jpg" alt="" class="profile-card-img">
+              <div class="profile-card-info">
+                <strong>میا رضایی</strong>
+                <span>mia@example.com</span>
+              </div>
+              <span class="plan-pill">رایگان</span>
+            </div>
+            <ul class="menu-list">
+              <li><a href="profile.html" class="dropdown-item menu-item"><i class="bi bi-person"></i> پروفایل من</a></li>
+              <li><a href="inbox.html" class="dropdown-item menu-item"><i class="bi bi-envelope"></i> پیام&zwnj;ها</a></li>
+              <li><a href="settings.html" class="dropdown-item menu-item"><i class="bi bi-gear"></i> تنظیمات</a></li>
+              <li><a href="pricing.html" class="dropdown-item menu-item menu-item-accent"><i class="bi bi-gem"></i> ارتقا به نسخه&zwnj;ی حرفه&zwnj;ای</a></li>
+              <li><a href="help.html" class="dropdown-item menu-item"><i class="bi bi-question-circle"></i> راهنما و پشتیبانی</a></li>
+              <li><hr class="menu-sep"></li>
+              <li><a href="login.html" class="dropdown-item menu-item menu-item-danger"><i class="bi bi-box-arrow-left"></i> خروج از حساب</a></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </header>
+    <!-- معرفی صفحه -->
+    <section class="page-intro">
+      <span class="intro-icon intro-coral"><i class="bi bi-person-circle"></i></span>
+      <p>تصویر کاربران در اندازه&zwnj;ها و شکل&zwnj;های مختلف - همراه وضعیت آنلاین، گروه، استوری و آپلود عکس.</p>
+      <nav class="crumbs" aria-label="مسیر صفحه">
+        <a href="index.html">داشبورد</a><i class="bi bi-chevron-left"></i><span>رابط کاربری پایه</span><i class="bi bi-chevron-left"></i><span aria-current="page">آواتارها</span>
+      </nav>
+    </section>
+
+    <div class="row g-3 g-xl-4">
+      <div class="col-12 col-xl-6">
+        <section class="panel kit-panel h-100">
+          <div class="panel-head">
+            <div>
+              <h2>مثال پایه</h2>
+              <p>شش اندازه&zwnj;ی استاندارد از ۲۸ تا ۱۱۲ پیکسل. کلاس&zwnj;ها: <code>.avatar</code> و یکی از <code>.avatar-xs</code> تا <code>.avatar-xxl</code></p>
+            </div>
+            <button class="pill-btn code-toggle" type="button" aria-expanded="false"><i class="bi bi-code-slash"></i> کد</button>
+          </div>
+          <div class="demo">
+            <div class="av-demo">
+              <div class="av-item">
+                <span class="avatar avatar-xs"><img src="assets/img/avatars/sara.svg" alt="سارا"></span>
+                <code class="code-chip">.avatar-xs</code>
+              </div>
+              <div class="av-item">
+                <span class="avatar avatar-sm"><img src="assets/img/avatars/ali.svg" alt="علی"></span>
+                <code class="code-chip">.avatar-sm</code>
+              </div>
+              <div class="av-item">
+                <span class="avatar avatar-md"><img src="assets/img/avatars/negar.svg" alt="نگار"></span>
+                <code class="code-chip">.avatar-md</code>
+              </div>
+              <div class="av-item">
+                <span class="avatar avatar-lg"><img src="assets/img/avatars/reza.svg" alt="رضا"></span>
+                <code class="code-chip">.avatar-lg</code>
+              </div>
+              <div class="av-item">
+                <span class="avatar avatar-xl"><img src="assets/img/avatars/maryam.svg" alt="مریم"></span>
+                <code class="code-chip">.avatar-xl</code>
+              </div>
+              <div class="av-item">
+                <span class="avatar avatar-xxl"><img src="assets/img/avatars/arash.svg" alt="آرش"></span>
+                <code class="code-chip">.avatar-xxl</code>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="col-12 col-xl-6">
+        <section class="panel kit-panel h-100">
+          <div class="panel-head">
+            <div>
+              <h2>دایره&zwnj;ی گرد</h2>
+              <p>با کلاس <code>.is-circle</code> (یا <code>.rounded-circle</code> بوت&zwnj;استرپ) آواتار گرد می&zwnj;شود؛ <code>.is-ring</code> یک حلقه&zwnj;ی دور آن می&zwnj;کشد.</p>
+            </div>
+            <button class="pill-btn code-toggle" type="button" aria-expanded="false"><i class="bi bi-code-slash"></i> کد</button>
+          </div>
+          <div class="demo">
+            <div class="av-demo">
+              <div class="av-item">
+                <span class="avatar avatar-md is-circle"><img src="assets/img/avatars/sara.svg" alt="سارا"></span>
+                <code class="code-chip">.avatar-md .is-circle</code>
+              </div>
+              <div class="av-item">
+                <span class="avatar avatar-lg is-circle"><img src="assets/img/avatars/ali.svg" alt="علی"></span>
+                <code class="code-chip">.avatar-lg .is-circle</code>
+              </div>
+              <div class="av-item">
+                <span class="avatar avatar-xl is-circle"><img src="assets/img/avatars/negar.svg" alt="نگار"></span>
+                <code class="code-chip">.avatar-xl .is-circle</code>
+              </div>
+              <div class="av-item">
+                <span class="avatar avatar-xl is-circle is-ring"><img src="assets/img/avatar.jpg" alt="میا"></span>
+                <code class="code-chip">.is-ring</code>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="col-12">
+        <section class="panel kit-panel h-100">
+          <div class="panel-head">
+            <div>
+              <h2>اشکال تصاویر</h2>
+              <p>آواتارها و تصاویر با گوشه&zwnj;ی گرد، دایره، قاب (thumbnail) و شکل ارگانیک.</p>
+            </div>
+            <button class="pill-btn code-toggle" type="button" aria-expanded="false"><i class="bi bi-code-slash"></i> کد</button>
+          </div>
+          <div class="demo">
+            <div class="av-demo">
+              <div class="av-item">
+                <img src="assets/img/daily-mix.jpg" alt="اتاق دنج" class="img-shape is-rounded" style="width:180px">
+                <code class="code-chip">.img-shape .is-rounded</code>
+              </div>
+              <div class="av-item">
+                <span class="avatar avatar-xxl is-rounded"><img src="assets/img/avatars/negar.svg" alt="نگار"></span>
+                <code class="code-chip">.is-rounded</code>
+              </div>
+              <div class="av-item">
+                <span class="avatar avatar-xxl is-circle"><img src="assets/img/avatar.jpg" alt="میا"></span>
+                <code class="code-chip">.is-circle</code>
+              </div>
+              <div class="av-item">
+                <span class="avatar avatar-xxl is-circle is-thumb"><img src="assets/img/avatars/arash.svg" alt="آرش"></span>
+                <code class="code-chip">.is-circle .is-thumb</code>
+              </div>
+              <div class="av-item">
+                <img src="assets/img/cover-sunset.jpg" alt="غروب" class="img-shape is-thumb" style="width:150px">
+                <code class="code-chip">.img-shape .is-thumb</code>
+              </div>
+              <div class="av-item">
+                <img src="assets/img/plant.jpg" alt="گلدان" class="img-shape is-blob">
+                <code class="code-chip">.img-shape .is-blob</code>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="col-12 col-xl-6">
+        <section class="panel kit-panel h-100">
+          <div class="panel-head">
+            <div>
+              <h2>حروف اول و آیکون</h2>
+              <p>وقتی کاربر عکس ندارد: حرف اول نام در رنگ&zwnj;های قالب، نرم یا توپُر (<code>.is-solid</code>).</p>
+            </div>
+            <button class="pill-btn code-toggle" type="button" aria-expanded="false"><i class="bi bi-code-slash"></i> کد</button>
+          </div>
+          <div class="demo">
+            <div class="av-demo">
+              <span class="avatar avatar-lg is-circle"><span class="avatar-initials tone-primary ">س.ر</span></span>
+              <span class="avatar avatar-lg is-circle"><span class="avatar-initials tone-secondary ">ع.م</span></span>
+              <span class="avatar avatar-lg is-circle"><span class="avatar-initials tone-warning ">ن.ک</span></span>
+              <span class="avatar avatar-lg is-circle"><span class="avatar-initials tone-info ">ر.ا</span></span>
+              <span class="avatar avatar-lg is-circle"><span class="avatar-initials tone-danger is-solid">م.ت</span></span>
+              <span class="avatar avatar-lg is-circle"><span class="avatar-initials tone-success is-solid">آ.ب</span></span>
+              <span class="avatar avatar-lg is-circle"><span class="avatar-initials tone-dark "><i class="bi bi-person-fill"></i></span></span>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="col-12 col-xl-6">
+        <section class="panel kit-panel h-100">
+          <div class="panel-head">
+            <div>
+              <h2>وضعیت و نشان</h2>
+              <p>نقطه&zwnj;ی وضعیت (<code>.avatar-status</code>) و نشان شمارنده یا تیک (<code>.avatar-badge</code>).</p>
+            </div>
+            <button class="pill-btn code-toggle" type="button" aria-expanded="false"><i class="bi bi-code-slash"></i> کد</button>
+          </div>
+          <div class="demo">
+            <div class="av-demo">
+              <div class="av-item">
+                <span class="avatar avatar-lg is-circle"><img src="assets/img/avatars/sara.svg" alt="سارا"><span class="avatar-status tone-success" title="آنلاین"></span></span>
+                <small class="story-name">آنلاین</small>
+              </div>
+              <div class="av-item">
+                <span class="avatar avatar-lg is-circle"><img src="assets/img/avatars/ali.svg" alt="علی"><span class="avatar-status tone-warning" title="دور از دسترس"></span></span>
+                <small class="story-name">دور از دسترس</small>
+              </div>
+              <div class="av-item">
+                <span class="avatar avatar-lg is-circle"><img src="assets/img/avatars/negar.svg" alt="نگار"><span class="avatar-status tone-danger" title="مزاحم نشوید"></span></span>
+                <small class="story-name">مزاحم نشوید</small>
+              </div>
+              <div class="av-item">
+                <span class="avatar avatar-lg is-circle"><img src="assets/img/avatars/reza.svg" alt="رضا"><span class="avatar-status tone-dark" title="آفلاین"></span></span>
+                <small class="story-name">آفلاین</small>
+              </div>
+              <div class="av-item">
+                <span class="avatar avatar-lg is-rounded"><img src="assets/img/avatars/maryam.svg" alt="مریم"><span class="avatar-badge">۵</span></span>
+                <small class="story-name">پیام جدید</small>
+              </div>
+              <div class="av-item">
+                <span class="avatar avatar-lg is-circle"><img src="assets/img/avatar.jpg" alt="میا"><span class="avatar-badge is-icon"><i class="bi bi-patch-check-fill"></i></span></span>
+                <small class="story-name">تأییدشده</small>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="col-12 col-xl-6">
+        <section class="panel kit-panel h-100">
+          <div class="panel-head">
+            <div>
+              <h2>گروه آواتارها</h2>
+              <p>آواتارهای روی هم با راهنمای نام روی هر کدام و شمارنده&zwnj;ی «+۸». کلاس: <code>.avatar-group</code></p>
+            </div>
+            <button class="pill-btn code-toggle" type="button" aria-expanded="false"><i class="bi bi-code-slash"></i> کد</button>
+          </div>
+          <div class="demo">
+            <div class="d-flex flex-column gap-4 w-100">
+              <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+                <div class="avatar-group"><span class="avatar avatar-md is-circle" data-bs-toggle="tooltip" data-bs-title="سارا"><img src="assets/img/avatars/sara.svg" alt="سارا"></span><span class="avatar avatar-md is-circle" data-bs-toggle="tooltip" data-bs-title="علی"><img src="assets/img/avatars/ali.svg" alt="علی"></span><span class="avatar avatar-md is-circle" data-bs-toggle="tooltip" data-bs-title="نگار"><img src="assets/img/avatars/negar.svg" alt="نگار"></span><span class="avatar avatar-md is-circle" data-bs-toggle="tooltip" data-bs-title="رضا"><img src="assets/img/avatars/reza.svg" alt="رضا"></span><button type="button" class="avatar avatar-md is-circle avatar-more js-more" aria-label="۸ نفر دیگر" data-bs-toggle="tooltip" data-bs-title="مریم، آرش و ۶ نفر دیگر"><span class="avatar-initials">+۸</span></button></div>
+                <span class="text-body-secondary small fw-bold">۱۲ نفر روی پروژه&zwnj;ی «وب&zwnj;سایت فروشگاه» کار می&zwnj;کنند</span>
+              </div>
+              <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+                <div class="avatar-group is-tight"><span class="avatar avatar-sm is-circle" data-bs-toggle="tooltip" data-bs-title="مریم"><img src="assets/img/avatars/maryam.svg" alt="مریم"></span><span class="avatar avatar-sm is-circle" data-bs-toggle="tooltip" data-bs-title="آرش"><img src="assets/img/avatars/arash.svg" alt="آرش"></span><span class="avatar avatar-sm is-circle" data-bs-toggle="tooltip" data-bs-title="سارا"><img src="assets/img/avatars/sara.svg" alt="سارا"></span><span class="avatar avatar-sm is-circle" data-bs-toggle="tooltip" data-bs-title="علی"><img src="assets/img/avatars/ali.svg" alt="علی"></span><span class="avatar avatar-sm is-circle" data-bs-toggle="tooltip" data-bs-title="نگار"><img src="assets/img/avatars/negar.svg" alt="نگار"></span></div>
+                <span class="text-body-secondary small fw-bold">گروه فشرده با <code class="code-chip">.is-tight</code></span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="col-12 col-xl-6">
+        <section class="panel kit-panel h-100">
+          <div class="panel-head">
+            <div>
+              <h2>استوری&zwnj;ها</h2>
+              <p>حلقه&zwnj;ی رنگی یعنی به&zwnj;روزرسانی تازه&zwnj;ای هست؛ با کلیک «دیده&zwnj;شده» و خاکستری می&zwnj;شود. کلاس: <code>.avatar-story</code></p>
+            </div>
+            <button class="pill-btn code-toggle" type="button" aria-expanded="false"><i class="bi bi-code-slash"></i> کد</button>
+          </div>
+          <div class="demo">
+            <div class="av-demo" style="justify-content:flex-start;gap:18px">
+              <div class="av-item">
+                <div class="story-wrap"><button type="button" class="avatar-story js-story" aria-label="مشاهده&zwnj;ی استوری تو"><span class="avatar"><img src="assets/img/avatar.jpg" alt=""></span></button></div>
+                <span class="story-name">استوری شما</span>
+              </div>
+              <div class="av-item">
+                <div class="story-wrap"><button type="button" class="avatar-story js-story" aria-label="مشاهده&zwnj;ی استوری سارا"><span class="avatar"><img src="assets/img/avatars/sara.svg" alt=""></span></button></div>
+                <span class="story-name">سارا</span>
+              </div>
+              <div class="av-item">
+                <div class="story-wrap"><button type="button" class="avatar-story js-story" aria-label="مشاهده&zwnj;ی استوری علی"><span class="avatar"><img src="assets/img/avatars/ali.svg" alt=""></span></button></div>
+                <span class="story-name">علی</span>
+              </div>
+              <div class="av-item">
+                <div class="story-wrap"><button type="button" class="avatar-story js-story is-seen" aria-label="مشاهده&zwnj;ی استوری نگار"><span class="avatar"><img src="assets/img/avatars/negar.svg" alt=""></span></button></div>
+                <span class="story-name">نگار</span>
+              </div>
+              <div class="av-item">
+                <div class="story-wrap"><button type="button" class="avatar-story js-story is-seen" aria-label="مشاهده&zwnj;ی استوری رضا"><span class="avatar"><img src="assets/img/avatars/reza.svg" alt=""></span></button></div>
+                <span class="story-name">رضا</span>
+              </div>
+              <div class="av-item">
+                <div class="story-wrap"><button type="button" class="avatar-story js-story is-seen" aria-label="مشاهده&zwnj;ی استوری مریم"><span class="avatar"><img src="assets/img/avatars/maryam.svg" alt=""></span></button></div>
+                <span class="story-name">مریم</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="col-12 col-xl-6">
+        <section class="panel kit-panel h-100">
+          <div class="panel-head">
+            <div>
+              <h2>فهرست کاربران</h2>
+              <p>آواتار در کنار نام و وضعیت - با دکمه&zwnj;ی دنبال کردن.</p>
+            </div>
+            <button class="pill-btn code-toggle" type="button" aria-expanded="false"><i class="bi bi-code-slash"></i> کد</button>
+          </div>
+          <div class="demo">
+            <div class="user-list">
+              <div class="user-row">
+                <span class="avatar avatar-md is-circle"><img src="assets/img/avatars/sara.svg" alt=""><span class="avatar-status tone-success"></span></span>
+                <div class="user-info"><strong>سارا رحیمی</strong><small>طراح رابط کاربری، آنلاین</small></div>
+                <button type="button" class="btn btn-sm btn-clay is-following js-follow" aria-pressed="true">دنبال می&zwnj;کنید</button>
+              </div>
+              <div class="user-row">
+                <span class="avatar avatar-md is-circle"><img src="assets/img/avatars/ali.svg" alt=""><span class="avatar-status tone-success"></span></span>
+                <div class="user-info"><strong>علی مرادی</strong><small>برنامه&zwnj;نویس فرانت&zwnj;اند، آنلاین</small></div>
+                <button type="button" class="btn btn-sm btn-green js-follow" aria-pressed="false">دنبال کردن</button>
+              </div>
+              <div class="user-row">
+                <span class="avatar avatar-md is-circle"><img src="assets/img/avatars/negar.svg" alt=""><span class="avatar-status tone-dark"></span></span>
+                <div class="user-info"><strong>نگار کاظمی</strong><small>آخرین فعالیت: ۲ ساعت پیش</small></div>
+                <button type="button" class="btn btn-sm btn-green js-follow" aria-pressed="false">دنبال کردن</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="col-12 col-xl-6">
+        <section class="panel kit-panel h-100">
+          <div class="panel-head">
+            <div>
+              <h2>کارت پروفایل</h2>
+              <p>آواتار بزرگ روی کاور، همراه آمار کاربر.</p>
+            </div>
+            <button class="pill-btn code-toggle" type="button" aria-expanded="false"><i class="bi bi-code-slash"></i> کد</button>
+          </div>
+          <div class="demo">
+            <div class="profile-hero">
+              <div class="profile-hero-cover"></div>
+              <span class="avatar avatar-xxl is-circle"><img src="assets/img/avatar.jpg" alt="میا"><span class="avatar-badge is-icon"><i class="bi bi-patch-check-fill"></i></span></span>
+              <h3>میا رضایی</h3>
+              <p>مدیر محصول، تهران</p>
+              <div class="profile-stats">
+                <div><b>۲۴</b><span>پروژه</span></div>
+                <div><b>۱۸۶</b><span>وظیفه</span></div>
+                <div><b>۳۲۰</b><span>دنبال&zwnj;کننده</span></div>
+              </div>
+              <button type="button" class="btn btn-coral btn-sm"><i class="bi bi-pencil"></i> ویرایش پروفایل</button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="col-12 col-xl-6">
+        <section class="panel kit-panel h-100">
+          <div class="panel-head">
+            <div>
+              <h2>انتخاب و آپلود آواتار</h2>
+              <p>روی آیکون دوربین بزنید یا یکی از آواتارهای آماده را انتخاب کنید.</p>
+            </div>
+            <button class="pill-btn code-toggle" type="button" aria-expanded="false"><i class="bi bi-code-slash"></i> کد</button>
+          </div>
+          <div class="demo">
+            <div class="avatar-upload">
+              <span class="avatar"><img src="assets/img/avatar.jpg" alt="آواتار فعلی" id="uploadPreview"><label class="avatar-edit" for="avatarFile" title="آپلود عکس"><i class="bi bi-camera-fill"></i><span class="visually-hidden">آپلود عکس</span></label></span>
+              <div>
+                <strong class="d-block mb-2">یک آواتار انتخاب کنید یا عکس خودتان را آپلود کنید</strong>
+                <div class="avatar-pick" role="group" aria-label="آواتارهای آماده"><button type="button" class="js-pick" aria-pressed="false" aria-label="انتخاب آواتار سارا"><img src="assets/img/avatars/sara.svg" alt=""></button><button type="button" class="js-pick" aria-pressed="false" aria-label="انتخاب آواتار علی"><img src="assets/img/avatars/ali.svg" alt=""></button><button type="button" class="js-pick" aria-pressed="false" aria-label="انتخاب آواتار نگار"><img src="assets/img/avatars/negar.svg" alt=""></button><button type="button" class="js-pick" aria-pressed="false" aria-label="انتخاب آواتار رضا"><img src="assets/img/avatars/reza.svg" alt=""></button><button type="button" class="js-pick" aria-pressed="false" aria-label="انتخاب آواتار مریم"><img src="assets/img/avatars/maryam.svg" alt=""></button><button type="button" class="js-pick" aria-pressed="false" aria-label="انتخاب آواتار آرش"><img src="assets/img/avatars/arash.svg" alt=""></button></div>
+                <p class="upload-hint">فرمت JPG یا PNG، حداکثر ۲ مگابایت. عکس فقط در مرورگر شما پیش&zwnj;نمایش می&zwnj;شود.</p>
+                <input type="file" id="avatarFile" accept="image/png,image/jpeg,image/webp" class="visually-hidden">
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- toast used by App.notify() -->
+<div class="toast-container position-fixed bottom-0 start-0 p-3">
+  <div id="appToast" class="toast align-items-center" role="status" aria-live="polite" aria-atomic="true">
+    <div class="d-flex">
+      <div class="toast-body"><i class="bi bi-check2-circle ms-1"></i> <span id="appToastText"></span></div>
+      <button type="button" class="btn-close ms-2 m-auto" data-bs-dismiss="toast" aria-label="بستن"></button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/ui-kit.js"></script>
+<script src="assets/js/avatars.js"></script>
+</body>
+</html>

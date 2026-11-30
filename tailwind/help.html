@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="مرکز راهنما، پرسش&zwnj;های پرتکرار و تماس با پشتیبانی">
+  <title>راهنما و پشتیبانی | پنل مدیریت</title>
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <!-- theme first: applies light/dark before paint (no flash) -->
+  <script src="assets/js/theme.js"></script>
+
+  <!-- vendor (all local - works offline; see assets/vendor) -->
+  <link href="assets/vendor/vazirmatn/vazirmatn.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- template styles: Tailwind CSS build of src/css (see README -> Build) -->
+  <link href="assets/css/app.css" rel="stylesheet">
+  
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ============ سایدبار ============ -->
+  <aside class="sidebar hs-overlay hidden lg:flex [--auto-close:992]" tabindex="-1" id="sidebar" aria-label="منوی اصلی">
+    <div class="offcanvas-header lg:hidden pb-0">
+      <button type="button" class="btn-close me-auto" aria-label="بستن" data-hs-overlay="#sidebar"></button>
+    </div>
+
+    <div class="sidebar-inner">
+      <div class="profile text-center">
+        <div class="avatar-ring mx-auto">
+          <img src="assets/img/avatar.jpg" alt="آواتار میا" class="avatar-img">
+        </div>
+        <h2 class="profile-hello">سلام، میا! <span aria-hidden="true">👋</span></h2>
+      </div>
+
+      <!-- منوی سایدبار -->
+      <nav class="side-nav">
+        <a href="index.html" class="side-link"><i class="bi bi-house-door-fill ic-green"></i><span>داشبورد</span></a>
+        <button class="side-link side-toggle hs-collapse-toggle" aria-expanded="false" aria-controls="navUsers" type="button" data-hs-collapse="#navUsers">
+          <i class="bi bi-people-fill ic-green"></i><span>کاربران</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </button>
+        <div id="navUsers" class="hs-collapse hidden">
+          <div class="side-sub">
+            <a href="users-list.html" class="side-sublink"><i class="bi bi-list-ul"></i><span>لیست کاربران</span></a>
+            <a href="profile.html" class="side-sublink"><i class="bi bi-person-circle"></i><span>پروفایل من</span></a>
+            <a href="user-details.html" class="side-sublink"><i class="bi bi-person-vcard"></i><span>جزئیات کاربر</span></a>
+          </div>
+        </div>
+        <button class="side-link side-toggle hs-collapse-toggle" aria-expanded="false" aria-controls="navOrders" type="button" data-hs-collapse="#navOrders">
+          <i class="bi bi-bag-check-fill ic-green"></i><span>سفارش&zwnj;ها</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </button>
+        <div id="navOrders" class="hs-collapse hidden">
+          <div class="side-sub">
+            <a href="orders.html" class="side-sublink"><i class="bi bi-list-check"></i><span>لیست سفارش&zwnj;ها</span></a>
+            <a href="invoice.html" class="side-sublink"><i class="bi bi-receipt"></i><span>فاکتور</span></a>
+          </div>
+        </div>
+        <a href="products.html" class="side-link"><i class="bi bi-box-seam-fill ic-green"></i><span>محصولات</span></a>
+        <a href="reports.html" class="side-link"><i class="bi bi-graph-up-arrow ic-green"></i><span>گزارش&zwnj;ها</span></a>
+        <button class="side-link side-toggle hs-collapse-toggle" aria-expanded="false" aria-controls="navUiBasic" type="button" data-hs-collapse="#navUiBasic">
+          <i class="bi bi-grid-1x2-fill ic-green"></i><span>رابط کاربری پایه</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </button>
+        <div id="navUiBasic" class="hs-collapse hidden">
+          <div class="side-sub">
+            <a href="buttons.html" class="side-sublink"><i class="bi bi-ui-radios"></i><span>دکمه&zwnj;ها</span></a>
+            <a href="alerts.html" class="side-sublink"><i class="bi bi-exclamation-octagon-fill"></i><span>هشدارها</span></a>
+            <a href="toasts.html" class="side-sublink"><i class="bi bi-chat-left-dots-fill"></i><span>اعلان&zwnj;های موقت</span></a>
+            <a href="badges.html" class="side-sublink"><i class="bi bi-tags-fill"></i><span>نشان&zwnj;ها</span></a>
+            <a href="cards.html" class="side-sublink"><i class="bi bi-postcard-fill"></i><span>کارت&zwnj;ها</span></a>
+            <a href="tabs.html" class="side-sublink"><i class="bi bi-segmented-nav"></i><span>تب&zwnj;ها</span></a>
+            <a href="breadcrumb.html" class="side-sublink"><i class="bi bi-signpost-split-fill"></i><span>نشانگر صفحات</span></a>
+            <a href="pagination.html" class="side-sublink"><i class="bi bi-123"></i><span>صفحه&zwnj;بندی</span></a>
+            <a href="collapse.html" class="side-sublink"><i class="bi bi-arrows-collapse-vertical"></i><span>جمع&zwnj;شونده</span></a>
+            <a href="accordion.html" class="side-sublink"><i class="bi bi-chevron-bar-expand"></i><span>آکاردئون</span></a>
+            <a href="dropdown.html" class="side-sublink"><i class="bi bi-menu-button-wide-fill"></i><span>منوی کشویی</span></a>
+            <a href="modal.html" class="side-sublink"><i class="bi bi-window-stack"></i><span>پنجره&zwnj;ی مودال</span></a>
+            <a href="offcanvas.html" class="side-sublink"><i class="bi bi-layout-sidebar-inset-reverse"></i><span>پنل کناری</span></a>
+            <a href="popovers.html" class="side-sublink"><i class="bi bi-chat-square-text-fill"></i><span>پاپ&zwnj;اوورها</span></a>
+            <a href="tooltips.html" class="side-sublink"><i class="bi bi-info-square-fill"></i><span>راهنمای ابزار</span></a>
+            <a href="progress.html" class="side-sublink"><i class="bi bi-bar-chart-steps"></i><span>نوار پیشرفت</span></a>
+            <a href="spinners.html" class="side-sublink"><i class="bi bi-arrow-repeat"></i><span>نشانگر بارگذاری</span></a>
+            <a href="placeholders.html" class="side-sublink"><i class="bi bi-hourglass-split"></i><span>جانگهدارها</span></a>
+            <a href="avatars.html" class="side-sublink"><i class="bi bi-person-circle"></i><span>آواتارها</span></a>
+          </div>
+        </div>
+        <button class="side-link side-toggle hs-collapse-toggle" aria-expanded="false" aria-controls="navForms" type="button" data-hs-collapse="#navForms">
+          <i class="bi bi-ui-checks ic-green"></i><span>فرم&zwnj;ها</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </button>
+        <div id="navForms" class="hs-collapse hidden">
+          <div class="side-sub">
+            <a href="forms-basic.html" class="side-sublink"><i class="bi bi-input-cursor-text"></i><span>عناصر پایه فرم</span></a>
+            <a href="datepicker.html" class="side-sublink"><i class="bi bi-calendar3"></i><span>انتخاب تاریخ</span></a>
+            <a href="forms-editors.html" class="side-sublink"><i class="bi bi-pencil-square"></i><span>ویرایشگر متن</span></a>
+          </div>
+        </div>
+        <button class="side-link side-toggle hs-collapse-toggle" aria-expanded="false" aria-controls="navTables" type="button" data-hs-collapse="#navTables">
+          <i class="bi bi-table ic-green"></i><span>جدول&zwnj;ها</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </button>
+        <div id="navTables" class="hs-collapse hidden">
+          <div class="side-sub">
+            <a href="tables-basic.html" class="side-sublink"><i class="bi bi-table"></i><span>جدول&zwnj;های ساده</span></a>
+            <a href="tables-advanced.html" class="side-sublink"><i class="bi bi-grid-3x3-gap-fill"></i><span>جدول&zwnj;های پیشرفته</span></a>
+          </div>
+        </div>
+        <button class="side-link side-toggle hs-collapse-toggle open" aria-expanded="true" aria-controls="navPages" type="button" data-hs-collapse="#navPages">
+          <i class="bi bi-layers-fill ic-green"></i><span>صفحه&zwnj;های نمونه</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </button>
+        <div id="navPages" class="hs-collapse open">
+          <div class="side-sub">
+            <a href="pricing.html" class="side-sublink"><i class="bi bi-gem"></i><span>قیمت&zwnj;گذاری</span></a>
+            <a href="help.html" class="side-sublink active" aria-current="page"><i class="bi bi-question-circle-fill"></i><span>راهنما و پشتیبانی</span></a>
+            <a href="login.html" class="side-sublink"><i class="bi bi-box-arrow-in-left"></i><span>ورود</span></a>
+            <a href="register.html" class="side-sublink"><i class="bi bi-person-plus-fill"></i><span>ثبت&zwnj;نام</span></a>
+            <a href="forgot-password.html" class="side-sublink"><i class="bi bi-key-fill"></i><span>فراموشی رمز</span></a>
+            <a href="404.html" class="side-sublink"><i class="bi bi-exclamation-triangle-fill"></i><span>خطای ۴۰۴</span></a>
+          </div>
+        </div>
+        <a href="charts.html" class="side-link"><i class="bi bi-pie-chart-fill ic-green"></i><span>نمودارها</span></a>
+        <button class="side-link side-toggle hs-collapse-toggle" aria-expanded="false" aria-controls="navApps" type="button" data-hs-collapse="#navApps">
+          <i class="bi bi-grid-3x3-gap-fill ic-green"></i><span>اپلیکیشن&zwnj;ها</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </button>
+        <div id="navApps" class="hs-collapse hidden">
+          <div class="side-sub">
+            <a href="inbox.html" class="side-sublink"><i class="bi bi-envelope-fill"></i><span>صندوق پیام</span></a>
+            <a href="calendar.html" class="side-sublink"><i class="bi bi-calendar3"></i><span>تقویم</span></a>
+            <a href="notifications.html" class="side-sublink"><i class="bi bi-bell-fill"></i><span>اعلان&zwnj;ها</span></a>
+          </div>
+        </div>
+        <a href="settings.html" class="side-link"><i class="bi bi-gear-fill ic-green"></i><span>تنظیمات</span></a>
+      </nav>
+
+      <div class="premium-card text-center">
+        <img src="assets/img/crown.jpg" alt="" class="premium-crown">
+        <h3>سفارش قالب</h3>
+        <p>این قالب را برای پروژه&zwnj;ی خود تهیه کنید!</p>
+        <a href="pricing.html" class="btn btn-coral btn-sm">خرید</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ محتوای اصلی ============ -->
+  <main class="main">
+
+    <!-- ============ نوار بالا ============ -->
+    <header class="topbar">
+      <button class="icon-btn lg:hidden" type="button" aria-controls="sidebar" aria-label="باز کردن منو" data-hs-overlay="#sidebar" aria-haspopup="dialog" aria-expanded="false">
+        <i class="bi bi-list"></i>
+      </button>
+
+      <h1 class="page-title">راهنما و پشتیبانی</h1>
+
+      <form class="search-box" role="search" onsubmit="return false">
+        <i class="bi bi-search"></i>
+        <input type="search" placeholder="جستجو..." aria-label="جستجو">
+      </form>
+
+      <div class="topbar-actions">
+
+        <!-- تم روشن / تیره (theme.js) -->
+        <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="تغییر به تم تیره" title="تم تیره">
+          <i class="bi bi-moon-stars-fill ic-moon"></i>
+        </button>
+
+        <!-- اعلان&zwnj;ها: هر .notif-item.unread یکی به شمارنده اضافه می&zwnj;کند (app.js) -->
+        <div class="hs-dropdown relative [--placement:bottom-right] [--offset:12] [--auto-close:inside]">
+          <button class="hs-dropdown-toggle icon-btn" type="button" id="notifBtn" aria-expanded="false" aria-label="اعلان&zwnj;ها" aria-haspopup="menu">
+            <i class="bi bi-bell-fill ic-gold"></i>
+            <span class="badge-dot" id="notifBadge"></span>
+          </button>
+          <div class="hs-dropdown-menu dropdown-menu menu-clay notif-menu hidden" aria-labelledby="notifBtn">
+            <div class="menu-head">
+              <strong>اعلان&zwnj;ها</strong>
+              <span class="menu-count" id="notifCount"></span>
+              <button type="button" class="menu-link js-mark-all">خواندن همه</button>
+            </div>
+            <ul class="notif-list">
+            <li>
+              <a href="users-list.html" class="dropdown-item notif-item unread">
+                <span class="notif-icon tone-primary"><i class="bi bi-person-plus-fill"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text">کاربر جدید <b>سارا رحیمی</b> ثبت&zwnj;نام کرد.</span>
+                  <time>۵ دقیقه پیش</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="orders.html" class="dropdown-item notif-item unread">
+                <span class="notif-icon tone-success"><i class="bi bi-bag-check-fill"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text">سفارش <b>#۱۰۴۸</b> با موفقیت پرداخت شد.</span>
+                  <time>۱ ساعت پیش</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="settings.html" class="dropdown-item notif-item unread">
+                <span class="notif-icon tone-warning"><i class="bi bi-hdd-fill"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text">فضای ذخیره&zwnj;سازی سرور به <b>۸۵٪</b> رسیده است.</span>
+                  <time>امروز</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="reports.html" class="dropdown-item notif-item">
+                <span class="notif-icon tone-info"><i class="bi bi-chat-left-text-fill"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text"><b>علی مرادی</b> روی گزارش ماهانه نظر داد.</span>
+                  <time>دیروز</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="settings.html" class="dropdown-item notif-item">
+                <span class="notif-icon tone-secondary"><i class="bi bi-check2-circle"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text">پشتیبان&zwnj;گیری خودکار هفتگی انجام شد.</span>
+                  <time>۲ روز پیش</time>
+                </span>
+              </a>
+            </li>
+            </ul>
+            <p class="notif-empty" hidden><i class="bi bi-check2-all"></i> همه&zwnj;ی اعلان&zwnj;ها خوانده شد.</p>
+            <a href="notifications.html" class="menu-foot">مشاهده&zwnj;ی همه&zwnj;ی اعلان&zwnj;ها <i class="bi bi-arrow-left"></i></a>
+          </div>
+        </div>
+
+        <!-- پروفایل -->
+        <div class="hs-dropdown relative [--placement:bottom-right] [--offset:12]">
+          <button class="hs-dropdown-toggle icon-btn icon-btn-green" type="button" id="profileBtn" aria-expanded="false" aria-label="حساب کاربری" aria-haspopup="menu">
+            <i class="bi bi-person-fill"></i>
+          </button>
+          <div class="hs-dropdown-menu dropdown-menu menu-clay profile-menu hidden" aria-labelledby="profileBtn">
+            <div class="profile-card">
+              <img src="assets/img/avatar.jpg" alt="" class="profile-card-img">
+              <div class="profile-card-info">
+                <strong>میا رضایی</strong>
+                <span>mia@example.com</span>
+              </div>
+              <span class="plan-pill">رایگان</span>
+            </div>
+            <ul class="menu-list">
+              <li><a href="profile.html" class="dropdown-item menu-item"><i class="bi bi-person"></i> پروفایل من</a></li>
+              <li><a href="inbox.html" class="dropdown-item menu-item"><i class="bi bi-envelope"></i> پیام&zwnj;ها</a></li>
+              <li><a href="settings.html" class="dropdown-item menu-item"><i class="bi bi-gear"></i> تنظیمات</a></li>
+              <li><a href="pricing.html" class="dropdown-item menu-item menu-item-accent"><i class="bi bi-gem"></i> ارتقا به نسخه&zwnj;ی حرفه&zwnj;ای</a></li>
+              <li><a href="help.html" class="dropdown-item menu-item"><i class="bi bi-question-circle"></i> راهنما و پشتیبانی</a></li>
+              <li><hr class="menu-sep"></li>
+              <li><a href="login.html" class="dropdown-item menu-item menu-item-danger"><i class="bi bi-box-arrow-left"></i> خروج از حساب</a></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </header>
+    <!-- معرفی صفحه -->
+    <section class="page-intro">
+      <span class="intro-icon intro-green"><i class="bi bi-question-circle-fill"></i></span>
+      <p>جستجو در پرسش&zwnj;های پرتکرار، دسته&zwnj;بندی موضوعات، ارسال تیکت پشتیبانی، قوانین و حریم خصوصی.</p>
+      <nav class="crumbs" aria-label="مسیر صفحه">
+        <a href="index.html">داشبورد</a><i class="bi bi-chevron-left"></i><span>صفحه&zwnj;های نمونه</span><i class="bi bi-chevron-left"></i><span aria-current="page">راهنما و پشتیبانی</span>
+      </nav>
+    </section>
+
+    <section class="help-hero">
+      <h2>چطور می&zwnj;توانیم کمک کنیم؟</h2>
+      <p>پاسخ بیشتر پرسش&zwnj;ها همین&zwnj;جاست؛ اگر پیدا نکردید، برای ما تیکت بفرستید.</p>
+      <label class="search-box help-search">
+        <i class="bi bi-search"></i>
+        <input type="search" placeholder="جستجو در پرسش&zwnj;ها... (مثلاً رمز عبور)" aria-label="جستجو در پرسش&zwnj;های پرتکرار" class="js-help-search">
+      </label>
+    </section>
+
+    <div class="help-cats mb-4 xl:mb-6">
+      <button type="button" class="help-cat js-help-cat" data-cat="start" aria-pressed="false">
+        <span class="help-cat-ico tone-primary"><i class="bi bi-rocket-takeoff"></i></span>
+        <b>شروع کار</b>
+        <small>۲ پرسش</small>
+      </button>
+      <button type="button" class="help-cat js-help-cat" data-cat="orders" aria-pressed="false">
+        <span class="help-cat-ico tone-info"><i class="bi bi-bag-check"></i></span>
+        <b>سفارش و ارسال</b>
+        <small>۲ پرسش</small>
+      </button>
+      <button type="button" class="help-cat js-help-cat" data-cat="payment" aria-pressed="false">
+        <span class="help-cat-ico tone-success"><i class="bi bi-credit-card"></i></span>
+        <b>پرداخت و صورتحساب</b>
+        <small>۲ پرسش</small>
+      </button>
+      <button type="button" class="help-cat js-help-cat" data-cat="account" aria-pressed="false">
+        <span class="help-cat-ico tone-warning"><i class="bi bi-person-gear"></i></span>
+        <b>حساب کاربری</b>
+        <small>۲ پرسش</small>
+      </button>
+      <button type="button" class="help-cat js-help-cat" data-cat="products" aria-pressed="false">
+        <span class="help-cat-ico tone-secondary"><i class="bi bi-box-seam"></i></span>
+        <b>محصولات</b>
+        <small>۲ پرسش</small>
+      </button>
+      <button type="button" class="help-cat js-help-cat" data-cat="security" aria-pressed="false">
+        <span class="help-cat-ico tone-danger"><i class="bi bi-shield-lock"></i></span>
+        <b>امنیت</b>
+        <small>۲ پرسش</small>
+      </button>
+    </div>
+
+    <div class="grid grid-cols-12 gap-4 xl:gap-6">
+      <div class="col-span-12 xl:col-span-7">
+        <section class="panel h-full">
+          <div class="panel-title"><div><h3>پرسش&zwnj;های پرتکرار</h3><p class="panel-sub js-help-count"></p></div><button type="button" class="pill-btn js-help-clear" hidden>نمایش همه</button></div>
+          <div class="accordion acc-clay hs-accordion-group" id="faqAcc">
+      <div class="accordion-item hs-accordion" data-cat="start">
+        <h3 class="accordion-header" id="faq-h1">
+          <button class="accordion-button hs-accordion-toggle" type="button" aria-expanded="false" aria-controls="faq-c1">چطور فروشگاهم را راه&zwnj;اندازی کنم؟<span class="badge badge-soft tone-dark is-pill ms-auto me-2">شروع کار</span></button>
+        </h3>
+        <div id="faq-c1" class="accordion-collapse hs-accordion-content hidden" aria-labelledby="faq-h1">
+          <div class="accordion-body">از منوی «تنظیمات» نام، لوگو و اطلاعات تماس فروشگاه را وارد کنید؛ سپس از «محصولات» اولین کالا را اضافه کنید.</div>
+        </div>
+      </div>
+      <div class="accordion-item hs-accordion" data-cat="start">
+        <h3 class="accordion-header" id="faq-h2">
+          <button class="accordion-button hs-accordion-toggle" type="button" aria-expanded="false" aria-controls="faq-c2">آیا برای شروع به دانش فنی نیاز دارم؟<span class="badge badge-soft tone-dark is-pill ms-auto me-2">شروع کار</span></button>
+        </h3>
+        <div id="faq-c2" class="accordion-collapse hs-accordion-content hidden" aria-labelledby="faq-h2">
+          <div class="accordion-body">خیر. همه&zwnj;ی کارها از داخل پنل و بدون نیاز به برنامه&zwnj;نویسی انجام می&zwnj;شود.</div>
+        </div>
+      </div>
+      <div class="accordion-item hs-accordion" data-cat="orders">
+        <h3 class="accordion-header" id="faq-h3">
+          <button class="accordion-button hs-accordion-toggle" type="button" aria-expanded="false" aria-controls="faq-c3">وضعیت سفارش را کجا ببینم؟<span class="badge badge-soft tone-dark is-pill ms-auto me-2">سفارش و ارسال</span></button>
+        </h3>
+        <div id="faq-c3" class="accordion-collapse hs-accordion-content hidden" aria-labelledby="faq-h3">
+          <div class="accordion-body">در «سفارش&zwnj;ها» هر سفارش با وضعیت آن نمایش داده می&zwnj;شود و با فلش کنار ردیف، جزئیات ارسال را می&zwnj;بینید.</div>
+        </div>
+      </div>
+      <div class="accordion-item hs-accordion" data-cat="orders">
+        <h3 class="accordion-header" id="faq-h4">
+          <button class="accordion-button hs-accordion-toggle" type="button" aria-expanded="false" aria-controls="faq-c4">چطور چند سفارش را با هم «ارسال&zwnj;شده» کنم؟<span class="badge badge-soft tone-dark is-pill ms-auto me-2">سفارش و ارسال</span></button>
+        </h3>
+        <div id="faq-c4" class="accordion-collapse hs-accordion-content hidden" aria-labelledby="faq-h4">
+          <div class="accordion-body">سفارش&zwnj;ها را تیک بزنید و از نوار بالای جدول دکمه&zwnj;ی «ثبت ارسال» را انتخاب کنید.</div>
+        </div>
+      </div>
+      <div class="accordion-item hs-accordion" data-cat="payment">
+        <h3 class="accordion-header" id="faq-h5">
+          <button class="accordion-button hs-accordion-toggle" type="button" aria-expanded="false" aria-controls="faq-c5">چه درگاه&zwnj;هایی پشتیبانی می&zwnj;شود؟<span class="badge badge-soft tone-dark is-pill ms-auto me-2">پرداخت و صورتحساب</span></button>
+        </h3>
+        <div id="faq-c5" class="accordion-collapse hs-accordion-content hidden" aria-labelledby="faq-h5">
+          <div class="accordion-body">زرین&zwnj;پال، آیدی&zwnj;پی و پرداخت در محل؛ از «تنظیمات › پرداخت» هر کدام را فعال کنید.</div>
+        </div>
+      </div>
+      <div class="accordion-item hs-accordion" data-cat="payment">
+        <h3 class="accordion-header" id="faq-h6">
+          <button class="accordion-button hs-accordion-toggle" type="button" aria-expanded="false" aria-controls="faq-c6">تسویه&zwnj;ی حساب چه زمانی انجام می&zwnj;شود؟<span class="badge badge-soft tone-dark is-pill ms-auto me-2">پرداخت و صورتحساب</span></button>
+        </h3>
+        <div id="faq-c6" class="accordion-collapse hs-accordion-content hidden" aria-labelledby="faq-h6">
+          <div class="accordion-body">تسویه هر هفته به&zwnj;صورت خودکار انجام و رسید آن به صندوق پیام شما فرستاده می&zwnj;شود.</div>
+        </div>
+      </div>
+      <div class="accordion-item hs-accordion" data-cat="account">
+        <h3 class="accordion-header" id="faq-h7">
+          <button class="accordion-button hs-accordion-toggle" type="button" aria-expanded="false" aria-controls="faq-c7">رمز عبورم را فراموش کرده&zwnj;ام.<span class="badge badge-soft tone-dark is-pill ms-auto me-2">حساب کاربری</span></button>
+        </h3>
+        <div id="faq-c7" class="accordion-collapse hs-accordion-content hidden" aria-labelledby="faq-h7">
+          <div class="accordion-body">در صفحه&zwnj;ی ورود روی «رمز را فراموش کرده&zwnj;اید؟» بزنید تا کد بازیابی به ایمیل شما ارسال شود.</div>
+        </div>
+      </div>
+      <div class="accordion-item hs-accordion" data-cat="account">
+        <h3 class="accordion-header" id="faq-h8">
+          <button class="accordion-button hs-accordion-toggle" type="button" aria-expanded="false" aria-controls="faq-c8">چطور عکس پروفایلم را عوض کنم؟<span class="badge badge-soft tone-dark is-pill ms-auto me-2">حساب کاربری</span></button>
+        </h3>
+        <div id="faq-c8" class="accordion-collapse hs-accordion-content hidden" aria-labelledby="faq-h8">
+          <div class="accordion-body">در «پروفایل من» روی آیکون دوربین کنار عکس بزنید و تصویر جدید را انتخاب کنید.</div>
+        </div>
+      </div>
+      <div class="accordion-item hs-accordion" data-cat="products">
+        <h3 class="accordion-header" id="faq-h9">
+          <button class="accordion-button hs-accordion-toggle" type="button" aria-expanded="false" aria-controls="faq-c9">چند محصول می&zwnj;توانم اضافه کنم؟<span class="badge badge-soft tone-dark is-pill ms-auto me-2">محصولات</span></button>
+        </h3>
+        <div id="faq-c9" class="accordion-collapse hs-accordion-content hidden" aria-labelledby="faq-h9">
+          <div class="accordion-body">بسته به پلن شما؛ در پلن حرفه&zwnj;ای تعداد محصولات نامحدود است.</div>
+        </div>
+      </div>
+      <div class="accordion-item hs-accordion" data-cat="products">
+        <h3 class="accordion-header" id="faq-h10">
+          <button class="accordion-button hs-accordion-toggle" type="button" aria-expanded="false" aria-controls="faq-c10">موجودی کم را چطور بفهمم؟<span class="badge badge-soft tone-dark is-pill ms-auto me-2">محصولات</span></button>
+        </h3>
+        <div id="faq-c10" class="accordion-collapse hs-accordion-content hidden" aria-labelledby="faq-h10">
+          <div class="accordion-body">محصولات با موجودی کمتر از ۱۰ با برچسب «رو به اتمام» مشخص می&zwnj;شوند و اعلان آن هم برایتان می&zwnj;آید.</div>
+        </div>
+      </div>
+      <div class="accordion-item hs-accordion" data-cat="security">
+        <h3 class="accordion-header" id="faq-h11">
+          <button class="accordion-button hs-accordion-toggle" type="button" aria-expanded="false" aria-controls="faq-c11">ورود دو مرحله&zwnj;ای را چطور فعال کنم؟<span class="badge badge-soft tone-dark is-pill ms-auto me-2">امنیت</span></button>
+        </h3>
+        <div id="faq-c11" class="accordion-collapse hs-accordion-content hidden" aria-labelledby="faq-h11">
+          <div class="accordion-body">از «پروفایل من › امنیت» گزینه&zwnj;ی تأیید با پیامک را روشن کنید.</div>
+        </div>
+      </div>
+      <div class="accordion-item hs-accordion" data-cat="security">
+        <h3 class="accordion-header" id="faq-h12">
+          <button class="accordion-button hs-accordion-toggle" type="button" aria-expanded="false" aria-controls="faq-c12">اگر حسابم هک شد چه کنم؟<span class="badge badge-soft tone-dark is-pill ms-auto me-2">امنیت</span></button>
+        </h3>
+        <div id="faq-c12" class="accordion-collapse hs-accordion-content hidden" aria-labelledby="faq-h12">
+          <div class="accordion-body">فوراً از «دستگاه&zwnj;های فعال» از همه&zwnj;ی دستگاه&zwnj;ها خارج شوید، رمز را عوض کنید و با پشتیبانی تماس بگیرید.</div>
+        </div>
+      </div>
+          </div>
+          <p class="help-empty js-help-empty" hidden><i class="bi bi-emoji-neutral"></i>پرسشی پیدا نشد. از فرم کنار برای ما بنویسید.</p>
+        </section>
+      </div>
+
+      <div class="col-span-12 xl:col-span-5" id="contact">
+        <section class="panel mb-4 xl:mb-6">
+          <div class="panel-title"><div><h3>ارسال تیکت پشتیبانی</h3><p class="panel-sub">معمولاً کمتر از ۲ ساعت پاسخ می&zwnj;دهیم</p></div></div>
+          <form class="grid grid-cols-12 gap-4 js-ticket" novalidate>
+            <div class="col-span-12 sm:col-span-6">
+              <label class="form-label" for="tkDept">بخش</label>
+              <select class="form-select" id="tkDept" name="dept"><option>پشتیبانی فنی</option><option>مالی</option><option>فروش</option><option>پیشنهاد و انتقاد</option></select>
+            </div>
+            <div class="col-span-12 sm:col-span-6">
+              <span class="form-label block">اولویت</span>
+              <div class="btn-group w-full" role="group" aria-label="اولویت">
+                <input type="radio" class="btn-check" name="priority" id="tkP1" value="low"><label class="btn btn-outline-clay btn-sm" for="tkP1">کم</label>
+                <input type="radio" class="btn-check" name="priority" id="tkP2" value="normal" checked><label class="btn btn-outline-clay btn-sm" for="tkP2">معمولی</label>
+                <input type="radio" class="btn-check" name="priority" id="tkP3" value="high"><label class="btn btn-outline-clay btn-sm" for="tkP3">فوری</label>
+              </div>
+            </div>
+            <div class="col-span-12">
+              <label class="form-label" for="tkSubject">موضوع</label>
+              <input type="text" class="form-control" id="tkSubject" name="subject" required minlength="5">
+              <div class="invalid-feedback">موضوع را کامل&zwnj;تر بنویسید (حداقل ۵ حرف).</div>
+            </div>
+            <div class="col-span-12">
+              <label class="form-label" for="tkBody">شرح مشکل</label>
+              <textarea class="form-control" id="tkBody" name="body" rows="4" required minlength="10" placeholder="هر چه دقیق&zwnj;تر بنویسید، سریع&zwnj;تر کمک می&zwnj;کنیم..."></textarea>
+              <div class="invalid-feedback">شرح مشکل را بنویسید (حداقل ۱۰ حرف).</div>
+            </div>
+            <div class="col-span-12">
+              <label class="form-label" for="tkFile">پیوست (اختیاری)</label>
+              <input class="form-control" type="file" id="tkFile" name="file" accept="image/*,.pdf">
+            </div>
+            <div class="col-span-12"><button type="submit" class="btn btn-coral w-full"><i class="bi bi-send"></i> ارسال تیکت</button></div>
+          </form>
+        </section>
+        <section class="panel">
+          <ul class="info-list">
+            <li><i class="bi bi-telephone"></i><div><small>تلفن پشتیبانی</small><span class="info-value dir-ltr">۰۲۱-۸۸۰۰۱۱۲۲</span></div></li>
+            <li><i class="bi bi-envelope"></i><div><small>ایمیل</small><a class="info-value dir-ltr" href="mailto:support@example.com">support@example.com</a></div></li>
+            <li><i class="bi bi-clock"></i><div><small>ساعت پاسخ&zwnj;گویی</small><span class="info-value">شنبه تا پنجشنبه، ۹ تا ۱۸</span></div></li>
+            <li><i class="bi bi-geo-alt"></i><div><small>نشانی</small><span class="info-value">تهران، خیابان ولیعصر، کوچه&zwnj;ی بهار، پلاک ۱۲</span></div></li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="col-span-12 lg:col-span-6" id="terms">
+        <section class="panel h-full legal">
+          <div class="panel-title"><h3><i class="bi bi-file-text"></i> قوانین و شرایط استفاده</h3></div>
+          <p>با استفاده از این سرویس، شما می&zwnj;پذیرید که اطلاعات حساب خود را محرمانه نگه دارید و از سرویس برای فعالیت&zwnj;های غیرقانونی استفاده نکنید.</p>
+          <p>اشتراک&zwnj;ها به&zwnj;صورت ماهانه یا سالانه تمدید می&zwnj;شوند و تا ۷ روز پس از خرید قابل بازگشت&zwnj;اند. ما ممکن است این قوانین را به&zwnj;روز کنیم و تغییرات مهم را از پیش اطلاع می&zwnj;دهیم.</p>
+          <p class="small text-soft mb-0">آخرین به&zwnj;روزرسانی: ۱ مهر ۱۴۰۵ - این متن نمونه است؛ متن حقوقی کسب&zwnj;وکار خود را جایگزین کنید.</p>
+        </section>
+      </div>
+      <div class="col-span-12 lg:col-span-6" id="privacy">
+        <section class="panel h-full legal">
+          <div class="panel-title"><h3><i class="bi bi-shield-check"></i> حریم خصوصی</h3></div>
+          <p>ما فقط اطلاعاتی را جمع&zwnj;آوری می&zwnj;کنیم که برای ارائه&zwnj;ی خدمات لازم است: نام، ایمیل، تلفن و اطلاعات سفارش. این اطلاعات به هیچ شخص ثالثی فروخته نمی&zwnj;شود.</p>
+          <p>رمزهای عبور به&zwnj;صورت رمزنگاری&zwnj;شده نگه&zwnj;داری می&zwnj;شوند و می&zwnj;توانید هر زمان درخواست حذف کامل حساب و اطلاعات خود را بدهید.</p>
+          <p class="small text-soft mb-0">این متن نمونه است؛ سیاست حریم خصوصی کسب&zwnj;وکار خود را جایگزین کنید.</p>
+        </section>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- toast used by App.notify() -->
+<div class="toast-container fixed bottom-0 start-0 p-4">
+  <div id="appToast" class="toast items-center" role="status" aria-live="polite" aria-atomic="true">
+    <div class="flex">
+      <div class="toast-body"><i class="bi bi-check2-circle ms-1"></i> <span id="appToastText"></span></div>
+      <button type="button" class="btn-close ms-2 m-auto" aria-label="بستن" data-toast-dismiss></button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/vendor/preline/preline.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/help.js"></script>
+</body>
+</html>

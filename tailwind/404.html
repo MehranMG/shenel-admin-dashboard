@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="صفحه&zwnj;ی پیدا نشد (خطای ۴۰۴)">
+  <title>صفحه پیدا نشد (۴۰۴) | پنل مدیریت</title>
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <!-- theme first: applies light/dark before paint (no flash) -->
+  <script src="assets/js/theme.js"></script>
+
+  <!-- vendor (all local - works offline; see assets/vendor) -->
+  <link href="assets/vendor/vazirmatn/vazirmatn.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- template styles (auth.css only on login / register / forgot-password / 404) -->
+  <link href="assets/css/app.css" rel="stylesheet">
+  
+</head>
+<body>
+
+<!-- صفحه&zwnj;ی خطا بدون سایدبار و هدر است. لینک&zwnj;ها نسبت به ریشه&zwnj;ی سایت هستند؛
+     اگر سرور این صفحه را برای آدرس&zwnj;های تودرتو نشان می&zwnj;دهد، href ها را با «/» شروع کنید. -->
+<div class="error-shell">
+
+  <div class="auth-top">
+    <a href="index.html" class="auth-brand"><span class="brand-mark"><i class="bi bi-flower1"></i></span> شنل</a>
+    <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="تغییر به تم تیره" title="تم تیره">
+      <i class="bi bi-moon-stars-fill ic-moon"></i>
+    </button>
+  </div>
+
+  <main class="error-main">
+    <div class="error-code" aria-hidden="true">
+      <span class="error-digit">۴</span>
+      <span class="error-planet"><i class="bi bi-compass"></i></span>
+      <span class="error-digit">۴</span>
+    </div>
+
+    <h1 class="error-title">اوه! این صفحه پیدا نشد</h1>
+    <p class="error-lead">صفحه&zwnj;ای که دنبالش هستید وجود ندارد، جابه&zwnj;جا شده یا آدرس آن اشتباه تایپ شده است. می&zwnj;توانید جستجو کنید یا به داشبورد برگردید.</p>
+
+    <!-- action: آدرس صفحه&zwnj;ی جستجوی سایت خودتان -->
+    <form class="search-box error-search" role="search" action="index.html" method="get">
+      <i class="bi bi-search"></i>
+      <input type="search" name="q" placeholder="جستجو در پنل..." aria-label="جستجو در پنل">
+      <button type="submit" class="btn btn-coral btn-sm"><i class="bi bi-arrow-left"></i><span> جستجو</span></button>
+    </form>
+
+    <div class="error-actions">
+      <a href="index.html" class="btn btn-coral btn-lg"><i class="bi bi-house-door"></i> بازگشت به داشبورد</a>
+      <a href="index.html" class="btn btn-clay btn-lg js-back"><i class="bi bi-arrow-right"></i> صفحه&zwnj;ی قبل</a>
+    </div>
+
+    <nav class="error-links" aria-label="لینک&zwnj;های پرکاربرد">
+      <p>شاید دنبال یکی از این&zwnj;ها بودید:</p>
+      <ul>
+        <li><a href="index.html"><i class="bi bi-house-door-fill"></i> داشبورد</a></li>
+        <li><a href="buttons.html"><i class="bi bi-grid-1x2-fill"></i> رابط کاربری</a></li>
+        <li><a href="cards.html"><i class="bi bi-postcard-fill"></i> کارت&zwnj;ها</a></li>
+        <li><a href="login.html"><i class="bi bi-box-arrow-in-left"></i> ورود</a></li>
+        <li><a href="help.html"><i class="bi bi-life-preserver"></i> پشتیبانی</a></li>
+      </ul>
+    </nav>
+  </main>
+
+  <footer class="auth-foot">
+    <span>© ۱۴۰۵ شنل - همه&zwnj;ی حقوق محفوظ است.</span>
+    <span>کد خطا: ۴۰۴</span>
+  </footer>
+
+</div>
+
+<!-- toast used by App.notify() -->
+<div class="toast-container fixed bottom-0 start-0 p-4">
+  <div id="appToast" class="toast items-center" role="status" aria-live="polite" aria-atomic="true">
+    <div class="flex">
+      <div class="toast-body"><i class="bi bi-check2-circle ms-1"></i> <span id="appToastText"></span></div>
+      <button type="button" class="btn-close ms-2 m-auto" aria-label="بستن" data-toast-dismiss></button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/vendor/preline/preline.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/auth.js"></script>
+</body>
+</html>

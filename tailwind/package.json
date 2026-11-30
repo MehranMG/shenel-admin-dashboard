@@ -1,0 +1,14 @@
+{
+  "name": "shenel-tailwind",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shenel - Persian RTL admin template (Tailwind CSS v4 + Preline UI)",
+  "scripts": {
+    "build": "tailwindcss -i src/css/app.css -o assets/css/app.css --minify",
+    "dev": "tailwindcss -i src/css/app.css -o assets/css/app.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.13",
+    "tailwindcss": "^4.1.13"
+  }
+}

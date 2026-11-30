@@ -1,0 +1,189 @@
+/* Preline UI v4.2.0 - Tailwind variants for the plugins this template uses
+   (from https://github.com/htmlstreamofficial/preline, MIT + Preline UI Fair Use License) */
+
+/* dropdown */
+@custom-variant hs-dropdown-open {
+  &.hs-dropdown-menu.open {
+    @slot;
+  }
+
+  .hs-dropdown.open>& {
+    @slot;
+  }
+
+  .hs-dropdown.open>.hs-dropdown-toggle & {
+    @slot;
+  }
+
+  .hs-dropdown.open>.hs-dropdown-menu>& {
+    @slot;
+  }
+}
+
+@custom-variant hs-dropdown-item-disabled {
+  .hs-dropdown.open>.hs-dropdown-menu &.disabled {
+    @slot;
+  }
+}
+
+@custom-variant hs-dropdown-item-checked {
+  .hs-dropdown.open .hs-dropdown-menu [aria-checked='true'] & {
+    @slot;
+  }
+
+  .hs-dropdown.open .hs-dropdown-menu &[aria-checked='true'] {
+    @slot;
+  }
+}
+
+/* overlay */
+@custom-variant hs-overlay-open {
+
+  &.open {
+    @slot;
+  }
+
+  .open & {
+    @slot;
+  }
+}
+
+@custom-variant hs-overlay-layout-open {
+
+  &.hs-overlay-body-open {
+    @slot;
+  }
+
+  .hs-overlay-body-open & {
+    @slot;
+  }
+}
+
+@custom-variant hs-overlay-minified {
+
+  &.minified {
+    @slot;
+  }
+
+  .minified & {
+    @slot;
+  }
+
+  .hs-overlay-minified & {
+    @slot;
+  }
+}
+
+@custom-variant hs-overlay-backdrop-open {
+
+  &.hs-overlay-backdrop {
+    @slot;
+  }
+
+  .hs-overlay-backdrop & {
+    @slot;
+  }
+}
+
+/* collapse */
+@custom-variant hs-collapse-open {
+
+  &.hs-collapse.open {
+    @slot;
+  }
+
+  &.hs-collapse-toggle.open {
+    @slot;
+  }
+
+  .hs-collapse.open & {
+    @slot;
+  }
+
+  .hs-collapse-toggle.open & {
+    @slot;
+  }
+}
+
+/* accordion */
+@custom-variant hs-accordion-active {
+  &.hs-accordion.active {
+    @slot;
+  }
+
+  .hs-accordion.active>& {
+    @slot;
+  }
+
+  .hs-accordion.active>.hs-accordion-toggle & {
+    @slot;
+  }
+
+  .hs-accordion.active>.hs-accordion-heading>.hs-accordion-toggle & {
+    @slot;
+  }
+
+  &.hs-accordion-toggle {
+
+    .hs-accordion.active>& {
+      @slot;
+    }
+  }
+
+  &.hs-accordion-toggle {
+
+    .hs-accordion.active>.hs-accordion-heading>& {
+      @slot;
+    }
+  }
+
+  &.hs-accordion-force-active {
+    .hs-accordion.active & {
+      @slot;
+    }
+  }
+}
+
+@custom-variant hs-accordion-selected {
+  &.selected {
+    .hs-accordion & {
+      @slot;
+    }
+  }
+}
+
+@custom-variant hs-accordion-outside-active {
+  &.active {
+    @slot;
+  }
+}
+
+/* tabs */
+@custom-variant hs-tab-active {
+
+  &[data-hs-tab].active {
+    @slot;
+  }
+
+  [data-hs-tab].active & {
+    @slot;
+  }
+}
+
+/* tooltip */
+@custom-variant hs-tooltip-shown {
+  &.hs-tooltip-content.show {
+    @slot;
+  }
+
+  .hs-tooltip.show & {
+    @slot;
+  }
+}
+
+/* remove-element */
+@custom-variant hs-removing {
+  &.hs-removing {
+    @slot;
+  }
+}

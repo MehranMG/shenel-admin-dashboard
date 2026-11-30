@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="صفحه&zwnj;ی ورود به پنل مدیریت">
+  <title>ورود | پنل مدیریت</title>
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <!-- theme first: applies light/dark before paint (no flash) -->
+  <script src="assets/js/theme.js"></script>
+
+  <!-- vendor (all local - works offline; see assets/vendor) -->
+  <link href="assets/vendor/vazirmatn/vazirmatn.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- template styles (auth.css only on login / register / forgot-password) -->
+  <link href="assets/css/app.css" rel="stylesheet">
+  
+</head>
+<body>
+
+<!-- صفحه&zwnj;های ورود بدون سایدبار و هدر هستند: ستون فرم + ستون تصویر -->
+<div class="auth-shell">
+
+  <!-- ============ ستون فرم ============ -->
+  <main class="auth-main">
+    <div class="auth-top">
+      <a href="index.html" class="auth-brand"><span class="brand-mark"><i class="bi bi-flower1"></i></span> شنل</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="تغییر به تم تیره" title="تم تیره">
+        <i class="bi bi-moon-stars-fill ic-moon"></i>
+      </button>
+    </div>
+
+    <div class="auth-content">
+      <h1 class="auth-title">خوش برگشتی! <span aria-hidden="true">👋</span></h1>
+      <p class="auth-lead">برای ادامه، با ایمیل و رمز عبور خود وارد شوید.</p>
+
+      <!-- data-success / data-redirect: پیام و صفحه&zwnj;ی بعد از ورود موفق (auth.js) -->
+      <form class="auth-form js-auth-form" action="#" method="post" novalidate data-success="ورود با موفقیت انجام شد" data-redirect="index.html">
+        <div class="mb-4">
+          <label class="form-label-clay" for="loginEmail">ایمیل</label>
+          <div class="field">
+            <i class="bi bi-envelope field-icon"></i>
+            <input type="email" class="form-control field-input" id="loginEmail" name="email" dir="ltr" placeholder="name@example.com" autocomplete="email" required>
+          </div>
+          <div class="invalid-feedback">یک ایمیل معتبر وارد کنید.</div>
+        </div>
+        <div class="mb-4">
+          <label class="form-label-clay" for="loginPass">رمز عبور</label>
+          <div class="field">
+            <i class="bi bi-lock field-icon"></i>
+            <input type="password" class="form-control field-input" id="loginPass" name="loginPass" dir="ltr" placeholder="••••••••" autocomplete="current-password" required>
+            <button type="button" class="field-btn js-pass-toggle" aria-label="نمایش رمز" aria-pressed="false"><i class="bi bi-eye"></i></button>
+          </div>
+          <div class="invalid-feedback">رمز عبور را وارد کنید.</div>
+        </div>
+        <div class="auth-row mb-6">
+          <div class="form-check mb-0">
+            <input class="form-check-input check-clay" type="checkbox" id="loginRemember" name="remember">
+            <label class="form-check-label" for="loginRemember">مرا به خاطر بسپار</label>
+          </div>
+          <a href="forgot-password.html" class="auth-link">رمز را فراموش کرده&zwnj;اید؟</a>
+        </div>
+        <button type="submit" class="btn btn-coral btn-lg w-full auth-submit"><i class="bi bi-box-arrow-in-left"></i> ورود به حساب</button>
+      </form>
+
+      <div class="auth-divider">یا ورود با</div>
+      <div class="social-row">
+        <button type="button" class="btn btn-clay js-social" data-provider="گوگل"><i class="bi bi-google"></i> گوگل</button>
+        <button type="button" class="btn btn-clay js-social" data-provider="گیت&zwnj;هاب"><i class="bi bi-github"></i> گیت&zwnj;هاب</button>
+      </div>
+
+      <p class="auth-switch">حساب کاربری ندارید؟ <a href="register.html" class="auth-link">ثبت&zwnj;نام کنید</a></p>
+    </div>
+
+    <footer class="auth-foot">
+      <span>© ۱۴۰۵ شنل - همه&zwnj;ی حقوق محفوظ است.</span>
+      <span><a href="help.html">پشتیبانی</a> | <a href="help.html#privacy">حریم خصوصی</a></span>
+    </footer>
+  </main>
+
+  <!-- ============ ستون تصویر (فقط دسکتاپ؛ زیر ۹۹۲ پیکسل پنهان می&zwnj;شود) ============ -->
+  <aside class="auth-side" aria-hidden="true">
+    <div class="side-copy">
+      <h2>همه&zwnj;چیز در یک نگاه</h2>
+      <p>آمار، کاربران و سفارش&zwnj;ها را از یک داشبورد ساده و دلنشین مدیریت کنید.</p>
+    </div>
+    <div class="auth-art">
+      <div class="art-card art-chart">
+        <small>بازدید این هفته</small>
+        <strong>۱۲٬۴۸۰</strong><span class="art-trend"><i class="bi bi-arrow-up-short"></i>۱۸٪</span>
+        <div class="art-bars">
+          <span style="--h:40%"></span><span style="--h:65%"></span><span style="--h:50%"></span><span style="--h:80%"></span><span style="--h:60%"></span><span style="--h:95%"></span>
+        </div>
+      </div>
+      <div class="art-card art-users">
+        <small>کاربران جدید</small>
+        <strong>+۲۴۰</strong>
+        <div class="avatar-group is-tight">
+          <span class="avatar avatar-sm is-circle"><img src="assets/img/avatars/sara.svg" alt=""></span><span class="avatar avatar-sm is-circle"><img src="assets/img/avatars/ali.svg" alt=""></span><span class="avatar avatar-sm is-circle"><img src="assets/img/avatars/negar.svg" alt=""></span><span class="avatar avatar-sm is-circle"><img src="assets/img/avatars/reza.svg" alt=""></span>
+        </div>
+      </div>
+      <div class="art-card art-badge"><i class="bi bi-shield-check"></i><span>ورود امن و رمزگذاری&zwnj;شده</span></div>
+    </div>
+  </aside>
+
+</div>
+
+<!-- toast used by App.notify() -->
+<div class="toast-container fixed bottom-0 start-0 p-4">
+  <div id="appToast" class="toast items-center" role="status" aria-live="polite" aria-atomic="true">
+    <div class="flex">
+      <div class="toast-body"><i class="bi bi-check2-circle ms-1"></i> <span id="appToastText"></span></div>
+      <button type="button" class="btn-close ms-2 m-auto" aria-label="بستن" data-toast-dismiss></button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/vendor/preline/preline.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/auth.js"></script>
+</body>
+</html>

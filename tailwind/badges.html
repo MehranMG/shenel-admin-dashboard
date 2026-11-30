@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="کیت رابط کاربری - نشان&zwnj;ها (Badge): توپُر، نرم، حاشیه&zwnj;دار، قرصی، وضعیت، روی دکمه و برچسب&zwnj;های قابل حذف.">
+  <title>نشان&zwnj;ها | پنل مدیریت</title>
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <!-- theme first: applies light/dark before paint (no flash) -->
+  <script src="assets/js/theme.js"></script>
+
+  <!-- vendor (all local - works offline; see assets/vendor) -->
+  <link href="assets/vendor/vazirmatn/vazirmatn.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- template styles: Tailwind CSS build of src/css (see README -> Build) -->
+  <link href="assets/css/app.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ============ سایدبار ============ -->
+  <aside class="sidebar hs-overlay hidden lg:flex [--auto-close:992]" tabindex="-1" id="sidebar" aria-label="منوی اصلی">
+    <div class="offcanvas-header lg:hidden pb-0">
+      <button type="button" class="btn-close me-auto" aria-label="بستن" data-hs-overlay="#sidebar"></button>
+    </div>
+
+    <div class="sidebar-inner">
+      <div class="profile text-center">
+        <div class="avatar-ring mx-auto">
+          <img src="assets/img/avatar.jpg" alt="آواتار میا" class="avatar-img">
+        </div>
+        <h2 class="profile-hello">سلام، میا! <span aria-hidden="true">👋</span></h2>
+      </div>
+
+      <!-- منوی سایدبار -->
+      <nav class="side-nav">
+        <a href="index.html" class="side-link"><i class="bi bi-house-door-fill ic-green"></i><span>داشبورد</span></a>
+        <button class="side-link side-toggle hs-collapse-toggle" aria-expanded="false" aria-controls="navUsers" type="button" data-hs-collapse="#navUsers">
+          <i class="bi bi-people-fill ic-green"></i><span>کاربران</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </button>
+        <div id="navUsers" class="hs-collapse hidden">
+          <div class="side-sub">
+            <a href="users-list.html" class="side-sublink"><i class="bi bi-list-ul"></i><span>لیست کاربران</span></a>
+            <a href="profile.html" class="side-sublink"><i class="bi bi-person-circle"></i><span>پروفایل من</span></a>
+            <a href="user-details.html" class="side-sublink"><i class="bi bi-person-vcard"></i><span>جزئیات کاربر</span></a>
+          </div>
+        </div>
+        <button class="side-link side-toggle hs-collapse-toggle" aria-expanded="false" aria-controls="navOrders" type="button" data-hs-collapse="#navOrders">
+          <i class="bi bi-bag-check-fill ic-green"></i><span>سفارش&zwnj;ها</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </button>
+        <div id="navOrders" class="hs-collapse hidden">
+          <div class="side-sub">
+            <a href="orders.html" class="side-sublink"><i class="bi bi-list-check"></i><span>لیست سفارش&zwnj;ها</span></a>
+            <a href="invoice.html" class="side-sublink"><i class="bi bi-receipt"></i><span>فاکتور</span></a>
+          </div>
+        </div>
+        <a href="products.html" class="side-link"><i class="bi bi-box-seam-fill ic-green"></i><span>محصولات</span></a>
+        <a href="reports.html" class="side-link"><i class="bi bi-graph-up-arrow ic-green"></i><span>گزارش&zwnj;ها</span></a>
+        <button class="side-link side-toggle hs-collapse-toggle open" aria-expanded="true" aria-controls="navUiBasic" type="button" data-hs-collapse="#navUiBasic">
+          <i class="bi bi-grid-1x2-fill ic-green"></i><span>رابط کاربری پایه</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </button>
+        <div id="navUiBasic" class="hs-collapse open">
+          <div class="side-sub">
+            <a href="buttons.html" class="side-sublink"><i class="bi bi-ui-radios"></i><span>دکمه&zwnj;ها</span></a>
+            <a href="alerts.html" class="side-sublink"><i class="bi bi-exclamation-octagon-fill"></i><span>هشدارها</span></a>
+            <a href="toasts.html" class="side-sublink"><i class="bi bi-chat-left-dots-fill"></i><span>اعلان&zwnj;های موقت</span></a>
+            <a href="badges.html" class="side-sublink active" aria-current="page"><i class="bi bi-tags-fill"></i><span>نشان&zwnj;ها</span></a>
+            <a href="cards.html" class="side-sublink"><i class="bi bi-postcard-fill"></i><span>کارت&zwnj;ها</span></a>
+            <a href="tabs.html" class="side-sublink"><i class="bi bi-segmented-nav"></i><span>تب&zwnj;ها</span></a>
+            <a href="breadcrumb.html" class="side-sublink"><i class="bi bi-signpost-split-fill"></i><span>نشانگر صفحات</span></a>
+            <a href="pagination.html" class="side-sublink"><i class="bi bi-123"></i><span>صفحه&zwnj;بندی</span></a>
+            <a href="collapse.html" class="side-sublink"><i class="bi bi-arrows-collapse-vertical"></i><span>جمع&zwnj;شونده</span></a>
+            <a href="accordion.html" class="side-sublink"><i class="bi bi-chevron-bar-expand"></i><span>آکاردئون</span></a>
+            <a href="dropdown.html" class="side-sublink"><i class="bi bi-menu-button-wide-fill"></i><span>منوی کشویی</span></a>
+            <a href="modal.html" class="side-sublink"><i class="bi bi-window-stack"></i><span>پنجره&zwnj;ی مودال</span></a>
+            <a href="offcanvas.html" class="side-sublink"><i class="bi bi-layout-sidebar-inset-reverse"></i><span>پنل کناری</span></a>
+            <a href="popovers.html" class="side-sublink"><i class="bi bi-chat-square-text-fill"></i><span>پاپ&zwnj;اوورها</span></a>
+            <a href="tooltips.html" class="side-sublink"><i class="bi bi-info-square-fill"></i><span>راهنمای ابزار</span></a>
+            <a href="progress.html" class="side-sublink"><i class="bi bi-bar-chart-steps"></i><span>نوار پیشرفت</span></a>
+            <a href="spinners.html" class="side-sublink"><i class="bi bi-arrow-repeat"></i><span>نشانگر بارگذاری</span></a>
+            <a href="placeholders.html" class="side-sublink"><i class="bi bi-hourglass-split"></i><span>جانگهدارها</span></a>
+            <a href="avatars.html" class="side-sublink"><i class="bi bi-person-circle"></i><span>آواتارها</span></a>
+          </div>
+        </div>
+        <button class="side-link side-toggle hs-collapse-toggle" aria-expanded="false" aria-controls="navForms" type="button" data-hs-collapse="#navForms">
+          <i class="bi bi-ui-checks ic-green"></i><span>فرم&zwnj;ها</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </button>
+        <div id="navForms" class="hs-collapse hidden">
+          <div class="side-sub">
+            <a href="forms-basic.html" class="side-sublink"><i class="bi bi-input-cursor-text"></i><span>عناصر پایه فرم</span></a>
+            <a href="datepicker.html" class="side-sublink"><i class="bi bi-calendar3"></i><span>انتخاب تاریخ</span></a>
+            <a href="forms-editors.html" class="side-sublink"><i class="bi bi-pencil-square"></i><span>ویرایشگر متن</span></a>
+          </div>
+        </div>
+        <button class="side-link side-toggle hs-collapse-toggle" aria-expanded="false" aria-controls="navTables" type="button" data-hs-collapse="#navTables">
+          <i class="bi bi-table ic-green"></i><span>جدول&zwnj;ها</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </button>
+        <div id="navTables" class="hs-collapse hidden">
+          <div class="side-sub">
+            <a href="tables-basic.html" class="side-sublink"><i class="bi bi-table"></i><span>جدول&zwnj;های ساده</span></a>
+            <a href="tables-advanced.html" class="side-sublink"><i class="bi bi-grid-3x3-gap-fill"></i><span>جدول&zwnj;های پیشرفته</span></a>
+          </div>
+        </div>
+        <button class="side-link side-toggle hs-collapse-toggle" aria-expanded="false" aria-controls="navPages" type="button" data-hs-collapse="#navPages">
+          <i class="bi bi-layers-fill ic-green"></i><span>صفحه&zwnj;های نمونه</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </button>
+        <div id="navPages" class="hs-collapse hidden">
+          <div class="side-sub">
+            <a href="pricing.html" class="side-sublink"><i class="bi bi-gem"></i><span>قیمت&zwnj;گذاری</span></a>
+            <a href="help.html" class="side-sublink"><i class="bi bi-question-circle-fill"></i><span>راهنما و پشتیبانی</span></a>
+            <a href="login.html" class="side-sublink"><i class="bi bi-box-arrow-in-left"></i><span>ورود</span></a>
+            <a href="register.html" class="side-sublink"><i class="bi bi-person-plus-fill"></i><span>ثبت&zwnj;نام</span></a>
+            <a href="forgot-password.html" class="side-sublink"><i class="bi bi-key-fill"></i><span>فراموشی رمز</span></a>
+            <a href="404.html" class="side-sublink"><i class="bi bi-exclamation-triangle-fill"></i><span>خطای ۴۰۴</span></a>
+          </div>
+        </div>
+        <a href="charts.html" class="side-link"><i class="bi bi-pie-chart-fill ic-green"></i><span>نمودارها</span></a>
+        <button class="side-link side-toggle hs-collapse-toggle" aria-expanded="false" aria-controls="navApps" type="button" data-hs-collapse="#navApps">
+          <i class="bi bi-grid-3x3-gap-fill ic-green"></i><span>اپلیکیشن&zwnj;ها</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </button>
+        <div id="navApps" class="hs-collapse hidden">
+          <div class="side-sub">
+            <a href="inbox.html" class="side-sublink"><i class="bi bi-envelope-fill"></i><span>صندوق پیام</span></a>
+            <a href="calendar.html" class="side-sublink"><i class="bi bi-calendar3"></i><span>تقویم</span></a>
+            <a href="notifications.html" class="side-sublink"><i class="bi bi-bell-fill"></i><span>اعلان&zwnj;ها</span></a>
+          </div>
+        </div>
+        <a href="settings.html" class="side-link"><i class="bi bi-gear-fill ic-green"></i><span>تنظیمات</span></a>
+      </nav>
+
+      <div class="premium-card text-center">
+        <img src="assets/img/crown.jpg" alt="" class="premium-crown">
+        <h3>سفارش قالب</h3>
+        <p>این قالب را برای پروژه&zwnj;ی خود تهیه کنید!</p>
+        <a href="pricing.html" class="btn btn-coral btn-sm">خرید</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ محتوای اصلی ============ -->
+  <main class="main">
+
+    <!-- ============ نوار بالا ============ -->
+    <header class="topbar">
+      <button class="icon-btn lg:hidden" type="button" aria-controls="sidebar" aria-label="باز کردن منو" data-hs-overlay="#sidebar" aria-haspopup="dialog" aria-expanded="false">
+        <i class="bi bi-list"></i>
+      </button>
+
+      <h1 class="page-title">نشان&zwnj;ها</h1>
+
+      <form class="search-box" role="search" onsubmit="return false">
+        <i class="bi bi-search"></i>
+        <input type="search" placeholder="جستجو..." aria-label="جستجو">
+      </form>
+
+      <div class="topbar-actions">
+
+        <!-- تم روشن / تیره (theme.js) -->
+        <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="تغییر به تم تیره" title="تم تیره">
+          <i class="bi bi-moon-stars-fill ic-moon"></i>
+        </button>
+
+        <!-- اعلان&zwnj;ها: هر .notif-item.unread یکی به شمارنده اضافه می&zwnj;کند (app.js) -->
+        <div class="hs-dropdown relative [--placement:bottom-right] [--offset:12] [--auto-close:inside]">
+          <button class="hs-dropdown-toggle icon-btn" type="button" id="notifBtn" aria-expanded="false" aria-label="اعلان&zwnj;ها" aria-haspopup="menu">
+            <i class="bi bi-bell-fill ic-gold"></i>
+            <span class="badge-dot" id="notifBadge"></span>
+          </button>
+          <div class="hs-dropdown-menu dropdown-menu menu-clay notif-menu hidden" aria-labelledby="notifBtn">
+            <div class="menu-head">
+              <strong>اعلان&zwnj;ها</strong>
+              <span class="menu-count" id="notifCount"></span>
+              <button type="button" class="menu-link js-mark-all">خواندن همه</button>
+            </div>
+            <ul class="notif-list">
+            <li>
+              <a href="users-list.html" class="dropdown-item notif-item unread">
+                <span class="notif-icon tone-primary"><i class="bi bi-person-plus-fill"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text">کاربر جدید <b>سارا رحیمی</b> ثبت&zwnj;نام کرد.</span>
+                  <time>۵ دقیقه پیش</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="orders.html" class="dropdown-item notif-item unread">
+                <span class="notif-icon tone-success"><i class="bi bi-bag-check-fill"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text">سفارش <b>#۱۰۴۸</b> با موفقیت پرداخت شد.</span>
+                  <time>۱ ساعت پیش</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="settings.html" class="dropdown-item notif-item unread">
+                <span class="notif-icon tone-warning"><i class="bi bi-hdd-fill"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text">فضای ذخیره&zwnj;سازی سرور به <b>۸۵٪</b> رسیده است.</span>
+                  <time>امروز</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="reports.html" class="dropdown-item notif-item">
+                <span class="notif-icon tone-info"><i class="bi bi-chat-left-text-fill"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text"><b>علی مرادی</b> روی گزارش ماهانه نظر داد.</span>
+                  <time>دیروز</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="settings.html" class="dropdown-item notif-item">
+                <span class="notif-icon tone-secondary"><i class="bi bi-check2-circle"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text">پشتیبان&zwnj;گیری خودکار هفتگی انجام شد.</span>
+                  <time>۲ روز پیش</time>
+                </span>
+              </a>
+            </li>
+            </ul>
+            <p class="notif-empty" hidden><i class="bi bi-check2-all"></i> همه&zwnj;ی اعلان&zwnj;ها خوانده شد.</p>
+            <a href="notifications.html" class="menu-foot">مشاهده&zwnj;ی همه&zwnj;ی اعلان&zwnj;ها <i class="bi bi-arrow-left"></i></a>
+          </div>
+        </div>
+
+        <!-- پروفایل -->
+        <div class="hs-dropdown relative [--placement:bottom-right] [--offset:12]">
+          <button class="hs-dropdown-toggle icon-btn icon-btn-green" type="button" id="profileBtn" aria-expanded="false" aria-label="حساب کاربری" aria-haspopup="menu">
+            <i class="bi bi-person-fill"></i>
+          </button>
+          <div class="hs-dropdown-menu dropdown-menu menu-clay profile-menu hidden" aria-labelledby="profileBtn">
+            <div class="profile-card">
+              <img src="assets/img/avatar.jpg" alt="" class="profile-card-img">
+              <div class="profile-card-info">
+                <strong>میا رضایی</strong>
+                <span>mia@example.com</span>
+              </div>
+              <span class="plan-pill">رایگان</span>
+            </div>
+            <ul class="menu-list">
+              <li><a href="profile.html" class="dropdown-item menu-item"><i class="bi bi-person"></i> پروفایل من</a></li>
+              <li><a href="inbox.html" class="dropdown-item menu-item"><i class="bi bi-envelope"></i> پیام&zwnj;ها</a></li>
+              <li><a href="settings.html" class="dropdown-item menu-item"><i class="bi bi-gear"></i> تنظیمات</a></li>
+              <li><a href="pricing.html" class="dropdown-item menu-item menu-item-accent"><i class="bi bi-gem"></i> ارتقا به نسخه&zwnj;ی حرفه&zwnj;ای</a></li>
+              <li><a href="help.html" class="dropdown-item menu-item"><i class="bi bi-question-circle"></i> راهنما و پشتیبانی</a></li>
+              <li><hr class="menu-sep"></li>
+              <li><a href="login.html" class="dropdown-item menu-item menu-item-danger"><i class="bi bi-box-arrow-left"></i> خروج از حساب</a></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </header>
+    <!-- معرفی صفحه -->
+    <section class="page-intro">
+      <span class="intro-icon intro-blue"><i class="bi bi-tags-fill"></i></span>
+      <p>برچسب&zwnj;های کوچک برای شمارش، وضعیت یا دسته&zwnj;بندی - مثل «جدید»، تعداد پیام&zwnj;ها یا وضعیت سفارش.</p>
+      <nav class="crumbs" aria-label="مسیر صفحه">
+        <a href="index.html">داشبورد</a><i class="bi bi-chevron-left"></i><span>رابط کاربری پایه</span><i class="bi bi-chevron-left"></i><span aria-current="page">نشان&zwnj;ها</span>
+      </nav>
+    </section>
+
+    <div class="grid grid-cols-12 gap-4 xl:gap-6">
+      <!-- ۱. نشان در سرفصل -->
+      <div class="col-span-12 xl:col-span-6">
+        <section class="panel kit-panel h-full">
+          <div class="panel-head">
+            <div>
+              <h2>سرفصل&zwnj;ها</h2>
+              <p>نشان داخل عنوان، هم&zwnj;اندازه با همان عنوان بزرگ و کوچک می&zwnj;شود (اندازه بر حسب <code>em</code>).</p>
+            </div>
+            <button class="pill-btn code-toggle" type="button" aria-expanded="false"><i class="bi bi-code-slash"></i> کد</button>
+          </div>
+          <div class="demo">
+              <div class="heading-demo">
+                <h1>عنوان نمونه&zwnj;ی h1 <span class="badge badge-solid tone-primary">جدید</span></h1>
+                <h2>عنوان نمونه&zwnj;ی h2 <span class="badge badge-solid tone-secondary">جدید</span></h2>
+                <h3>عنوان نمونه&zwnj;ی h3 <span class="badge badge-solid tone-success">جدید</span></h3>
+                <h4>عنوان نمونه&zwnj;ی h4 <span class="badge badge-solid tone-info">جدید</span></h4>
+                <h5>عنوان نمونه&zwnj;ی h5 <span class="badge badge-solid tone-warning">جدید</span></h5>
+                <h6>عنوان نمونه&zwnj;ی h6 <span class="badge badge-solid tone-danger">جدید</span></h6>
+              </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ۲. توپُر -->
+      <div class="col-span-12 xl:col-span-6">
+        <section class="panel kit-panel h-full">
+          <div class="panel-head">
+            <div>
+              <h2>نشان&zwnj;های توپُر و قرصی</h2>
+              <p>رنگ&zwnj;بندی پیش&zwnj;فرض با کلاس <code>.badge-solid</code>؛ برای گوشه&zwnj;های کاملاً گرد <code>.is-pill</code> را اضافه کنید.</p>
+            </div>
+            <button class="pill-btn code-toggle" type="button" aria-expanded="false"><i class="bi bi-code-slash"></i> کد</button>
+          </div>
+          <div class="demo">
+              <div class="badge-rows">
+                <div class="badge-row">
+                  <span class="badge badge-solid tone-primary">اصلی</span>
+                  <span class="badge badge-solid tone-secondary">ثانویه</span>
+                  <span class="badge badge-solid tone-success">موفقیت</span>
+                  <span class="badge badge-solid tone-danger">خطر</span>
+                  <span class="badge badge-solid tone-warning">هشدار</span>
+                  <span class="badge badge-solid tone-info">اطلاعات</span>
+                  <span class="badge badge-solid tone-dark">تیره</span>
+                </div>
+                <div class="badge-row">
+                  <span class="badge badge-solid is-pill tone-primary">اصلی</span>
+                  <span class="badge badge-solid is-pill tone-secondary">ثانویه</span>
+                  <span class="badge badge-solid is-pill tone-success">موفقیت</span>
+                  <span class="badge badge-solid is-pill tone-danger">خطر</span>
+                  <span class="badge badge-solid is-pill tone-warning">هشدار</span>
+                  <span class="badge badge-solid is-pill tone-info">اطلاعات</span>
+                  <span class="badge badge-solid is-pill tone-dark">تیره</span>
+                </div>
+              </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ۳. حاشیه&zwnj;دار -->
+      <div class="col-span-12 xl:col-span-6">
+        <section class="panel kit-panel h-full">
+          <div class="panel-head">
+            <div>
+              <h2>نشان&zwnj;های حاشیه&zwnj;دار</h2>
+              <p>زمینه&zwnj;ی شفاف با حاشیه&zwnj;ی رنگی. کلاس: <code>.badge-outline</code></p>
+            </div>
+            <button class="pill-btn code-toggle" type="button" aria-expanded="false"><i class="bi bi-code-slash"></i> کد</button>
+          </div>
+          <div class="demo">
+              <div class="badge-rows">
+                <div class="badge-row">
+                  <span class="badge badge-outline tone-primary">اصلی</span>
+                  <span class="badge badge-outline tone-secondary">ثانویه</span>
+                  <span class="badge badge-outline tone-success">موفقیت</span>
+                  <span class="badge badge-outline tone-danger">خطر</span>
+                  <span class="badge badge-outline tone-warning">هشدار</span>
+                  <span class="badge badge-outline tone-info">اطلاعات</span>
+                  <span class="badge badge-outline tone-dark">تیره</span>
+                </div>
+                <div class="badge-row">
+                  <span class="badge badge-outline is-pill tone-primary">اصلی</span>
+                  <span class="badge badge-outline is-pill tone-secondary">ثانویه</span>
+                  <span class="badge badge-outline is-pill tone-success">موفقیت</span>
+                  <span class="badge badge-outline is-pill tone-danger">خطر</span>
+                  <span class="badge badge-outline is-pill tone-warning">هشدار</span>
+                  <span class="badge badge-outline is-pill tone-info">اطلاعات</span>
+                  <span class="badge badge-outline is-pill tone-dark">تیره</span>
+                </div>
+              </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ۴. نرم -->
+      <div class="col-span-12 xl:col-span-6">
+        <section class="panel kit-panel h-full">
+          <div class="panel-head">
+            <div>
+              <h2>نشان&zwnj;های نرم</h2>
+              <p>زمینه&zwnj;ی کم&zwnj;رنگ برای تأکید ملایم&zwnj;تر؛ مناسب جدول&zwnj;ها و فهرست&zwnj;ها. کلاس: <code>.badge-soft</code></p>
+            </div>
+            <button class="pill-btn code-toggle" type="button" aria-expanded="false"><i class="bi bi-code-slash"></i> کد</button>
+          </div>
+          <div class="demo">
+              <div class="badge-rows">
+                <div class="badge-row">
+                  <span class="badge badge-soft tone-primary">اصلی</span>
+                  <span class="badge badge-soft tone-secondary">ثانویه</span>
+                  <span class="badge badge-soft tone-success">موفقیت</span>
+                  <span class="badge badge-soft tone-danger">خطر</span>
+                  <span class="badge badge-soft tone-warning">هشدار</span>
+                  <span class="badge badge-soft tone-info">اطلاعات</span>
+                  <span class="badge badge-soft tone-dark">تیره</span>
+                </div>
+                <div class="badge-row">
+                  <span class="badge badge-soft is-pill tone-primary">اصلی</span>
+                  <span class="badge badge-soft is-pill tone-secondary">ثانویه</span>
+                  <span class="badge badge-soft is-pill tone-success">موفقیت</span>
+                  <span class="badge badge-soft is-pill tone-danger">خطر</span>
+                  <span class="badge badge-soft is-pill tone-warning">هشدار</span>
+                  <span class="badge badge-soft is-pill tone-info">اطلاعات</span>
+                  <span class="badge badge-soft is-pill tone-dark">تیره</span>
+                </div>
+              </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ۵. دکمه&zwnj;ها و موقعیت -->
+      <div class="col-span-12 xl:col-span-6">
+        <section class="panel kit-panel h-full">
+          <div class="panel-head">
+            <div>
+              <h2>دکمه&zwnj;ها و موقعیت</h2>
+              <p>نشان داخل دکمه، یا روی گوشه&zwnj;ی آن با <code>.has-badge</code> روی دکمه و <code>.badge-pos</code> روی نشان. برای نقطه&zwnj;ی تنها: <code>.badge-ping</code></p>
+            </div>
+            <button class="pill-btn code-toggle" type="button" aria-expanded="false"><i class="bi bi-code-slash"></i> کد</button>
+          </div>
+          <div class="demo">
+              <div class="badge-rows">
+                <div class="badge-row">
+                  <button type="button" class="btn btn-coral">پیام&zwnj;ها <span class="badge badge-on-solid is-pill">۴</span></button>
+                  <button type="button" class="btn btn-outline-clay">اعلان&zwnj;ها <span class="badge badge-solid tone-primary">جدید</span></button>
+                  <button type="button" class="btn btn-soft-blue">به&zwnj;روزرسانی&zwnj;ها <span class="badge badge-solid tone-info is-pill">۱۱</span></button>
+                  <button type="button" class="btn btn-ghost">سفارش&zwnj;ها <span class="badge badge-soft tone-success is-pill">+۹۰</span></button>
+                </div>
+                <div class="badge-row" style="gap:18px">
+                  <button type="button" class="btn btn-green has-badge">صندوق ورودی <span class="badge badge-solid tone-danger is-pill badge-pos">+۹۹<span class="sr-only"> پیام خوانده&zwnj;نشده</span></span></button>
+                  <button type="button" class="btn btn-clay has-badge">نمایه <span class="badge-ping"><span class="sr-only">به&zwnj;روزرسانی جدید</span></span></button>
+                  <button type="button" class="btn btn-clay btn-icon has-badge" aria-label="سبد خرید، ۳ کالا"><i class="bi bi-cart3"></i><span class="badge badge-solid tone-primary is-pill badge-pos badge-sm">۳</span></button>
+                  <button type="button" class="btn btn-clay btn-icon has-badge" aria-label="پیام&zwnj;ها، پیام جدید دارید"><i class="bi bi-envelope"></i><span class="badge-ping tone-success"></span></button>
+                </div>
+              </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ۶. اندازه و آیکون -->
+      <div class="col-span-12 xl:col-span-6">
+        <section class="panel kit-panel h-full">
+          <div class="panel-head">
+            <div>
+              <h2>اندازه&zwnj;ها و آیکون</h2>
+              <p>سه اندازه با <code>.badge-sm</code> و <code>.badge-lg</code>؛ هر آیکون Bootstrap Icons را می&zwnj;توانید داخل نشان بگذارید.</p>
+            </div>
+            <button class="pill-btn code-toggle" type="button" aria-expanded="false"><i class="bi bi-code-slash"></i> کد</button>
+          </div>
+          <div class="demo">
+              <div class="badge-rows">
+                <div class="badge-row">
+                  <span class="badge badge-solid tone-primary badge-sm">کوچک</span>
+                  <span class="badge badge-solid tone-primary">معمولی</span>
+                  <span class="badge badge-solid tone-primary badge-lg">بزرگ</span>
+                </div>
+                <div class="badge-row">
+                  <span class="badge badge-soft tone-success is-pill"><i class="bi bi-patch-check-fill"></i> تأییدشده</span>
+                  <span class="badge badge-solid tone-warning is-pill"><i class="bi bi-star-fill"></i> ۴٫۸</span>
+                  <span class="badge badge-soft tone-primary is-pill"><i class="bi bi-stars"></i> ویژه</span>
+                  <span class="badge badge-outline tone-info is-pill"><i class="bi bi-clock"></i> ۲ روز مانده</span>
+                  <span class="badge badge-soft tone-danger is-pill"><i class="bi bi-fire"></i> پرفروش</span>
+                  <span class="badge badge-solid tone-dark is-pill"><i class="bi bi-lock-fill"></i> خصوصی</span>
+                </div>
+              </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ۷. وضعیت -->
+      <div class="col-span-12 xl:col-span-6">
+        <section class="panel kit-panel h-full">
+          <div class="panel-head">
+            <div>
+              <h2>نشان وضعیت</h2>
+              <p>نقطه&zwnj;ی رنگی پیش از متن با <code>.badge-status</code> - رایج&zwnj;ترین کاربرد در جدول سفارش&zwnj;ها و کاربران.</p>
+            </div>
+            <button class="pill-btn code-toggle" type="button" aria-expanded="false"><i class="bi bi-code-slash"></i> کد</button>
+          </div>
+          <div class="demo">
+              <div class="badge-rows">
+                <div class="badge-row">
+                  <span class="badge badge-soft badge-status is-pill tone-success">فعال</span>
+                  <span class="badge badge-soft badge-status is-pill tone-warning">در انتظار</span>
+                  <span class="badge badge-soft badge-status is-pill tone-danger">غیرفعال</span>
+                  <span class="badge badge-outline badge-status is-pill tone-info">در حال بررسی</span>
+                  <span class="badge badge-solid badge-status is-pill tone-secondary">آنلاین</span>
+                </div>
+                <div class="table-scroll">
+                  <table class="status-table">
+                    <thead><tr><th>سفارش</th><th>مشتری</th><th>مبلغ</th><th>وضعیت</th></tr></thead>
+                    <tbody>
+                    <tr>
+                      <td class="num">#۱۰۴۸</td>
+                      <td>سارا رحیمی</td>
+                      <td>۲٬۴۵۰٬۰۰۰ <small class="text-soft">تومان</small></td>
+                      <td><span class="badge badge-soft badge-status is-pill tone-success">پرداخت&zwnj;شده</span></td>
+                    </tr>
+                    <tr>
+                      <td class="num">#۱۰۴۷</td>
+                      <td>علی مرادی</td>
+                      <td>۸۹۰٬۰۰۰ <small class="text-soft">تومان</small></td>
+                      <td><span class="badge badge-soft badge-status is-pill tone-warning">در انتظار پرداخت</span></td>
+                    </tr>
+                    <tr>
+                      <td class="num">#۱۰۴۶</td>
+                      <td>نگار کاظمی</td>
+                      <td>۱٬۲۰۰٬۰۰۰ <small class="text-soft">تومان</small></td>
+                      <td><span class="badge badge-soft badge-status is-pill tone-info">در حال ارسال</span></td>
+                    </tr>
+                    <tr>
+                      <td class="num">#۱۰۴۵</td>
+                      <td>رضا امینی</td>
+                      <td>۳۵۰٬۰۰۰ <small class="text-soft">تومان</small></td>
+                      <td><span class="badge badge-soft badge-status is-pill tone-danger">لغو شده</span></td>
+                    </tr>
+                    <tr>
+                      <td class="num">#۱۰۴۴</td>
+                      <td>مریم توکلی</td>
+                      <td>۵۶۰٬۰۰۰ <small class="text-soft">تومان</small></td>
+                      <td><span class="badge badge-soft badge-status is-pill tone-dark">پیش&zwnj;نویس</span></td>
+                    </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ۸. برچسب&zwnj;ها (تگ) -->
+      <div class="col-span-12 xl:col-span-6">
+        <section class="panel kit-panel h-full">
+          <div class="panel-head">
+            <div>
+              <h2>برچسب&zwnj;های قابل حذف</h2>
+              <p>تایپ کنید و Enter بزنید تا برچسب اضافه شود؛ با × حذف می&zwnj;شود. کلاس&zwnj;ها: <code>.tag</code> و <code>.tag-close</code></p>
+            </div>
+            <button class="pill-btn code-toggle" type="button" aria-expanded="false"><i class="bi bi-code-slash"></i> کد</button>
+          </div>
+          <div class="demo">
+              <div class="w-full">
+                <div class="tag-box js-tag-box" data-tone="success">
+                  <span class="badge badge-soft is-pill tag tone-primary">طراحی<button type="button" class="tag-close" aria-label="حذف برچسب طراحی"><i class="bi bi-x-lg"></i></button></span>
+                  <span class="badge badge-soft is-pill tag tone-secondary">برنامه&zwnj;نویسی<button type="button" class="tag-close" aria-label="حذف برچسب برنامه&zwnj;نویسی"><i class="bi bi-x-lg"></i></button></span>
+                  <span class="badge badge-soft is-pill tag tone-info">پشتیبانی<button type="button" class="tag-close" aria-label="حذف برچسب پشتیبانی"><i class="bi bi-x-lg"></i></button></span>
+                  <span class="badge badge-soft is-pill tag tone-warning">فوری<button type="button" class="tag-close" aria-label="حذف برچسب فوری"><i class="bi bi-x-lg"></i></button></span>
+                  <input type="text" class="tag-input" placeholder="برچسب جدید + Enter" aria-label="افزودن برچسب">
+                </div>
+                <div class="tag-suggest">
+                  <span>پیشنهادها:</span>
+                  <button type="button" class="js-tag-suggest"><span class="badge badge-outline is-pill tone-dark"><i class="bi bi-plus"></i> بازاریابی</span></button>
+                  <button type="button" class="js-tag-suggest"><span class="badge badge-outline is-pill tone-dark"><i class="bi bi-plus"></i> مالی</span></button>
+                  <button type="button" class="js-tag-suggest"><span class="badge badge-outline is-pill tone-dark"><i class="bi bi-plus"></i> منابع انسانی</span></button>
+                  <button type="button" class="js-tag-suggest"><span class="badge badge-outline is-pill tone-dark"><i class="bi bi-plus"></i> گزارش</span></button>
+                </div>
+              </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- toast used by App.notify() -->
+<div class="toast-container fixed bottom-0 start-0 p-4">
+  <div id="appToast" class="toast items-center" role="status" aria-live="polite" aria-atomic="true">
+    <div class="flex">
+      <div class="toast-body"><i class="bi bi-check2-circle ms-1"></i> <span id="appToastText"></span></div>
+      <button type="button" class="btn-close ms-2 m-auto" aria-label="بستن" data-toast-dismiss></button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/vendor/preline/preline.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/ui-kit.js"></script>
+<script src="assets/js/badges.js"></script>
+</body>
+</html>

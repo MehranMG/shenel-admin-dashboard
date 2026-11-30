@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="پروفایل و تنظیمات حساب کاربری">
+  <title>پروفایل من | پنل مدیریت</title>
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <!-- theme first: applies light/dark before paint (no flash) -->
+  <script src="assets/js/theme.js"></script>
+
+  <!-- vendor (all local - works offline; see assets/vendor) -->
+  <link href="assets/vendor/vazirmatn/vazirmatn.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- template styles -->
+  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/components.css" rel="stylesheet">
+  <link href="assets/css/auth.css" rel="stylesheet">  <!-- password fields + strength meter -->
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ============ سایدبار ============ -->
+  <aside class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="sidebar" aria-label="منوی اصلی">
+    <div class="offcanvas-header d-lg-none pb-0">
+      <button type="button" class="btn-close me-auto" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="بستن"></button>
+    </div>
+
+    <div class="sidebar-inner">
+      <div class="profile text-center">
+        <div class="avatar-ring mx-auto">
+          <img src="assets/img/avatar.jpg" alt="آواتار میا" class="avatar-img">
+        </div>
+        <h2 class="profile-hello">سلام، میا! <span aria-hidden="true">👋</span></h2>
+      </div>
+
+      <!-- منوی سایدبار -->
+      <nav class="side-nav">
+        <a href="index.html" class="side-link"><i class="bi bi-house-door-fill ic-green"></i><span>داشبورد</span></a>
+        <a href="#navUsers" class="side-link side-toggle" data-bs-toggle="collapse" role="button" aria-expanded="true" aria-controls="navUsers">
+          <i class="bi bi-people-fill ic-green"></i><span>کاربران</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </a>
+        <div class="collapse show" id="navUsers">
+          <div class="side-sub">
+            <a href="users-list.html" class="side-sublink"><i class="bi bi-list-ul"></i><span>لیست کاربران</span></a>
+            <a href="profile.html" class="side-sublink active" aria-current="page"><i class="bi bi-person-circle"></i><span>پروفایل من</span></a>
+            <a href="user-details.html" class="side-sublink"><i class="bi bi-person-vcard"></i><span>جزئیات کاربر</span></a>
+          </div>
+        </div>
+        <a href="#navOrders" class="side-link side-toggle" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="navOrders">
+          <i class="bi bi-bag-check-fill ic-green"></i><span>سفارش&zwnj;ها</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </a>
+        <div class="collapse" id="navOrders">
+          <div class="side-sub">
+            <a href="orders.html" class="side-sublink"><i class="bi bi-list-check"></i><span>لیست سفارش&zwnj;ها</span></a>
+            <a href="invoice.html" class="side-sublink"><i class="bi bi-receipt"></i><span>فاکتور</span></a>
+          </div>
+        </div>
+        <a href="products.html" class="side-link"><i class="bi bi-box-seam-fill ic-green"></i><span>محصولات</span></a>
+        <a href="reports.html" class="side-link"><i class="bi bi-graph-up-arrow ic-green"></i><span>گزارش&zwnj;ها</span></a>
+        <a href="#navUiBasic" class="side-link side-toggle" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="navUiBasic">
+          <i class="bi bi-grid-1x2-fill ic-green"></i><span>رابط کاربری پایه</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </a>
+        <div class="collapse" id="navUiBasic">
+          <div class="side-sub">
+            <a href="buttons.html" class="side-sublink"><i class="bi bi-ui-radios"></i><span>دکمه&zwnj;ها</span></a>
+            <a href="alerts.html" class="side-sublink"><i class="bi bi-exclamation-octagon-fill"></i><span>هشدارها</span></a>
+            <a href="toasts.html" class="side-sublink"><i class="bi bi-chat-left-dots-fill"></i><span>اعلان&zwnj;های موقت</span></a>
+            <a href="badges.html" class="side-sublink"><i class="bi bi-tags-fill"></i><span>نشان&zwnj;ها</span></a>
+            <a href="cards.html" class="side-sublink"><i class="bi bi-postcard-fill"></i><span>کارت&zwnj;ها</span></a>
+            <a href="tabs.html" class="side-sublink"><i class="bi bi-segmented-nav"></i><span>تب&zwnj;ها</span></a>
+            <a href="breadcrumb.html" class="side-sublink"><i class="bi bi-signpost-split-fill"></i><span>نشانگر صفحات</span></a>
+            <a href="pagination.html" class="side-sublink"><i class="bi bi-123"></i><span>صفحه&zwnj;بندی</span></a>
+            <a href="collapse.html" class="side-sublink"><i class="bi bi-arrows-collapse-vertical"></i><span>جمع&zwnj;شونده</span></a>
+            <a href="accordion.html" class="side-sublink"><i class="bi bi-chevron-bar-expand"></i><span>آکاردئون</span></a>
+            <a href="dropdown.html" class="side-sublink"><i class="bi bi-menu-button-wide-fill"></i><span>منوی کشویی</span></a>
+            <a href="modal.html" class="side-sublink"><i class="bi bi-window-stack"></i><span>پنجره&zwnj;ی مودال</span></a>
+            <a href="offcanvas.html" class="side-sublink"><i class="bi bi-layout-sidebar-inset-reverse"></i><span>پنل کناری</span></a>
+            <a href="popovers.html" class="side-sublink"><i class="bi bi-chat-square-text-fill"></i><span>پاپ&zwnj;اوورها</span></a>
+            <a href="tooltips.html" class="side-sublink"><i class="bi bi-info-square-fill"></i><span>راهنمای ابزار</span></a>
+            <a href="progress.html" class="side-sublink"><i class="bi bi-bar-chart-steps"></i><span>نوار پیشرفت</span></a>
+            <a href="spinners.html" class="side-sublink"><i class="bi bi-arrow-repeat"></i><span>نشانگر بارگذاری</span></a>
+            <a href="placeholders.html" class="side-sublink"><i class="bi bi-hourglass-split"></i><span>جانگهدارها</span></a>
+            <a href="avatars.html" class="side-sublink"><i class="bi bi-person-circle"></i><span>آواتارها</span></a>
+          </div>
+        </div>
+        <a href="#navForms" class="side-link side-toggle" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="navForms">
+          <i class="bi bi-ui-checks ic-green"></i><span>فرم&zwnj;ها</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </a>
+        <div class="collapse" id="navForms">
+          <div class="side-sub">
+            <a href="forms-basic.html" class="side-sublink"><i class="bi bi-input-cursor-text"></i><span>عناصر پایه فرم</span></a>
+            <a href="datepicker.html" class="side-sublink"><i class="bi bi-calendar3"></i><span>انتخاب تاریخ</span></a>
+            <a href="forms-editors.html" class="side-sublink"><i class="bi bi-pencil-square"></i><span>ویرایشگر متن</span></a>
+          </div>
+        </div>
+        <a href="#navTables" class="side-link side-toggle" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="navTables">
+          <i class="bi bi-table ic-green"></i><span>جدول&zwnj;ها</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </a>
+        <div class="collapse" id="navTables">
+          <div class="side-sub">
+            <a href="tables-basic.html" class="side-sublink"><i class="bi bi-table"></i><span>جدول&zwnj;های ساده</span></a>
+            <a href="tables-advanced.html" class="side-sublink"><i class="bi bi-grid-3x3-gap-fill"></i><span>جدول&zwnj;های پیشرفته</span></a>
+          </div>
+        </div>
+        <a href="#navPages" class="side-link side-toggle" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="navPages">
+          <i class="bi bi-layers-fill ic-green"></i><span>صفحه&zwnj;های نمونه</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </a>
+        <div class="collapse" id="navPages">
+          <div class="side-sub">
+            <a href="pricing.html" class="side-sublink"><i class="bi bi-gem"></i><span>قیمت&zwnj;گذاری</span></a>
+            <a href="help.html" class="side-sublink"><i class="bi bi-question-circle-fill"></i><span>راهنما و پشتیبانی</span></a>
+            <a href="login.html" class="side-sublink"><i class="bi bi-box-arrow-in-left"></i><span>ورود</span></a>
+            <a href="register.html" class="side-sublink"><i class="bi bi-person-plus-fill"></i><span>ثبت&zwnj;نام</span></a>
+            <a href="forgot-password.html" class="side-sublink"><i class="bi bi-key-fill"></i><span>فراموشی رمز</span></a>
+            <a href="404.html" class="side-sublink"><i class="bi bi-exclamation-triangle-fill"></i><span>خطای ۴۰۴</span></a>
+          </div>
+        </div>
+        <a href="charts.html" class="side-link"><i class="bi bi-pie-chart-fill ic-green"></i><span>نمودارها</span></a>
+        <a href="#navApps" class="side-link side-toggle" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="navApps">
+          <i class="bi bi-grid-3x3-gap-fill ic-green"></i><span>اپلیکیشن&zwnj;ها</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </a>
+        <div class="collapse" id="navApps">
+          <div class="side-sub">
+            <a href="inbox.html" class="side-sublink"><i class="bi bi-envelope-fill"></i><span>صندوق پیام</span></a>
+            <a href="calendar.html" class="side-sublink"><i class="bi bi-calendar3"></i><span>تقویم</span></a>
+            <a href="notifications.html" class="side-sublink"><i class="bi bi-bell-fill"></i><span>اعلان&zwnj;ها</span></a>
+          </div>
+        </div>
+        <a href="settings.html" class="side-link"><i class="bi bi-gear-fill ic-green"></i><span>تنظیمات</span></a>
+      </nav>
+
+      <div class="premium-card text-center">
+        <img src="assets/img/crown.jpg" alt="" class="premium-crown">
+        <h3>سفارش قالب</h3>
+        <p>این قالب را برای پروژه&zwnj;ی خود تهیه کنید!</p>
+        <a href="pricing.html" class="btn btn-coral btn-sm">خرید</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ محتوای اصلی ============ -->
+  <main class="main">
+
+    <!-- ============ نوار بالا ============ -->
+    <header class="topbar">
+      <button class="icon-btn d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="باز کردن منو">
+        <i class="bi bi-list"></i>
+      </button>
+
+      <h1 class="page-title">پروفایل من</h1>
+
+      <form class="search-box" role="search" onsubmit="return false">
+        <i class="bi bi-search"></i>
+        <input type="search" placeholder="جستجو..." aria-label="جستجو">
+      </form>
+
+      <div class="topbar-actions">
+
+        <!-- تم روشن / تیره (theme.js) -->
+        <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="تغییر به تم تیره" title="تم تیره">
+          <i class="bi bi-moon-stars-fill ic-moon"></i>
+        </button>
+
+        <!-- اعلان&zwnj;ها: هر .notif-item.unread یکی به شمارنده اضافه می&zwnj;کند (app.js) -->
+        <div class="dropdown">
+          <button class="icon-btn" type="button" id="notifBtn" data-bs-toggle="dropdown" data-bs-auto-close="outside" data-bs-offset="0,12" aria-expanded="false" aria-label="اعلان&zwnj;ها">
+            <i class="bi bi-bell-fill ic-gold"></i>
+            <span class="badge-dot" id="notifBadge"></span>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end menu-clay notif-menu" aria-labelledby="notifBtn">
+            <div class="menu-head">
+              <strong>اعلان&zwnj;ها</strong>
+              <span class="menu-count" id="notifCount"></span>
+              <button type="button" class="menu-link js-mark-all">خواندن همه</button>
+            </div>
+            <ul class="notif-list">
+            <li>
+              <a href="users-list.html" class="dropdown-item notif-item unread">
+                <span class="notif-icon tone-primary"><i class="bi bi-person-plus-fill"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text">کاربر جدید <b>سارا رحیمی</b> ثبت&zwnj;نام کرد.</span>
+                  <time>۵ دقیقه پیش</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="orders.html" class="dropdown-item notif-item unread">
+                <span class="notif-icon tone-success"><i class="bi bi-bag-check-fill"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text">سفارش <b>#۱۰۴۸</b> با موفقیت پرداخت شد.</span>
+                  <time>۱ ساعت پیش</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="settings.html" class="dropdown-item notif-item unread">
+                <span class="notif-icon tone-warning"><i class="bi bi-hdd-fill"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text">فضای ذخیره&zwnj;سازی سرور به <b>۸۵٪</b> رسیده است.</span>
+                  <time>امروز</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="reports.html" class="dropdown-item notif-item">
+                <span class="notif-icon tone-info"><i class="bi bi-chat-left-text-fill"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text"><b>علی مرادی</b> روی گزارش ماهانه نظر داد.</span>
+                  <time>دیروز</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="settings.html" class="dropdown-item notif-item">
+                <span class="notif-icon tone-secondary"><i class="bi bi-check2-circle"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text">پشتیبان&zwnj;گیری خودکار هفتگی انجام شد.</span>
+                  <time>۲ روز پیش</time>
+                </span>
+              </a>
+            </li>
+            </ul>
+            <p class="notif-empty" hidden><i class="bi bi-check2-all"></i> همه&zwnj;ی اعلان&zwnj;ها خوانده شد.</p>
+            <a href="notifications.html" class="menu-foot">مشاهده&zwnj;ی همه&zwnj;ی اعلان&zwnj;ها <i class="bi bi-arrow-left"></i></a>
+          </div>
+        </div>
+
+        <!-- پروفایل -->
+        <div class="dropdown">
+          <button class="icon-btn icon-btn-green" type="button" id="profileBtn" data-bs-toggle="dropdown" data-bs-offset="0,12" aria-expanded="false" aria-label="حساب کاربری">
+            <i class="bi bi-person-fill"></i>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end menu-clay profile-menu" aria-labelledby="profileBtn">
+            <div class="profile-card">
+              <img src="assets/img/avatar.jpg" alt="" class="profile-card-img">
+              <div class="profile-card-info">
+                <strong>میا رضایی</strong>
+                <span>mia@example.com</span>
+              </div>
+              <span class="plan-pill">رایگان</span>
+            </div>
+            <ul class="menu-list">
+              <li><a href="profile.html" class="dropdown-item menu-item"><i class="bi bi-person"></i> پروفایل من</a></li>
+              <li><a href="inbox.html" class="dropdown-item menu-item"><i class="bi bi-envelope"></i> پیام&zwnj;ها</a></li>
+              <li><a href="settings.html" class="dropdown-item menu-item"><i class="bi bi-gear"></i> تنظیمات</a></li>
+              <li><a href="pricing.html" class="dropdown-item menu-item menu-item-accent"><i class="bi bi-gem"></i> ارتقا به نسخه&zwnj;ی حرفه&zwnj;ای</a></li>
+              <li><a href="help.html" class="dropdown-item menu-item"><i class="bi bi-question-circle"></i> راهنما و پشتیبانی</a></li>
+              <li><hr class="menu-sep"></li>
+              <li><a href="login.html" class="dropdown-item menu-item menu-item-danger"><i class="bi bi-box-arrow-left"></i> خروج از حساب</a></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </header>
+    <!-- معرفی صفحه -->
+    <section class="page-intro">
+      <span class="intro-icon intro-coral"><i class="bi bi-person-circle"></i></span>
+      <p>اطلاعات حساب خودتان را ببینید و ویرایش کنید: مشخصات، رمز عبور و امنیت، و تنظیمات اعلان.</p>
+      <nav class="crumbs" aria-label="مسیر صفحه">
+        <a href="index.html">داشبورد</a><i class="bi bi-chevron-left"></i><span>کاربران</span><i class="bi bi-chevron-left"></i><span aria-current="page">پروفایل من</span>
+      </nav>
+    </section>
+
+    <!-- سربرگ پروفایل: کاور، آواتار (با تغییر عکس)، نام و زبانه&zwnj;ها -->
+    <section class="up-head">
+      <div class="up-cover">
+        <button type="button" class="btn btn-clay btn-sm js-cover"><i class="bi bi-image"></i> تغییر کاور</button>
+      </div>
+      <div class="up-body">
+        <div class="up-avatar">
+          <span class="avatar avatar-xxl is-circle"><img src="assets/img/avatar.jpg" alt="تصویر پروفایل" class="js-avatar-img"></span>
+          <label class="up-avatar-edit" title="تغییر عکس">
+            <i class="bi bi-camera-fill"></i>
+            <input type="file" accept="image/png,image/jpeg,image/webp" class="js-avatar-input" aria-label="انتخاب عکس پروفایل">
+          </label>
+        </div>
+        <div class="up-name">
+          <h2><span class="js-pf-name">میا رضایی</span> <i class="bi bi-patch-check-fill text-info fs-5" title="حساب تأییدشده"></i></h2>
+          <ul class="up-meta">
+            <li><i class="bi bi-briefcase"></i>مدیر سیستم</li>
+            <li><i class="bi bi-geo-alt"></i><span class="js-pf-city">تهران</span></li>
+            <li><i class="bi bi-calendar3"></i>عضو از ۱۴۰۱/۰۳/۱۲</li>
+          </ul>
+        </div>
+        <div class="up-actions">
+          <button type="button" class="btn btn-coral js-go-edit"><i class="bi bi-pencil"></i> ویرایش پروفایل</button>
+          <button type="button" class="btn btn-clay js-share"><i class="bi bi-share"></i> اشتراک&zwnj;گذاری</button>
+        </div>
+      </div>
+      <div class="up-tabs">
+        <ul class="nav nav-underline tabs-clay tabs-scroll" id="profileTabs" role="tablist">
+          <li class="nav-item" role="presentation"><button class="nav-link active" id="pf-overview-tab" data-bs-toggle="tab" data-bs-target="#pf-overview" type="button" role="tab" aria-controls="pf-overview" aria-selected="true"><i class="bi bi-grid"></i> نمای کلی</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="pf-edit-tab" data-bs-toggle="tab" data-bs-target="#pf-edit" type="button" role="tab" aria-controls="pf-edit" aria-selected="false"><i class="bi bi-person-gear"></i> ویرایش اطلاعات</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="pf-security-tab" data-bs-toggle="tab" data-bs-target="#pf-security" type="button" role="tab" aria-controls="pf-security" aria-selected="false"><i class="bi bi-shield-lock"></i> امنیت</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="pf-notif-tab" data-bs-toggle="tab" data-bs-target="#pf-notif" type="button" role="tab" aria-controls="pf-notif" aria-selected="false"><i class="bi bi-bell"></i> اعلان&zwnj;ها</button></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="tab-content mt-3 mt-xl-4">
+
+      <!-- ===== نمای کلی ===== -->
+      <div class="tab-pane fade show active" id="pf-overview" role="tabpanel" aria-labelledby="pf-overview-tab" tabindex="0">
+        <div class="row g-3 g-xl-4">
+          <div class="col-12 col-xl-4">
+            <section class="panel mb-3 mb-xl-4">
+              <div class="panel-title"><h3>درباره&zwnj;ی من</h3></div>
+              <p class="small text-body-secondary js-pf-bio" style="line-height:2">مدیر سیستم و طراح رابط کاربری؛ عاشق ساختن ابزارهای ساده برای کارهای پیچیده.</p>
+              <ul class="info-list">
+                <li><i class="bi bi-envelope"></i><div><small>ایمیل</small><span class="info-value dir-ltr js-pf-email">mia@example.com</span></div></li>
+                <li><i class="bi bi-telephone"></i><div><small>تلفن</small><span class="info-value dir-ltr js-pf-phone">۰۹۱۲۳۴۵۶۷۸۹</span></div></li>
+                <li><i class="bi bi-cake2"></i><div><small>تاریخ تولد</small><span class="info-value js-pf-birth">۱۳۷۵/۰۶/۱۸</span></div></li>
+                <li><i class="bi bi-globe2"></i><div><small>وب&zwnj;سایت</small><a class="info-value dir-ltr js-pf-site" href="https://mia.example.com" target="_blank" rel="noopener">mia.example.com</a></div></li>
+              </ul>
+            </section>
+            <section class="panel">
+              <div class="panel-title"><h3>تکمیل پروفایل</h3><b class="text-success">۸۰٪</b></div>
+              <div class="prog mb-3" role="progressbar" aria-label="تکمیل پروفایل" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"><div class="prog-bar tone-success" style="--val:80"></div></div>
+              <div class="panel-title mt-4"><h3>مهارت&zwnj;ها</h3></div>
+              <ul class="chip-list">
+                <li>طراحی رابط</li><li>Figma</li><li>HTML و CSS</li><li>مدیریت پروژه</li><li>تحقیق کاربر</li>
+              </ul>
+            </section>
+          </div>
+          <div class="col-12 col-xl-8">
+            <div class="up-stats mb-3 mb-xl-4">
+              <div class="up-stat"><span class="stat-ico tone-primary" style="background:var(--tone-soft);color:var(--tone-text)"><i class="bi bi-kanban"></i></span><div><b>۲۴</b><span>پروژه</span></div></div>
+              <div class="up-stat"><span class="stat-ico tone-success" style="background:var(--tone-soft);color:var(--tone-text)"><i class="bi bi-check2-square"></i></span><div><b>۱۴۸</b><span>وظیفه&zwnj;ی انجام&zwnj;شده</span></div></div>
+              <div class="up-stat"><span class="stat-ico tone-info" style="background:var(--tone-soft);color:var(--tone-text)"><i class="bi bi-people"></i></span><div><b>۱٬۲۰۰</b><span>دنبال&zwnj;کننده</span></div></div>
+            </div>
+            <section class="panel">
+              <div class="panel-title"><h3>فعالیت&zwnj;های اخیر</h3><a href="notifications.html" class="small fw-bold" style="color:var(--c-coral-dk)">همه</a></div>
+              <ul class="timeline">
+                <li>
+                  <span class="tl-dot tone-success"><i class="bi bi-check2-circle"></i></span>
+                  <div class="tl-body"><span class="tl-time">۱۰ دقیقه پیش</span><b>پروژه&zwnj;ی «فروشگاه آنلاین» را تکمیل کرد</b><p>همه&zwnj;ی ۲۴ وظیفه انجام شد.</p></div>
+                </li>
+                <li>
+                  <span class="tl-dot tone-info"><i class="bi bi-chat-dots"></i></span>
+                  <div class="tl-body"><span class="tl-time">۲ ساعت پیش</span><b>روی «طراحی صفحه&zwnj;ی پرداخت» نظر داد</b><p>«نسخه&zwnj;ی موبایل را هم بررسی کنیم.»</p></div>
+                </li>
+                <li>
+                  <span class="tl-dot tone-primary"><i class="bi bi-upload"></i></span>
+                  <div class="tl-body"><span class="tl-time">دیروز</span><b>یک فایل بارگذاری کرد</b><span class="tl-attach"><i class="bi bi-file-earmark-pdf"></i> گزارش-مهر.pdf | ۲٫۴ مگابایت</span></div>
+                </li>
+                <li>
+                  <span class="tl-dot tone-warning"><i class="bi bi-people"></i></span>
+                  <div class="tl-body"><span class="tl-time">۳ روز پیش</span><b>به تیم «بازاریابی» پیوست</b>
+                    <div class="avatar-group is-tight mt-2"><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/ali.svg" alt="علی"></span><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/negar.svg" alt="نگار"></span><span class="avatar avatar-xs is-circle"><img src="assets/img/avatars/reza.svg" alt="رضا"></span></div>
+                  </div>
+                </li>
+                <li>
+                  <span class="tl-dot tone-secondary"><i class="bi bi-key"></i></span>
+                  <div class="tl-body"><span class="tl-time">هفته&zwnj;ی پیش</span><b>رمز عبور را تغییر داد</b><p>از دستگاه «Chrome روی ویندوز»</p></div>
+                </li>
+              </ul>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== ویرایش اطلاعات ===== -->
+      <div class="tab-pane fade" id="pf-edit" role="tabpanel" aria-labelledby="pf-edit-tab" tabindex="0">
+        <section class="panel">
+          <div class="panel-title"><h3>اطلاعات شخصی</h3></div>
+          <form class="row g-3 js-profile-form" novalidate>
+            <div class="col-md-6">
+              <label class="form-label" for="pfFirst">نام</label>
+              <input type="text" class="form-control" id="pfFirst" value="میا" required>
+              <div class="invalid-feedback">نام را وارد کنید.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="pfLast">نام خانوادگی</label>
+              <input type="text" class="form-control" id="pfLast" value="رضایی" required>
+              <div class="invalid-feedback">نام خانوادگی را وارد کنید.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="pfUser">نام کاربری</label>
+              <div class="input-group has-validation">
+                <span class="input-group-text">@</span>
+                <input type="text" class="form-control" id="pfUser" value="mia" dir="ltr" pattern="[a-zA-Z0-9_.]{3,}" required>
+                <div class="invalid-feedback">حداقل ۳ حرف انگلیسی، عدد، نقطه یا _.</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="pfEmail">ایمیل</label>
+              <input type="email" class="form-control" id="pfEmail" value="mia@example.com" dir="ltr" required>
+              <div class="invalid-feedback">ایمیل معتبر وارد کنید.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="pfPhone">تلفن همراه</label>
+              <input type="tel" class="form-control" id="pfPhone" value="09123456789" dir="ltr" pattern="0?9\d{9}">
+              <div class="invalid-feedback">شماره&zwnj;ی موبایل ۱۱ رقمی وارد کنید.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="pfBirth">تاریخ تولد</label>
+              <div class="date-field">
+                <input type="text" class="form-control" id="pfBirth" value="۱۳۷۵/۰۶/۱۸" data-datepicker data-max="today">
+                <i class="bi bi-calendar3"></i>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="pfCity">شهر</label>
+              <select class="form-select" id="pfCity">
+                <option selected>تهران</option><option>اصفهان</option><option>شیراز</option><option>مشهد</option><option>تبریز</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="pfSite">وب&zwnj;سایت</label>
+              <input type="url" class="form-control" id="pfSite" value="https://mia.example.com" dir="ltr">
+              <div class="invalid-feedback">آدرس باید با https:// شروع شود.</div>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="pfBio">درباره&zwnj;ی من</label>
+              <textarea class="form-control" id="pfBio" rows="3" maxlength="300">مدیر سیستم و طراح رابط کاربری؛ عاشق ساختن ابزارهای ساده برای کارهای پیچیده.</textarea>
+              <div class="form-text">حداکثر ۳۰۰ نویسه.</div>
+            </div>
+            <div class="col-12 d-flex gap-2 justify-content-end">
+              <button type="reset" class="btn btn-ghost">بازگردانی</button>
+              <button type="submit" class="btn btn-coral"><i class="bi bi-check-lg"></i> ذخیره&zwnj;ی تغییرات</button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <!-- ===== امنیت ===== -->
+      <div class="tab-pane fade" id="pf-security" role="tabpanel" aria-labelledby="pf-security-tab" tabindex="0">
+        <div class="row g-3 g-xl-4">
+          <div class="col-12 col-xl-6">
+            <section class="panel h-100">
+              <div class="panel-title"><h3>تغییر رمز عبور</h3></div>
+              <!-- auth.js: نمایش رمز، نوار قدرت، تطابق تکرار و ارسال نمونه -->
+              <form class="auth-form js-auth-form" novalidate data-success="رمز عبور تغییر کرد">
+                <div class="mb-3">
+                  <label class="form-label" for="pfCurPass">رمز عبور فعلی</label>
+                  <div class="field">
+                    <i class="bi bi-lock field-icon"></i>
+                    <input type="password" class="form-control field-input" id="pfCurPass" dir="ltr" autocomplete="current-password" required>
+                    <button type="button" class="field-btn js-pass-toggle" aria-label="نمایش رمز" aria-pressed="false"><i class="bi bi-eye"></i></button>
+                  </div>
+                  <div class="invalid-feedback">رمز عبور را وارد کنید.</div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="pfNewPass">رمز عبور جدید</label>
+                  <div class="field">
+                    <i class="bi bi-lock field-icon"></i>
+                    <input type="password" class="form-control field-input" id="pfNewPass" dir="ltr" autocomplete="new-password" required>
+                    <button type="button" class="field-btn js-pass-toggle" aria-label="نمایش رمز" aria-pressed="false"><i class="bi bi-eye"></i></button>
+                  </div>
+                  <div class="pass-meter js-pass-meter" data-for="#pfNewPass" data-level="0" aria-live="polite">
+                    <span></span><span></span><span></span><span></span><span class="pass-meter-label"></span>
+                  </div>
+                  <div class="invalid-feedback">رمز باید حداقل «خوب» باشد (۸ کاراکتر، عدد، حروف کوچک و بزرگ).</div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="pfNewPass2">تکرار رمز جدید</label>
+                  <div class="field">
+                    <i class="bi bi-lock field-icon"></i>
+                    <input type="password" class="form-control field-input" id="pfNewPass2" dir="ltr" autocomplete="new-password" required data-match="#pfNewPass">
+                    <button type="button" class="field-btn js-pass-toggle" aria-label="نمایش رمز" aria-pressed="false"><i class="bi bi-eye"></i></button>
+                  </div>
+                  <div class="invalid-feedback">تکرار رمز با رمز جدید یکسان نیست.</div>
+                </div>
+                <button type="submit" class="btn btn-coral"><i class="bi bi-key"></i> تغییر رمز</button>
+              </form>
+            </section>
+          </div>
+          <div class="col-12 col-xl-6">
+            <section class="panel mb-3 mb-xl-4">
+              <div class="panel-title"><h3>ورود دو مرحله&zwnj;ای</h3></div>
+              <div class="set-row">
+                <div><b>تأیید با پیامک</b><span>هنگام ورود از دستگاه جدید یک کد به موبایل شما فرستاده می&zwnj;شود.</span></div>
+                <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="pf2fa" aria-label="تأیید با پیامک"></div>
+              </div>
+            </section>
+            <section class="panel">
+              <div class="panel-title"><h3>دستگاه&zwnj;های فعال</h3><button type="button" class="btn btn-ghost btn-sm js-logout-all">خروج از همه</button></div>
+              <div class="js-sessions">
+                <div class="session-item"><i class="bi bi-laptop"></i><div class="flex-grow-1">Chrome روی ویندوز <span class="badge badge-soft tone-success ms-1">همین دستگاه</span><small>تهران، الان فعال</small></div></div>
+                <div class="session-item"><i class="bi bi-phone"></i><div class="flex-grow-1">Safari روی iPhone<small>تهران، ۲ ساعت پیش</small></div><button type="button" class="btn btn-soft-red btn-sm js-logout">خروج</button></div>
+                <div class="session-item"><i class="bi bi-tablet"></i><div class="flex-grow-1">Firefox روی اندروید<small>اصفهان، ۳ روز پیش</small></div><button type="button" class="btn btn-soft-red btn-sm js-logout">خروج</button></div>
+              </div>
+            </section>
+          </div>
+          <div class="col-12">
+            <section class="panel danger-zone">
+              <div class="set-row py-0">
+                <div><b>حذف حساب کاربری</b><span>همه&zwnj;ی اطلاعات شما برای همیشه پاک می&zwnj;شود و قابل بازگشت نیست.</span></div>
+                <button type="button" class="btn btn-danger-clay" data-bs-toggle="modal" data-bs-target="#deleteAccountModal"><i class="bi bi-trash3"></i> حذف حساب</button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== اعلان&zwnj;ها ===== -->
+      <div class="tab-pane fade" id="pf-notif" role="tabpanel" aria-labelledby="pf-notif-tab" tabindex="0">
+        <section class="panel">
+          <div class="panel-title"><h3>تنظیمات اعلان</h3></div>
+          <div class="set-row">
+            <div><b>دیدگاه&zwnj;های جدید</b><span>وقتی کسی روی مطالب شما نظر می&zwnj;دهد.</span></div>
+            <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="pfN1" aria-label="دیدگاه&zwnj;های جدید" checked></div>
+          </div>
+          <div class="set-row">
+            <div><b>پیام&zwnj;های مستقیم</b><span>وقتی پیام تازه&zwnj;ای دریافت می&zwnj;کنید.</span></div>
+            <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="pfN2" aria-label="پیام&zwnj;های مستقیم" checked></div>
+          </div>
+          <div class="set-row">
+            <div><b>هشدارهای امنیتی</b><span>ورود از دستگاه جدید یا تغییر رمز عبور.</span></div>
+            <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="pfN3" aria-label="هشدارهای امنیتی" checked></div>
+          </div>
+          <div class="set-row">
+            <div><b>خبرنامه&zwnj;ی ماهانه</b><span>تازه&zwnj;ترین امکانات و خبرها، ماهی یک بار.</span></div>
+            <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="pfN4" aria-label="خبرنامه&zwnj;ی ماهانه"></div>
+          </div>
+          <div class="set-row">
+            <div><b>پیامک</b><span>اعلان&zwnj;های مهم به شماره&zwnj;ی موبایل هم فرستاده شود.</span></div>
+            <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="pfN5" aria-label="پیامک"></div>
+          </div>
+          <div class="d-flex justify-content-end mt-3"><button type="button" class="btn btn-coral js-save-notif"><i class="bi bi-check-lg"></i> ذخیره</button></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- پنجره&zwnj;ی تأیید حذف حساب -->
+    <div class="modal fade modal-clay" id="deleteAccountModal" tabindex="-1" aria-labelledby="delAccTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content modal-alert">
+          <div class="modal-body text-center">
+            <span class="modal-icon tone-danger"><i class="bi bi-exclamation-triangle-fill"></i></span>
+            <h3 class="modal-title" id="delAccTitle">حساب حذف شود؟</h3>
+            <p>برای تأیید، عبارت <b>حذف</b> را بنویسید.</p>
+            <input type="text" class="form-control text-center js-del-confirm" aria-label="عبارت تأیید">
+          </div>
+          <div class="modal-footer justify-content-center">
+            <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">انصراف</button>
+            <button type="button" class="btn btn-danger-clay js-del-account" disabled>حذف همیشگی</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- toast used by App.notify() -->
+<div class="toast-container position-fixed bottom-0 start-0 p-3">
+  <div id="appToast" class="toast align-items-center" role="status" aria-live="polite" aria-atomic="true">
+    <div class="d-flex">
+      <div class="toast-body"><i class="bi bi-check2-circle ms-1"></i> <span id="appToastText"></span></div>
+      <button type="button" class="btn-close ms-2 m-auto" data-bs-dismiss="toast" aria-label="بستن"></button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/datepicker.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/profile.js"></script>
+</body>
+</html>

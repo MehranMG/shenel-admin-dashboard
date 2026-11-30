@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="فهرست و مدیریت کاربران">
+  <title>لیست کاربران | پنل مدیریت</title>
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <!-- theme first: applies light/dark before paint (no flash) -->
+  <script src="assets/js/theme.js"></script>
+
+  <!-- vendor (all local - works offline; see assets/vendor) -->
+  <link href="assets/vendor/vazirmatn/vazirmatn.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- template styles: Tailwind CSS build of src/css (see README -> Build) -->
+  <link href="assets/css/app.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ============ سایدبار ============ -->
+  <aside class="sidebar hs-overlay hidden lg:flex [--auto-close:992]" tabindex="-1" id="sidebar" aria-label="منوی اصلی">
+    <div class="offcanvas-header lg:hidden pb-0">
+      <button type="button" class="btn-close me-auto" aria-label="بستن" data-hs-overlay="#sidebar"></button>
+    </div>
+
+    <div class="sidebar-inner">
+      <div class="profile text-center">
+        <div class="avatar-ring mx-auto">
+          <img src="assets/img/avatar.jpg" alt="آواتار میا" class="avatar-img">
+        </div>
+        <h2 class="profile-hello">سلام، میا! <span aria-hidden="true">👋</span></h2>
+      </div>
+
+      <!-- منوی سایدبار -->
+      <nav class="side-nav">
+        <a href="index.html" class="side-link"><i class="bi bi-house-door-fill ic-green"></i><span>داشبورد</span></a>
+        <button class="side-link side-toggle hs-collapse-toggle open" aria-expanded="true" aria-controls="navUsers" type="button" data-hs-collapse="#navUsers">
+          <i class="bi bi-people-fill ic-green"></i><span>کاربران</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </button>
+        <div id="navUsers" class="hs-collapse open">
+          <div class="side-sub">
+            <a href="users-list.html" class="side-sublink active" aria-current="page"><i class="bi bi-list-ul"></i><span>لیست کاربران</span></a>
+            <a href="profile.html" class="side-sublink"><i class="bi bi-person-circle"></i><span>پروفایل من</span></a>
+            <a href="user-details.html" class="side-sublink"><i class="bi bi-person-vcard"></i><span>جزئیات کاربر</span></a>
+          </div>
+        </div>
+        <button class="side-link side-toggle hs-collapse-toggle" aria-expanded="false" aria-controls="navOrders" type="button" data-hs-collapse="#navOrders">
+          <i class="bi bi-bag-check-fill ic-green"></i><span>سفارش&zwnj;ها</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </button>
+        <div id="navOrders" class="hs-collapse hidden">
+          <div class="side-sub">
+            <a href="orders.html" class="side-sublink"><i class="bi bi-list-check"></i><span>لیست سفارش&zwnj;ها</span></a>
+            <a href="invoice.html" class="side-sublink"><i class="bi bi-receipt"></i><span>فاکتور</span></a>
+          </div>
+        </div>
+        <a href="products.html" class="side-link"><i class="bi bi-box-seam-fill ic-green"></i><span>محصولات</span></a>
+        <a href="reports.html" class="side-link"><i class="bi bi-graph-up-arrow ic-green"></i><span>گزارش&zwnj;ها</span></a>
+        <button class="side-link side-toggle hs-collapse-toggle" aria-expanded="false" aria-controls="navUiBasic" type="button" data-hs-collapse="#navUiBasic">
+          <i class="bi bi-grid-1x2-fill ic-green"></i><span>رابط کاربری پایه</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </button>
+        <div id="navUiBasic" class="hs-collapse hidden">
+          <div class="side-sub">
+            <a href="buttons.html" class="side-sublink"><i class="bi bi-ui-radios"></i><span>دکمه&zwnj;ها</span></a>
+            <a href="alerts.html" class="side-sublink"><i class="bi bi-exclamation-octagon-fill"></i><span>هشدارها</span></a>
+            <a href="toasts.html" class="side-sublink"><i class="bi bi-chat-left-dots-fill"></i><span>اعلان&zwnj;های موقت</span></a>
+            <a href="badges.html" class="side-sublink"><i class="bi bi-tags-fill"></i><span>نشان&zwnj;ها</span></a>
+            <a href="cards.html" class="side-sublink"><i class="bi bi-postcard-fill"></i><span>کارت&zwnj;ها</span></a>
+            <a href="tabs.html" class="side-sublink"><i class="bi bi-segmented-nav"></i><span>تب&zwnj;ها</span></a>
+            <a href="breadcrumb.html" class="side-sublink"><i class="bi bi-signpost-split-fill"></i><span>نشانگر صفحات</span></a>
+            <a href="pagination.html" class="side-sublink"><i class="bi bi-123"></i><span>صفحه&zwnj;بندی</span></a>
+            <a href="collapse.html" class="side-sublink"><i class="bi bi-arrows-collapse-vertical"></i><span>جمع&zwnj;شونده</span></a>
+            <a href="accordion.html" class="side-sublink"><i class="bi bi-chevron-bar-expand"></i><span>آکاردئون</span></a>
+            <a href="dropdown.html" class="side-sublink"><i class="bi bi-menu-button-wide-fill"></i><span>منوی کشویی</span></a>
+            <a href="modal.html" class="side-sublink"><i class="bi bi-window-stack"></i><span>پنجره&zwnj;ی مودال</span></a>
+            <a href="offcanvas.html" class="side-sublink"><i class="bi bi-layout-sidebar-inset-reverse"></i><span>پنل کناری</span></a>
+            <a href="popovers.html" class="side-sublink"><i class="bi bi-chat-square-text-fill"></i><span>پاپ&zwnj;اوورها</span></a>
+            <a href="tooltips.html" class="side-sublink"><i class="bi bi-info-square-fill"></i><span>راهنمای ابزار</span></a>
+            <a href="progress.html" class="side-sublink"><i class="bi bi-bar-chart-steps"></i><span>نوار پیشرفت</span></a>
+            <a href="spinners.html" class="side-sublink"><i class="bi bi-arrow-repeat"></i><span>نشانگر بارگذاری</span></a>
+            <a href="placeholders.html" class="side-sublink"><i class="bi bi-hourglass-split"></i><span>جانگهدارها</span></a>
+            <a href="avatars.html" class="side-sublink"><i class="bi bi-person-circle"></i><span>آواتارها</span></a>
+          </div>
+        </div>
+        <button class="side-link side-toggle hs-collapse-toggle" aria-expanded="false" aria-controls="navForms" type="button" data-hs-collapse="#navForms">
+          <i class="bi bi-ui-checks ic-green"></i><span>فرم&zwnj;ها</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </button>
+        <div id="navForms" class="hs-collapse hidden">
+          <div class="side-sub">
+            <a href="forms-basic.html" class="side-sublink"><i class="bi bi-input-cursor-text"></i><span>عناصر پایه فرم</span></a>
+            <a href="datepicker.html" class="side-sublink"><i class="bi bi-calendar3"></i><span>انتخاب تاریخ</span></a>
+            <a href="forms-editors.html" class="side-sublink"><i class="bi bi-pencil-square"></i><span>ویرایشگر متن</span></a>
+          </div>
+        </div>
+        <button class="side-link side-toggle hs-collapse-toggle" aria-expanded="false" aria-controls="navTables" type="button" data-hs-collapse="#navTables">
+          <i class="bi bi-table ic-green"></i><span>جدول&zwnj;ها</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </button>
+        <div id="navTables" class="hs-collapse hidden">
+          <div class="side-sub">
+            <a href="tables-basic.html" class="side-sublink"><i class="bi bi-table"></i><span>جدول&zwnj;های ساده</span></a>
+            <a href="tables-advanced.html" class="side-sublink"><i class="bi bi-grid-3x3-gap-fill"></i><span>جدول&zwnj;های پیشرفته</span></a>
+          </div>
+        </div>
+        <button class="side-link side-toggle hs-collapse-toggle" aria-expanded="false" aria-controls="navPages" type="button" data-hs-collapse="#navPages">
+          <i class="bi bi-layers-fill ic-green"></i><span>صفحه&zwnj;های نمونه</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </button>
+        <div id="navPages" class="hs-collapse hidden">
+          <div class="side-sub">
+            <a href="pricing.html" class="side-sublink"><i class="bi bi-gem"></i><span>قیمت&zwnj;گذاری</span></a>
+            <a href="help.html" class="side-sublink"><i class="bi bi-question-circle-fill"></i><span>راهنما و پشتیبانی</span></a>
+            <a href="login.html" class="side-sublink"><i class="bi bi-box-arrow-in-left"></i><span>ورود</span></a>
+            <a href="register.html" class="side-sublink"><i class="bi bi-person-plus-fill"></i><span>ثبت&zwnj;نام</span></a>
+            <a href="forgot-password.html" class="side-sublink"><i class="bi bi-key-fill"></i><span>فراموشی رمز</span></a>
+            <a href="404.html" class="side-sublink"><i class="bi bi-exclamation-triangle-fill"></i><span>خطای ۴۰۴</span></a>
+          </div>
+        </div>
+        <a href="charts.html" class="side-link"><i class="bi bi-pie-chart-fill ic-green"></i><span>نمودارها</span></a>
+        <button class="side-link side-toggle hs-collapse-toggle" aria-expanded="false" aria-controls="navApps" type="button" data-hs-collapse="#navApps">
+          <i class="bi bi-grid-3x3-gap-fill ic-green"></i><span>اپلیکیشن&zwnj;ها</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </button>
+        <div id="navApps" class="hs-collapse hidden">
+          <div class="side-sub">
+            <a href="inbox.html" class="side-sublink"><i class="bi bi-envelope-fill"></i><span>صندوق پیام</span></a>
+            <a href="calendar.html" class="side-sublink"><i class="bi bi-calendar3"></i><span>تقویم</span></a>
+            <a href="notifications.html" class="side-sublink"><i class="bi bi-bell-fill"></i><span>اعلان&zwnj;ها</span></a>
+          </div>
+        </div>
+        <a href="settings.html" class="side-link"><i class="bi bi-gear-fill ic-green"></i><span>تنظیمات</span></a>
+      </nav>
+
+      <div class="premium-card text-center">
+        <img src="assets/img/crown.jpg" alt="" class="premium-crown">
+        <h3>سفارش قالب</h3>
+        <p>این قالب را برای پروژه&zwnj;ی خود تهیه کنید!</p>
+        <a href="pricing.html" class="btn btn-coral btn-sm">خرید</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ محتوای اصلی ============ -->
+  <main class="main">
+
+    <!-- ============ نوار بالا ============ -->
+    <header class="topbar">
+      <button class="icon-btn lg:hidden" type="button" aria-controls="sidebar" aria-label="باز کردن منو" data-hs-overlay="#sidebar" aria-haspopup="dialog" aria-expanded="false">
+        <i class="bi bi-list"></i>
+      </button>
+
+      <h1 class="page-title">لیست کاربران</h1>
+
+      <form class="search-box" role="search" onsubmit="return false">
+        <i class="bi bi-search"></i>
+        <input type="search" placeholder="جستجو..." aria-label="جستجو">
+      </form>
+
+      <div class="topbar-actions">
+
+        <!-- تم روشن / تیره (theme.js) -->
+        <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="تغییر به تم تیره" title="تم تیره">
+          <i class="bi bi-moon-stars-fill ic-moon"></i>
+        </button>
+
+        <!-- اعلان&zwnj;ها: هر .notif-item.unread یکی به شمارنده اضافه می&zwnj;کند (app.js) -->
+        <div class="hs-dropdown relative [--placement:bottom-right] [--offset:12] [--auto-close:inside]">
+          <button class="hs-dropdown-toggle icon-btn" type="button" id="notifBtn" aria-expanded="false" aria-label="اعلان&zwnj;ها" aria-haspopup="menu">
+            <i class="bi bi-bell-fill ic-gold"></i>
+            <span class="badge-dot" id="notifBadge"></span>
+          </button>
+          <div class="hs-dropdown-menu dropdown-menu menu-clay notif-menu hidden" aria-labelledby="notifBtn">
+            <div class="menu-head">
+              <strong>اعلان&zwnj;ها</strong>
+              <span class="menu-count" id="notifCount"></span>
+              <button type="button" class="menu-link js-mark-all">خواندن همه</button>
+            </div>
+            <ul class="notif-list">
+            <li>
+              <a href="users-list.html" class="dropdown-item notif-item unread">
+                <span class="notif-icon tone-primary"><i class="bi bi-person-plus-fill"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text">کاربر جدید <b>سارا رحیمی</b> ثبت&zwnj;نام کرد.</span>
+                  <time>۵ دقیقه پیش</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="orders.html" class="dropdown-item notif-item unread">
+                <span class="notif-icon tone-success"><i class="bi bi-bag-check-fill"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text">سفارش <b>#۱۰۴۸</b> با موفقیت پرداخت شد.</span>
+                  <time>۱ ساعت پیش</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="settings.html" class="dropdown-item notif-item unread">
+                <span class="notif-icon tone-warning"><i class="bi bi-hdd-fill"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text">فضای ذخیره&zwnj;سازی سرور به <b>۸۵٪</b> رسیده است.</span>
+                  <time>امروز</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="reports.html" class="dropdown-item notif-item">
+                <span class="notif-icon tone-info"><i class="bi bi-chat-left-text-fill"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text"><b>علی مرادی</b> روی گزارش ماهانه نظر داد.</span>
+                  <time>دیروز</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="settings.html" class="dropdown-item notif-item">
+                <span class="notif-icon tone-secondary"><i class="bi bi-check2-circle"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text">پشتیبان&zwnj;گیری خودکار هفتگی انجام شد.</span>
+                  <time>۲ روز پیش</time>
+                </span>
+              </a>
+            </li>
+            </ul>
+            <p class="notif-empty" hidden><i class="bi bi-check2-all"></i> همه&zwnj;ی اعلان&zwnj;ها خوانده شد.</p>
+            <a href="notifications.html" class="menu-foot">مشاهده&zwnj;ی همه&zwnj;ی اعلان&zwnj;ها <i class="bi bi-arrow-left"></i></a>
+          </div>
+        </div>
+
+        <!-- پروفایل -->
+        <div class="hs-dropdown relative [--placement:bottom-right] [--offset:12]">
+          <button class="hs-dropdown-toggle icon-btn icon-btn-green" type="button" id="profileBtn" aria-expanded="false" aria-label="حساب کاربری" aria-haspopup="menu">
+            <i class="bi bi-person-fill"></i>
+          </button>
+          <div class="hs-dropdown-menu dropdown-menu menu-clay profile-menu hidden" aria-labelledby="profileBtn">
+            <div class="profile-card">
+              <img src="assets/img/avatar.jpg" alt="" class="profile-card-img">
+              <div class="profile-card-info">
+                <strong>میا رضایی</strong>
+                <span>mia@example.com</span>
+              </div>
+              <span class="plan-pill">رایگان</span>
+            </div>
+            <ul class="menu-list">
+              <li><a href="profile.html" class="dropdown-item menu-item"><i class="bi bi-person"></i> پروفایل من</a></li>
+              <li><a href="inbox.html" class="dropdown-item menu-item"><i class="bi bi-envelope"></i> پیام&zwnj;ها</a></li>
+              <li><a href="settings.html" class="dropdown-item menu-item"><i class="bi bi-gear"></i> تنظیمات</a></li>
+              <li><a href="pricing.html" class="dropdown-item menu-item menu-item-accent"><i class="bi bi-gem"></i> ارتقا به نسخه&zwnj;ی حرفه&zwnj;ای</a></li>
+              <li><a href="help.html" class="dropdown-item menu-item"><i class="bi bi-question-circle"></i> راهنما و پشتیبانی</a></li>
+              <li><hr class="menu-sep"></li>
+              <li><a href="login.html" class="dropdown-item menu-item menu-item-danger"><i class="bi bi-box-arrow-left"></i> خروج از حساب</a></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </header>
+    <!-- معرفی صفحه -->
+    <section class="page-intro">
+      <span class="intro-icon intro-green"><i class="bi bi-people-fill"></i></span>
+      <p>همه&zwnj;ی کاربران سایت: جستجو، فیلتر بر اساس نقش و وضعیت، انتخاب گروهی و افزودن کاربر جدید.</p>
+      <nav class="crumbs" aria-label="مسیر صفحه">
+        <a href="index.html">داشبورد</a><i class="bi bi-chevron-left"></i><span>کاربران</span><i class="bi bi-chevron-left"></i><span aria-current="page">لیست کاربران</span>
+      </nav>
+    </section>
+
+    <div class="grid grid-cols-12 gap-4 xl:gap-6">
+      <div class="col-span-12 sm:col-span-6 2xl:col-span-3">
+        <div class="card card-clay card-stat h-full">
+          <div class="card-body tone-info">
+            <span class="stat-ico"><i class="bi bi-people-fill"></i></span>
+            <div class="grow">
+              <div class="stat-label">کل کاربران</div>
+              <div class="stat-num">۱٬۲۴۸</div>
+              <div class="stat-trend"><span class="up"><i class="bi bi-arrow-up-short"></i>+۸٪</span> نسبت به ماه قبل</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-span-12 sm:col-span-6 2xl:col-span-3">
+        <div class="card card-clay card-stat h-full">
+          <div class="card-body tone-success">
+            <span class="stat-ico"><i class="bi bi-person-check-fill"></i></span>
+            <div class="grow">
+              <div class="stat-label">کاربران فعال</div>
+              <div class="stat-num">۹۸۰</div>
+              <div class="stat-trend"><span class="up"><i class="bi bi-arrow-up-short"></i>+۵٪</span> نسبت به ماه قبل</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-span-12 sm:col-span-6 2xl:col-span-3">
+        <div class="card card-clay card-stat h-full">
+          <div class="card-body tone-primary">
+            <span class="stat-ico"><i class="bi bi-person-plus-fill"></i></span>
+            <div class="grow">
+              <div class="stat-label">عضو جدید این ماه</div>
+              <div class="stat-num">۱۲۴</div>
+              <div class="stat-trend"><span class="up"><i class="bi bi-arrow-up-short"></i>+۱۸٪</span> نسبت به ماه قبل</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-span-12 sm:col-span-6 2xl:col-span-3">
+        <div class="card card-clay card-stat h-full">
+          <div class="card-body tone-danger">
+            <span class="stat-ico"><i class="bi bi-person-slash"></i></span>
+            <div class="grow">
+              <div class="stat-label">مسدودشده</div>
+              <div class="stat-num">۱۸</div>
+              <div class="stat-trend"><span class="down"><i class="bi bi-arrow-down-short"></i>-۲٪</span> نسبت به ماه قبل</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- جدول کاربران - datatable.js (ستون انتخاب، جستجو، فیلتر، صفحه&zwnj;بندی، خروجی) -->
+      <div class="col-span-12">
+        <section class="panel">
+          <div class="panel-title">
+            <h3>همه&zwnj;ی کاربران</h3>
+            <button type="button" class="btn btn-coral btn-sm" data-hs-overlay="#addUserModal" aria-haspopup="dialog" aria-expanded="false" aria-controls="addUserModal"><i class="bi bi-person-plus"></i> افزودن کاربر</button>
+          </div>
+
+          <div class="dt" id="usersTable" data-datatable data-page-size="10" data-select data-export="users">
+            <div class="dt-bar">
+              <label class="search-box">
+                <i class="bi bi-search"></i>
+                <input type="search" placeholder="جستجوی نام، ایمیل یا تلفن..." aria-label="جستجوی کاربران" data-dt-search>
+              </label>
+              <select class="form-select" data-dt-filter="role" aria-label="فیلتر نقش">
+                <option value="">همه&zwnj;ی نقش&zwnj;ها</option>
+                <option value="admin">مدیر</option>
+                <option value="editor">ویرایشگر</option>
+                <option value="author">نویسنده</option>
+                <option value="user">کاربر</option>
+              </select>
+              <select class="form-select" data-dt-filter="status" aria-label="فیلتر وضعیت">
+                <option value="">همه&zwnj;ی وضعیت&zwnj;ها</option>
+                <option value="active">فعال</option>
+                <option value="pending">در انتظار تأیید</option>
+                <option value="banned">مسدود</option>
+              </select>
+              <div class="dt-bar-end">
+                <div class="hs-dropdown relative [--placement:bottom-right] [--offset:2] [--auto-close:inside] dt-cols" data-dt-columns>
+                  <button class="hs-dropdown-toggle btn btn-clay btn-sm dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="menu"><i class="bi bi-layout-three-columns"></i> ستون&zwnj;ها</button>
+                  <div class="hs-dropdown-menu dropdown-menu menu-clay hidden"></div>
+                </div>
+                <button type="button" class="btn btn-clay btn-sm" data-dt-export><i class="bi bi-download"></i> خروجی CSV</button>
+              </div>
+            </div>
+
+            <div class="dt-bulk" data-dt-bulk hidden>
+              <span data-dt-count></span>
+              <button type="button" class="btn btn-clay" data-dt-action="activate"><i class="bi bi-person-check"></i> فعال کردن</button>
+              <button type="button" class="btn btn-clay" data-dt-action="export"><i class="bi bi-filetype-csv"></i> خروجی</button>
+              <button type="button" class="btn btn-soft-red" data-dt-action="delete"><i class="bi bi-trash3"></i> حذف</button>
+              <button type="button" class="btn btn-ghost" data-dt-action="clear">لغو انتخاب</button>
+            </div>
+
+            <div class="dt-wrap">
+              <table class="table table-hover dt-table">
+                <thead>
+                  <tr>
+                    <th data-key="name">کاربر</th>
+                    <th data-key="phone">تلفن</th>
+                    <th data-key="role">نقش</th>
+                    <th data-key="status">وضعیت</th>
+                    <th data-key="joined">تاریخ عضویت</th>
+                    <th data-key="seen" data-type="number">آخرین بازدید</th>
+                    <th data-sortable="false" data-export="false" class="text-end">عملیات</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-value="الهام صادقی">
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm is-circle"><img src="assets/img/avatars/sara.svg" alt=""></span>
+                        <div><a href="user-details.html" class="user-link">الهام صادقی</a><span class="user-sub">elham.1@example.com</span></div>
+                      </div>
+                    </td>
+                    <td class="num-cell dir-ltr">۰۹۱۹۹۱۳۸۷۶۷</td>
+                    <td data-value="user" data-export="کاربر"><span class="badge badge-soft tone-dark">کاربر</span></td>
+                    <td data-value="pending" data-export="در انتظار تأیید"><span class="badge badge-soft badge-status is-pill tone-warning">در انتظار تأیید</span></td>
+                    <td class="num-cell">۱۴۰۳/۰۹/۲۸</td>
+                    <td data-value="3">امروز</td>
+                    <td>
+                      <div class="cell-actions">
+                        <a href="user-details.html" class="btn btn-ghost btn-icon btn-sm" aria-label="مشاهده&zwnj;ی الهام صادقی"><i class="bi bi-eye"></i></a>
+                        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-dt-row-action="edit" aria-label="ویرایش الهام صادقی"><i class="bi bi-pencil"></i></button>
+                        <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف الهام صادقی"><i class="bi bi-trash3"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-value="کاوه کاظمی">
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm is-circle"><img src="assets/img/avatars/ali.svg" alt=""></span>
+                        <div><a href="user-details.html" class="user-link">کاوه کاظمی</a><span class="user-sub">kaveh.2@example.com</span></div>
+                      </div>
+                    </td>
+                    <td class="num-cell dir-ltr">۰۹۳۸۹۲۰۸۸۷۵</td>
+                    <td data-value="user" data-export="کاربر"><span class="badge badge-soft tone-dark">کاربر</span></td>
+                    <td data-value="active" data-export="فعال"><span class="badge badge-soft badge-status is-pill tone-success">فعال</span></td>
+                    <td class="num-cell">۱۴۰۳/۰۵/۰۵</td>
+                    <td data-value="1">۵ دقیقه پیش</td>
+                    <td>
+                      <div class="cell-actions">
+                        <a href="user-details.html" class="btn btn-ghost btn-icon btn-sm" aria-label="مشاهده&zwnj;ی کاوه کاظمی"><i class="bi bi-eye"></i></a>
+                        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-dt-row-action="edit" aria-label="ویرایش کاوه کاظمی"><i class="bi bi-pencil"></i></button>
+                        <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف کاوه کاظمی"><i class="bi bi-trash3"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-value="علی رحیمی">
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm is-circle"><img src="assets/img/avatars/negar.svg" alt=""></span>
+                        <div><a href="user-details.html" class="user-link">علی رحیمی</a><span class="user-sub">ali.3@example.com</span></div>
+                      </div>
+                    </td>
+                    <td class="num-cell dir-ltr">۰۹۱۰۸۰۵۳۴۵۶</td>
+                    <td data-value="user" data-export="کاربر"><span class="badge badge-soft tone-dark">کاربر</span></td>
+                    <td data-value="banned" data-export="مسدود"><span class="badge badge-soft badge-status is-pill tone-danger">مسدود</span></td>
+                    <td class="num-cell">۱۴۰۴/۱۲/۲۰</td>
+                    <td data-value="2">۱ ساعت پیش</td>
+                    <td>
+                      <div class="cell-actions">
+                        <a href="user-details.html" class="btn btn-ghost btn-icon btn-sm" aria-label="مشاهده&zwnj;ی علی رحیمی"><i class="bi bi-eye"></i></a>
+                        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-dt-row-action="edit" aria-label="ویرایش علی رحیمی"><i class="bi bi-pencil"></i></button>
+                        <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف علی رحیمی"><i class="bi bi-trash3"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-value="نگار محمدی">
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm is-circle"><img src="assets/img/avatars/reza.svg" alt=""></span>
+                        <div><a href="user-details.html" class="user-link">نگار محمدی</a><span class="user-sub">negar.4@example.com</span></div>
+                      </div>
+                    </td>
+                    <td class="num-cell dir-ltr">۰۹۲۷۵۱۷۷۴۱۰</td>
+                    <td data-value="admin" data-export="مدیر"><span class="badge badge-soft tone-primary">مدیر</span></td>
+                    <td data-value="pending" data-export="در انتظار تأیید"><span class="badge badge-soft badge-status is-pill tone-warning">در انتظار تأیید</span></td>
+                    <td class="num-cell">۱۴۰۴/۰۱/۲۵</td>
+                    <td data-value="7">۲ هفته پیش</td>
+                    <td>
+                      <div class="cell-actions">
+                        <a href="user-details.html" class="btn btn-ghost btn-icon btn-sm" aria-label="مشاهده&zwnj;ی نگار محمدی"><i class="bi bi-eye"></i></a>
+                        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-dt-row-action="edit" aria-label="ویرایش نگار محمدی"><i class="bi bi-pencil"></i></button>
+                        <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف نگار محمدی"><i class="bi bi-trash3"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-value="الهام رحیمی">
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm is-circle"><img src="assets/img/avatars/maryam.svg" alt=""></span>
+                        <div><a href="user-details.html" class="user-link">الهام رحیمی</a><span class="user-sub">elham.5@example.com</span></div>
+                      </div>
+                    </td>
+                    <td class="num-cell dir-ltr">۰۹۱۴۵۶۲۷۹۹۵</td>
+                    <td data-value="user" data-export="کاربر"><span class="badge badge-soft tone-dark">کاربر</span></td>
+                    <td data-value="active" data-export="فعال"><span class="badge badge-soft badge-status is-pill tone-success">فعال</span></td>
+                    <td class="num-cell">۱۴۰۴/۰۵/۱۶</td>
+                    <td data-value="0">همین حالا</td>
+                    <td>
+                      <div class="cell-actions">
+                        <a href="user-details.html" class="btn btn-ghost btn-icon btn-sm" aria-label="مشاهده&zwnj;ی الهام رحیمی"><i class="bi bi-eye"></i></a>
+                        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-dt-row-action="edit" aria-label="ویرایش الهام رحیمی"><i class="bi bi-pencil"></i></button>
+                        <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف الهام رحیمی"><i class="bi bi-trash3"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-value="الهام کاظمی">
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm is-circle"><img src="assets/img/avatars/arash.svg" alt=""></span>
+                        <div><a href="user-details.html" class="user-link">الهام کاظمی</a><span class="user-sub">elham.6@example.com</span></div>
+                      </div>
+                    </td>
+                    <td class="num-cell dir-ltr">۰۹۲۲۳۳۰۰۹۴۰</td>
+                    <td data-value="editor" data-export="ویرایشگر"><span class="badge badge-soft tone-secondary">ویرایشگر</span></td>
+                    <td data-value="banned" data-export="مسدود"><span class="badge badge-soft badge-status is-pill tone-danger">مسدود</span></td>
+                    <td class="num-cell">۱۴۰۲/۱۲/۰۹</td>
+                    <td data-value="5">۳ روز پیش</td>
+                    <td>
+                      <div class="cell-actions">
+                        <a href="user-details.html" class="btn btn-ghost btn-icon btn-sm" aria-label="مشاهده&zwnj;ی الهام کاظمی"><i class="bi bi-eye"></i></a>
+                        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-dt-row-action="edit" aria-label="ویرایش الهام کاظمی"><i class="bi bi-pencil"></i></button>
+                        <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف الهام کاظمی"><i class="bi bi-trash3"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-value="امیر محمدی">
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm is-circle"><img src="assets/img/avatars/sara.svg" alt=""></span>
+                        <div><a href="user-details.html" class="user-link">امیر محمدی</a><span class="user-sub">amir.7@example.com</span></div>
+                      </div>
+                    </td>
+                    <td class="num-cell dir-ltr">۰۹۳۰۷۵۰۷۸۷۵</td>
+                    <td data-value="admin" data-export="مدیر"><span class="badge badge-soft tone-primary">مدیر</span></td>
+                    <td data-value="pending" data-export="در انتظار تأیید"><span class="badge badge-soft badge-status is-pill tone-warning">در انتظار تأیید</span></td>
+                    <td class="num-cell">۱۴۰۳/۰۲/۲۸</td>
+                    <td data-value="4">دیروز</td>
+                    <td>
+                      <div class="cell-actions">
+                        <a href="user-details.html" class="btn btn-ghost btn-icon btn-sm" aria-label="مشاهده&zwnj;ی امیر محمدی"><i class="bi bi-eye"></i></a>
+                        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-dt-row-action="edit" aria-label="ویرایش امیر محمدی"><i class="bi bi-pencil"></i></button>
+                        <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف امیر محمدی"><i class="bi bi-trash3"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-value="نگار محمدی">
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm is-circle"><img src="assets/img/avatars/ali.svg" alt=""></span>
+                        <div><a href="user-details.html" class="user-link">نگار محمدی</a><span class="user-sub">negar.8@example.com</span></div>
+                      </div>
+                    </td>
+                    <td class="num-cell dir-ltr">۰۹۳۱۳۳۶۵۵۹۳</td>
+                    <td data-value="user" data-export="کاربر"><span class="badge badge-soft tone-dark">کاربر</span></td>
+                    <td data-value="active" data-export="فعال"><span class="badge badge-soft badge-status is-pill tone-success">فعال</span></td>
+                    <td class="num-cell">۱۴۰۲/۰۱/۱۶</td>
+                    <td data-value="6">هفته&zwnj;ی پیش</td>
+                    <td>
+                      <div class="cell-actions">
+                        <a href="user-details.html" class="btn btn-ghost btn-icon btn-sm" aria-label="مشاهده&zwnj;ی نگار محمدی"><i class="bi bi-eye"></i></a>
+                        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-dt-row-action="edit" aria-label="ویرایش نگار محمدی"><i class="bi bi-pencil"></i></button>
+                        <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف نگار محمدی"><i class="bi bi-trash3"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-value="پویا رضایی">
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm is-circle"><img src="assets/img/avatars/negar.svg" alt=""></span>
+                        <div><a href="user-details.html" class="user-link">پویا رضایی</a><span class="user-sub">pouya.9@example.com</span></div>
+                      </div>
+                    </td>
+                    <td class="num-cell dir-ltr">۰۹۲۶۷۰۷۹۳۹۹</td>
+                    <td data-value="user" data-export="کاربر"><span class="badge badge-soft tone-dark">کاربر</span></td>
+                    <td data-value="active" data-export="فعال"><span class="badge badge-soft badge-status is-pill tone-success">فعال</span></td>
+                    <td class="num-cell">۱۴۰۴/۰۵/۱۱</td>
+                    <td data-value="1">۵ دقیقه پیش</td>
+                    <td>
+                      <div class="cell-actions">
+                        <a href="user-details.html" class="btn btn-ghost btn-icon btn-sm" aria-label="مشاهده&zwnj;ی پویا رضایی"><i class="bi bi-eye"></i></a>
+                        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-dt-row-action="edit" aria-label="ویرایش پویا رضایی"><i class="bi bi-pencil"></i></button>
+                        <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف پویا رضایی"><i class="bi bi-trash3"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-value="نرگس محمدی">
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm is-circle"><img src="assets/img/avatars/reza.svg" alt=""></span>
+                        <div><a href="user-details.html" class="user-link">نرگس محمدی</a><span class="user-sub">narges.10@example.com</span></div>
+                      </div>
+                    </td>
+                    <td class="num-cell dir-ltr">۰۹۱۰۵۸۸۱۴۲۹</td>
+                    <td data-value="user" data-export="کاربر"><span class="badge badge-soft tone-dark">کاربر</span></td>
+                    <td data-value="pending" data-export="در انتظار تأیید"><span class="badge badge-soft badge-status is-pill tone-warning">در انتظار تأیید</span></td>
+                    <td class="num-cell">۱۴۰۲/۰۳/۰۸</td>
+                    <td data-value="1">۵ دقیقه پیش</td>
+                    <td>
+                      <div class="cell-actions">
+                        <a href="user-details.html" class="btn btn-ghost btn-icon btn-sm" aria-label="مشاهده&zwnj;ی نرگس محمدی"><i class="bi bi-eye"></i></a>
+                        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-dt-row-action="edit" aria-label="ویرایش نرگس محمدی"><i class="bi bi-pencil"></i></button>
+                        <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف نرگس محمدی"><i class="bi bi-trash3"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-value="علی جعفری">
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm is-circle"><img src="assets/img/avatars/maryam.svg" alt=""></span>
+                        <div><a href="user-details.html" class="user-link">علی جعفری</a><span class="user-sub">ali.11@example.com</span></div>
+                      </div>
+                    </td>
+                    <td class="num-cell dir-ltr">۰۹۱۷۰۳۱۲۴۱۷</td>
+                    <td data-value="user" data-export="کاربر"><span class="badge badge-soft tone-dark">کاربر</span></td>
+                    <td data-value="active" data-export="فعال"><span class="badge badge-soft badge-status is-pill tone-success">فعال</span></td>
+                    <td class="num-cell">۱۴۰۴/۰۴/۱۵</td>
+                    <td data-value="3">امروز</td>
+                    <td>
+                      <div class="cell-actions">
+                        <a href="user-details.html" class="btn btn-ghost btn-icon btn-sm" aria-label="مشاهده&zwnj;ی علی جعفری"><i class="bi bi-eye"></i></a>
+                        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-dt-row-action="edit" aria-label="ویرایش علی جعفری"><i class="bi bi-pencil"></i></button>
+                        <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف علی جعفری"><i class="bi bi-trash3"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-value="پویا کاظمی">
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm is-circle"><img src="assets/img/avatars/arash.svg" alt=""></span>
+                        <div><a href="user-details.html" class="user-link">پویا کاظمی</a><span class="user-sub">pouya.12@example.com</span></div>
+                      </div>
+                    </td>
+                    <td class="num-cell dir-ltr">۰۹۱۱۰۵۳۹۱۵۹</td>
+                    <td data-value="author" data-export="نویسنده"><span class="badge badge-soft tone-info">نویسنده</span></td>
+                    <td data-value="active" data-export="فعال"><span class="badge badge-soft badge-status is-pill tone-success">فعال</span></td>
+                    <td class="num-cell">۱۴۰۲/۰۱/۰۹</td>
+                    <td data-value="4">دیروز</td>
+                    <td>
+                      <div class="cell-actions">
+                        <a href="user-details.html" class="btn btn-ghost btn-icon btn-sm" aria-label="مشاهده&zwnj;ی پویا کاظمی"><i class="bi bi-eye"></i></a>
+                        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-dt-row-action="edit" aria-label="ویرایش پویا کاظمی"><i class="bi bi-pencil"></i></button>
+                        <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف پویا کاظمی"><i class="bi bi-trash3"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-value="زهرا احمدی">
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm is-circle"><img src="assets/img/avatars/sara.svg" alt=""></span>
+                        <div><a href="user-details.html" class="user-link">زهرا احمدی</a><span class="user-sub">zahra.13@example.com</span></div>
+                      </div>
+                    </td>
+                    <td class="num-cell dir-ltr">۰۹۱۷۸۵۷۵۶۷۷</td>
+                    <td data-value="author" data-export="نویسنده"><span class="badge badge-soft tone-info">نویسنده</span></td>
+                    <td data-value="pending" data-export="در انتظار تأیید"><span class="badge badge-soft badge-status is-pill tone-warning">در انتظار تأیید</span></td>
+                    <td class="num-cell">۱۴۰۴/۱۰/۰۴</td>
+                    <td data-value="0">همین حالا</td>
+                    <td>
+                      <div class="cell-actions">
+                        <a href="user-details.html" class="btn btn-ghost btn-icon btn-sm" aria-label="مشاهده&zwnj;ی زهرا احمدی"><i class="bi bi-eye"></i></a>
+                        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-dt-row-action="edit" aria-label="ویرایش زهرا احمدی"><i class="bi bi-pencil"></i></button>
+                        <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف زهرا احمدی"><i class="bi bi-trash3"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-value="زهرا جعفری">
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm is-circle"><img src="assets/img/avatars/ali.svg" alt=""></span>
+                        <div><a href="user-details.html" class="user-link">زهرا جعفری</a><span class="user-sub">zahra.14@example.com</span></div>
+                      </div>
+                    </td>
+                    <td class="num-cell dir-ltr">۰۹۱۳۹۸۷۹۳۰۶</td>
+                    <td data-value="editor" data-export="ویرایشگر"><span class="badge badge-soft tone-secondary">ویرایشگر</span></td>
+                    <td data-value="pending" data-export="در انتظار تأیید"><span class="badge badge-soft badge-status is-pill tone-warning">در انتظار تأیید</span></td>
+                    <td class="num-cell">۱۴۰۳/۰۵/۱۳</td>
+                    <td data-value="1">۵ دقیقه پیش</td>
+                    <td>
+                      <div class="cell-actions">
+                        <a href="user-details.html" class="btn btn-ghost btn-icon btn-sm" aria-label="مشاهده&zwnj;ی زهرا جعفری"><i class="bi bi-eye"></i></a>
+                        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-dt-row-action="edit" aria-label="ویرایش زهرا جعفری"><i class="bi bi-pencil"></i></button>
+                        <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف زهرا جعفری"><i class="bi bi-trash3"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-value="نگار کریمی">
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm is-circle"><img src="assets/img/avatars/negar.svg" alt=""></span>
+                        <div><a href="user-details.html" class="user-link">نگار کریمی</a><span class="user-sub">negar.15@example.com</span></div>
+                      </div>
+                    </td>
+                    <td class="num-cell dir-ltr">۰۹۱۶۸۳۰۱۳۰۰</td>
+                    <td data-value="user" data-export="کاربر"><span class="badge badge-soft tone-dark">کاربر</span></td>
+                    <td data-value="active" data-export="فعال"><span class="badge badge-soft badge-status is-pill tone-success">فعال</span></td>
+                    <td class="num-cell">۱۴۰۴/۰۶/۱۲</td>
+                    <td data-value="7">۲ هفته پیش</td>
+                    <td>
+                      <div class="cell-actions">
+                        <a href="user-details.html" class="btn btn-ghost btn-icon btn-sm" aria-label="مشاهده&zwnj;ی نگار کریمی"><i class="bi bi-eye"></i></a>
+                        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-dt-row-action="edit" aria-label="ویرایش نگار کریمی"><i class="bi bi-pencil"></i></button>
+                        <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف نگار کریمی"><i class="bi bi-trash3"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-value="کاوه رحیمی">
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm is-circle"><img src="assets/img/avatars/reza.svg" alt=""></span>
+                        <div><a href="user-details.html" class="user-link">کاوه رحیمی</a><span class="user-sub">kaveh.16@example.com</span></div>
+                      </div>
+                    </td>
+                    <td class="num-cell dir-ltr">۰۹۲۳۳۹۴۸۵۲۱</td>
+                    <td data-value="editor" data-export="ویرایشگر"><span class="badge badge-soft tone-secondary">ویرایشگر</span></td>
+                    <td data-value="active" data-export="فعال"><span class="badge badge-soft badge-status is-pill tone-success">فعال</span></td>
+                    <td class="num-cell">۱۴۰۴/۰۳/۱۰</td>
+                    <td data-value="3">امروز</td>
+                    <td>
+                      <div class="cell-actions">
+                        <a href="user-details.html" class="btn btn-ghost btn-icon btn-sm" aria-label="مشاهده&zwnj;ی کاوه رحیمی"><i class="bi bi-eye"></i></a>
+                        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-dt-row-action="edit" aria-label="ویرایش کاوه رحیمی"><i class="bi bi-pencil"></i></button>
+                        <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف کاوه رحیمی"><i class="bi bi-trash3"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-value="زهرا احمدی">
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm is-circle"><img src="assets/img/avatars/maryam.svg" alt=""></span>
+                        <div><a href="user-details.html" class="user-link">زهرا احمدی</a><span class="user-sub">zahra.17@example.com</span></div>
+                      </div>
+                    </td>
+                    <td class="num-cell dir-ltr">۰۹۱۴۲۱۴۳۱۹۱</td>
+                    <td data-value="user" data-export="کاربر"><span class="badge badge-soft tone-dark">کاربر</span></td>
+                    <td data-value="banned" data-export="مسدود"><span class="badge badge-soft badge-status is-pill tone-danger">مسدود</span></td>
+                    <td class="num-cell">۱۴۰۲/۱۱/۱۳</td>
+                    <td data-value="7">۲ هفته پیش</td>
+                    <td>
+                      <div class="cell-actions">
+                        <a href="user-details.html" class="btn btn-ghost btn-icon btn-sm" aria-label="مشاهده&zwnj;ی زهرا احمدی"><i class="bi bi-eye"></i></a>
+                        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-dt-row-action="edit" aria-label="ویرایش زهرا احمدی"><i class="bi bi-pencil"></i></button>
+                        <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف زهرا احمدی"><i class="bi bi-trash3"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-value="پویا محمدی">
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm is-circle"><img src="assets/img/avatars/arash.svg" alt=""></span>
+                        <div><a href="user-details.html" class="user-link">پویا محمدی</a><span class="user-sub">pouya.18@example.com</span></div>
+                      </div>
+                    </td>
+                    <td class="num-cell dir-ltr">۰۹۲۳۷۹۶۵۸۳۷</td>
+                    <td data-value="admin" data-export="مدیر"><span class="badge badge-soft tone-primary">مدیر</span></td>
+                    <td data-value="active" data-export="فعال"><span class="badge badge-soft badge-status is-pill tone-success">فعال</span></td>
+                    <td class="num-cell">۱۴۰۳/۰۴/۲۴</td>
+                    <td data-value="6">هفته&zwnj;ی پیش</td>
+                    <td>
+                      <div class="cell-actions">
+                        <a href="user-details.html" class="btn btn-ghost btn-icon btn-sm" aria-label="مشاهده&zwnj;ی پویا محمدی"><i class="bi bi-eye"></i></a>
+                        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-dt-row-action="edit" aria-label="ویرایش پویا محمدی"><i class="bi bi-pencil"></i></button>
+                        <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف پویا محمدی"><i class="bi bi-trash3"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-value="پویا رحیمی">
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm is-circle"><img src="assets/img/avatars/sara.svg" alt=""></span>
+                        <div><a href="user-details.html" class="user-link">پویا رحیمی</a><span class="user-sub">pouya.19@example.com</span></div>
+                      </div>
+                    </td>
+                    <td class="num-cell dir-ltr">۰۹۳۵۷۳۲۲۱۷۶</td>
+                    <td data-value="author" data-export="نویسنده"><span class="badge badge-soft tone-info">نویسنده</span></td>
+                    <td data-value="active" data-export="فعال"><span class="badge badge-soft badge-status is-pill tone-success">فعال</span></td>
+                    <td class="num-cell">۱۴۰۴/۰۲/۰۵</td>
+                    <td data-value="3">امروز</td>
+                    <td>
+                      <div class="cell-actions">
+                        <a href="user-details.html" class="btn btn-ghost btn-icon btn-sm" aria-label="مشاهده&zwnj;ی پویا رحیمی"><i class="bi bi-eye"></i></a>
+                        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-dt-row-action="edit" aria-label="ویرایش پویا رحیمی"><i class="bi bi-pencil"></i></button>
+                        <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف پویا رحیمی"><i class="bi bi-trash3"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-value="نگار نوری">
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm is-circle"><img src="assets/img/avatars/ali.svg" alt=""></span>
+                        <div><a href="user-details.html" class="user-link">نگار نوری</a><span class="user-sub">negar.20@example.com</span></div>
+                      </div>
+                    </td>
+                    <td class="num-cell dir-ltr">۰۹۳۲۰۸۸۲۹۵۳</td>
+                    <td data-value="editor" data-export="ویرایشگر"><span class="badge badge-soft tone-secondary">ویرایشگر</span></td>
+                    <td data-value="banned" data-export="مسدود"><span class="badge badge-soft badge-status is-pill tone-danger">مسدود</span></td>
+                    <td class="num-cell">۱۴۰۴/۰۱/۰۳</td>
+                    <td data-value="4">دیروز</td>
+                    <td>
+                      <div class="cell-actions">
+                        <a href="user-details.html" class="btn btn-ghost btn-icon btn-sm" aria-label="مشاهده&zwnj;ی نگار نوری"><i class="bi bi-eye"></i></a>
+                        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-dt-row-action="edit" aria-label="ویرایش نگار نوری"><i class="bi bi-pencil"></i></button>
+                        <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف نگار نوری"><i class="bi bi-trash3"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-value="الهام کریمی">
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm is-circle"><img src="assets/img/avatars/negar.svg" alt=""></span>
+                        <div><a href="user-details.html" class="user-link">الهام کریمی</a><span class="user-sub">elham.21@example.com</span></div>
+                      </div>
+                    </td>
+                    <td class="num-cell dir-ltr">۰۹۱۴۹۴۹۵۲۶۹</td>
+                    <td data-value="admin" data-export="مدیر"><span class="badge badge-soft tone-primary">مدیر</span></td>
+                    <td data-value="active" data-export="فعال"><span class="badge badge-soft badge-status is-pill tone-success">فعال</span></td>
+                    <td class="num-cell">۱۴۰۳/۰۹/۱۹</td>
+                    <td data-value="2">۱ ساعت پیش</td>
+                    <td>
+                      <div class="cell-actions">
+                        <a href="user-details.html" class="btn btn-ghost btn-icon btn-sm" aria-label="مشاهده&zwnj;ی الهام کریمی"><i class="bi bi-eye"></i></a>
+                        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-dt-row-action="edit" aria-label="ویرایش الهام کریمی"><i class="bi bi-pencil"></i></button>
+                        <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف الهام کریمی"><i class="bi bi-trash3"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-value="مهدی احمدی">
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm is-circle"><img src="assets/img/avatars/reza.svg" alt=""></span>
+                        <div><a href="user-details.html" class="user-link">مهدی احمدی</a><span class="user-sub">mahdi.22@example.com</span></div>
+                      </div>
+                    </td>
+                    <td class="num-cell dir-ltr">۰۹۱۱۸۸۳۳۷۱۶</td>
+                    <td data-value="user" data-export="کاربر"><span class="badge badge-soft tone-dark">کاربر</span></td>
+                    <td data-value="banned" data-export="مسدود"><span class="badge badge-soft badge-status is-pill tone-danger">مسدود</span></td>
+                    <td class="num-cell">۱۴۰۴/۱۲/۲۳</td>
+                    <td data-value="2">۱ ساعت پیش</td>
+                    <td>
+                      <div class="cell-actions">
+                        <a href="user-details.html" class="btn btn-ghost btn-icon btn-sm" aria-label="مشاهده&zwnj;ی مهدی احمدی"><i class="bi bi-eye"></i></a>
+                        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-dt-row-action="edit" aria-label="ویرایش مهدی احمدی"><i class="bi bi-pencil"></i></button>
+                        <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف مهدی احمدی"><i class="bi bi-trash3"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-value="سارا جعفری">
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm is-circle"><img src="assets/img/avatars/maryam.svg" alt=""></span>
+                        <div><a href="user-details.html" class="user-link">سارا جعفری</a><span class="user-sub">sara.23@example.com</span></div>
+                      </div>
+                    </td>
+                    <td class="num-cell dir-ltr">۰۹۳۵۸۸۹۸۳۳۵</td>
+                    <td data-value="user" data-export="کاربر"><span class="badge badge-soft tone-dark">کاربر</span></td>
+                    <td data-value="active" data-export="فعال"><span class="badge badge-soft badge-status is-pill tone-success">فعال</span></td>
+                    <td class="num-cell">۱۴۰۲/۰۱/۲۰</td>
+                    <td data-value="1">۵ دقیقه پیش</td>
+                    <td>
+                      <div class="cell-actions">
+                        <a href="user-details.html" class="btn btn-ghost btn-icon btn-sm" aria-label="مشاهده&zwnj;ی سارا جعفری"><i class="bi bi-eye"></i></a>
+                        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-dt-row-action="edit" aria-label="ویرایش سارا جعفری"><i class="bi bi-pencil"></i></button>
+                        <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف سارا جعفری"><i class="bi bi-trash3"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-value="نگار قاسمی">
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm is-circle"><img src="assets/img/avatars/arash.svg" alt=""></span>
+                        <div><a href="user-details.html" class="user-link">نگار قاسمی</a><span class="user-sub">negar.24@example.com</span></div>
+                      </div>
+                    </td>
+                    <td class="num-cell dir-ltr">۰۹۱۲۳۸۷۱۹۲۸</td>
+                    <td data-value="author" data-export="نویسنده"><span class="badge badge-soft tone-info">نویسنده</span></td>
+                    <td data-value="active" data-export="فعال"><span class="badge badge-soft badge-status is-pill tone-success">فعال</span></td>
+                    <td class="num-cell">۱۴۰۲/۰۲/۱۵</td>
+                    <td data-value="5">۳ روز پیش</td>
+                    <td>
+                      <div class="cell-actions">
+                        <a href="user-details.html" class="btn btn-ghost btn-icon btn-sm" aria-label="مشاهده&zwnj;ی نگار قاسمی"><i class="bi bi-eye"></i></a>
+                        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-dt-row-action="edit" aria-label="ویرایش نگار قاسمی"><i class="bi bi-pencil"></i></button>
+                        <button type="button" class="btn btn-soft-red btn-icon btn-sm" data-dt-row-action="delete" aria-label="حذف نگار قاسمی"><i class="bi bi-trash3"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="dt-foot">
+              <span data-dt-info></span>
+              <label class="inline-flex items-center gap-2">نمایش
+                <select class="form-select form-select-sm" data-dt-size aria-label="تعداد در هر صفحه">
+                  <option value="10" selected>۱۰</option><option value="25">۲۵</option><option value="50">۵۰</option>
+                </select>
+              </label>
+              <nav aria-label="صفحه&zwnj;بندی کاربران"><ul class="pagination pg-clay pagination-sm mb-0" data-dt-pages></ul></nav>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- پنجره&zwnj;ی افزودن کاربر (users-list.js ردیف جدید را به جدول اضافه می&zwnj;کند) -->
+    <div class="modal modal-clay hs-overlay hidden" id="addUserModal" tabindex="-1" aria-labelledby="addUserTitle" role="dialog">
+      <div class="modal-dialog modal-dialog-centered hs-overlay-animation-target">
+        <form class="modal-content" id="addUserForm" novalidate>
+          <div class="modal-header">
+            <h3 class="modal-title" id="addUserTitle">افزودن کاربر جدید</h3>
+            <button type="button" class="btn-close" aria-label="بستن" data-hs-overlay="#addUserModal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="grid grid-cols-12 gap-4">
+              <div class="col-span-12 sm:col-span-6">
+                <label class="form-label" for="nuFirst">نام</label>
+                <input type="text" class="form-control" id="nuFirst" name="first" required>
+                <div class="invalid-feedback">نام را وارد کنید.</div>
+              </div>
+              <div class="col-span-12 sm:col-span-6">
+                <label class="form-label" for="nuLast">نام خانوادگی</label>
+                <input type="text" class="form-control" id="nuLast" name="last" required>
+                <div class="invalid-feedback">نام خانوادگی را وارد کنید.</div>
+              </div>
+              <div class="col-span-12">
+                <label class="form-label" for="nuEmail">ایمیل</label>
+                <input type="email" class="form-control" id="nuEmail" name="email" dir="ltr" placeholder="name@example.com" required>
+                <div class="invalid-feedback">ایمیل معتبر وارد کنید.</div>
+              </div>
+              <div class="col-span-12 sm:col-span-6">
+                <label class="form-label" for="nuPhone">تلفن همراه</label>
+                <input type="tel" class="form-control" id="nuPhone" name="phone" dir="ltr" placeholder="09120000000" pattern="0?9\d{9}">
+                <div class="invalid-feedback">شماره&zwnj;ی موبایل ۱۱ رقمی وارد کنید.</div>
+              </div>
+              <div class="col-span-12 sm:col-span-6">
+                <label class="form-label" for="nuRole">نقش</label>
+                <select class="form-select" id="nuRole" name="role">
+                  <option value="admin">مدیر</option>
+                  <option value="editor">ویرایشگر</option>
+                  <option value="author">نویسنده</option>
+                  <option value="user" selected>کاربر</option>
+                </select>
+              </div>
+              <div class="col-span-12">
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" role="switch" id="nuActive" name="active" checked>
+                  <label class="form-check-label" for="nuActive">حساب فعال باشد</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="nuInvite" name="invite" checked>
+                  <label class="form-check-label" for="nuInvite">ارسال ایمیل دعوت برای ساخت رمز عبور</label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-ghost" data-hs-overlay="#addUserModal">انصراف</button>
+            <button type="submit" class="btn btn-coral"><i class="bi bi-check-lg"></i> افزودن کاربر</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- toast used by App.notify() -->
+<div class="toast-container fixed bottom-0 start-0 p-4">
+  <div id="appToast" class="toast items-center" role="status" aria-live="polite" aria-atomic="true">
+    <div class="flex">
+      <div class="toast-body"><i class="bi bi-check2-circle ms-1"></i> <span id="appToastText"></span></div>
+      <button type="button" class="btn-close ms-2 m-auto" aria-label="بستن" data-toast-dismiss></button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/vendor/preline/preline.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/datatable.js"></script>
+<script src="assets/js/users-list.js"></script>
+</body>
+</html>

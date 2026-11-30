@@ -1,0 +1,77 @@
+/* =========================================================
+   app.css - Tailwind CSS entry file
+   ---------------------------------------------------------
+   Build (see README):  npm run build      -> assets/css/app.css
+                        npm run dev        -> rebuild on every save
+   Every page links the single built file assets/css/app.css.
+
+   Layers (later wins, utilities always win):
+     base        preflight + base.css (typography defaults)
+     components  ui.css -> style.css -> components.css -> apps.css -> auth.css
+     utilities   Tailwind classes used in the HTML (flex, gap-4, md:col-span-6 ...)
+   ========================================================= */
+@import "tailwindcss";
+
+/* Files Tailwind scans for class names */
+@source "../../*.html";
+@source "../../assets/js";
+@source not "../../assets/vendor";
+/* classes only added by scripts (Preline, toasts) */
+@source inline("hidden block opacity-0");
+
+/* Preline UI state variants: hs-dropdown-open: hs-overlay-open: hs-collapse-open: hs-accordion-active: ... */
+@import "./preline-variants.css";
+
+/* Dark mode follows the template's switch: <html data-theme="dark"> (dark:bg-... utilities) */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------- Theme ----------
+   Breakpoints match the layout: sm 576 | md 768 | lg 992 | xl 1200 | 2xl 1400.
+   Colours point at the template tokens (style.css), so utilities such as
+   bg-panel, text-soft, border-line or shadow-clay follow light/dark mode. */
+@theme {
+  --breakpoint-sm: 576px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 992px;
+  --breakpoint-xl: 1200px;
+  --breakpoint-2xl: 1400px;
+
+  --font-sans: "Vazirmatn", Tahoma, system-ui, sans-serif;
+}
+
+@theme inline {
+  --color-page: var(--c-page);
+  --color-shell: var(--c-shell);
+  --color-panel: var(--c-panel);
+  --color-raised: var(--c-raised);
+  --color-hover: var(--c-hover);
+  --color-active: var(--c-active);
+  --color-track: var(--c-track);
+  --color-line: var(--c-line);
+  --color-ink: var(--c-text);
+  --color-soft: var(--c-text-soft);
+  --color-positive: var(--c-positive);
+  --color-green: var(--c-green);
+  --color-green-dk: var(--c-green-dk);
+  --color-coral: var(--c-coral);
+  --color-coral-dk: var(--c-coral-dk);
+  --color-gold: var(--c-gold);
+  --color-danger: var(--c-danger);
+  --color-info: var(--c-info);
+
+  --radius-clay-md: var(--r-md);
+  --radius-clay-lg: var(--r-lg);
+  --radius-clay-xl: var(--r-xl);
+
+  --shadow-clay: var(--sh-clay);
+  --shadow-soft: var(--sh-soft);
+  --shadow-btn: var(--sh-btn);
+}
+
+@import "./base.css" layer(base);
+
+@import "./ui.css" layer(components);
+@import "./style.css" layer(components);
+@import "./components.css" layer(components);
+@import "./apps.css" layer(components);
+@import "./auth.css" layer(components);

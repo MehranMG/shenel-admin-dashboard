@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="کیت رابط کاربری - پاپ&zwnj;اوور و راهنمای ابزار (Popover / Tooltip): پایه، جهت&zwnj;ها، بستن با کلیک بیرون، هاور، محتوای غنی و راهنمای ابزار.">
+  <title>پاپ&zwnj;اوورها | پنل مدیریت</title>
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <!-- theme first: applies light/dark before paint (no flash) -->
+  <script src="assets/js/theme.js"></script>
+
+  <!-- vendor (all local - works offline; see assets/vendor) -->
+  <link href="assets/vendor/vazirmatn/vazirmatn.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- template styles: Tailwind CSS build of src/css (see README -> Build) -->
+  <link href="assets/css/app.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ============ سایدبار ============ -->
+  <aside class="sidebar hs-overlay hidden lg:flex [--auto-close:992]" tabindex="-1" id="sidebar" aria-label="منوی اصلی">
+    <div class="offcanvas-header lg:hidden pb-0">
+      <button type="button" class="btn-close me-auto" aria-label="بستن" data-hs-overlay="#sidebar"></button>
+    </div>
+
+    <div class="sidebar-inner">
+      <div class="profile text-center">
+        <div class="avatar-ring mx-auto">
+          <img src="assets/img/avatar.jpg" alt="آواتار میا" class="avatar-img">
+        </div>
+        <h2 class="profile-hello">سلام، میا! <span aria-hidden="true">👋</span></h2>
+      </div>
+
+      <!-- منوی سایدبار -->
+      <nav class="side-nav">
+        <a href="index.html" class="side-link"><i class="bi bi-house-door-fill ic-green"></i><span>داشبورد</span></a>
+        <button class="side-link side-toggle hs-collapse-toggle" aria-expanded="false" aria-controls="navUsers" type="button" data-hs-collapse="#navUsers">
+          <i class="bi bi-people-fill ic-green"></i><span>کاربران</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </button>
+        <div id="navUsers" class="hs-collapse hidden">
+          <div class="side-sub">
+            <a href="users-list.html" class="side-sublink"><i class="bi bi-list-ul"></i><span>لیست کاربران</span></a>
+            <a href="profile.html" class="side-sublink"><i class="bi bi-person-circle"></i><span>پروفایل من</span></a>
+            <a href="user-details.html" class="side-sublink"><i class="bi bi-person-vcard"></i><span>جزئیات کاربر</span></a>
+          </div>
+        </div>
+        <button class="side-link side-toggle hs-collapse-toggle" aria-expanded="false" aria-controls="navOrders" type="button" data-hs-collapse="#navOrders">
+          <i class="bi bi-bag-check-fill ic-green"></i><span>سفارش&zwnj;ها</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </button>
+        <div id="navOrders" class="hs-collapse hidden">
+          <div class="side-sub">
+            <a href="orders.html" class="side-sublink"><i class="bi bi-list-check"></i><span>لیست سفارش&zwnj;ها</span></a>
+            <a href="invoice.html" class="side-sublink"><i class="bi bi-receipt"></i><span>فاکتور</span></a>
+          </div>
+        </div>
+        <a href="products.html" class="side-link"><i class="bi bi-box-seam-fill ic-green"></i><span>محصولات</span></a>
+        <a href="reports.html" class="side-link"><i class="bi bi-graph-up-arrow ic-green"></i><span>گزارش&zwnj;ها</span></a>
+        <button class="side-link side-toggle hs-collapse-toggle open" aria-expanded="true" aria-controls="navUiBasic" type="button" data-hs-collapse="#navUiBasic">
+          <i class="bi bi-grid-1x2-fill ic-green"></i><span>رابط کاربری پایه</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </button>
+        <div id="navUiBasic" class="hs-collapse open">
+          <div class="side-sub">
+            <a href="buttons.html" class="side-sublink"><i class="bi bi-ui-radios"></i><span>دکمه&zwnj;ها</span></a>
+            <a href="alerts.html" class="side-sublink"><i class="bi bi-exclamation-octagon-fill"></i><span>هشدارها</span></a>
+            <a href="toasts.html" class="side-sublink"><i class="bi bi-chat-left-dots-fill"></i><span>اعلان&zwnj;های موقت</span></a>
+            <a href="badges.html" class="side-sublink"><i class="bi bi-tags-fill"></i><span>نشان&zwnj;ها</span></a>
+            <a href="cards.html" class="side-sublink"><i class="bi bi-postcard-fill"></i><span>کارت&zwnj;ها</span></a>
+            <a href="tabs.html" class="side-sublink"><i class="bi bi-segmented-nav"></i><span>تب&zwnj;ها</span></a>
+            <a href="breadcrumb.html" class="side-sublink"><i class="bi bi-signpost-split-fill"></i><span>نشانگر صفحات</span></a>
+            <a href="pagination.html" class="side-sublink"><i class="bi bi-123"></i><span>صفحه&zwnj;بندی</span></a>
+            <a href="collapse.html" class="side-sublink"><i class="bi bi-arrows-collapse-vertical"></i><span>جمع&zwnj;شونده</span></a>
+            <a href="accordion.html" class="side-sublink"><i class="bi bi-chevron-bar-expand"></i><span>آکاردئون</span></a>
+            <a href="dropdown.html" class="side-sublink"><i class="bi bi-menu-button-wide-fill"></i><span>منوی کشویی</span></a>
+            <a href="modal.html" class="side-sublink"><i class="bi bi-window-stack"></i><span>پنجره&zwnj;ی مودال</span></a>
+            <a href="offcanvas.html" class="side-sublink"><i class="bi bi-layout-sidebar-inset-reverse"></i><span>پنل کناری</span></a>
+            <a href="popovers.html" class="side-sublink active" aria-current="page"><i class="bi bi-chat-square-text-fill"></i><span>پاپ&zwnj;اوورها</span></a>
+            <a href="tooltips.html" class="side-sublink"><i class="bi bi-info-square-fill"></i><span>راهنمای ابزار</span></a>
+            <a href="progress.html" class="side-sublink"><i class="bi bi-bar-chart-steps"></i><span>نوار پیشرفت</span></a>
+            <a href="spinners.html" class="side-sublink"><i class="bi bi-arrow-repeat"></i><span>نشانگر بارگذاری</span></a>
+            <a href="placeholders.html" class="side-sublink"><i class="bi bi-hourglass-split"></i><span>جانگهدارها</span></a>
+            <a href="avatars.html" class="side-sublink"><i class="bi bi-person-circle"></i><span>آواتارها</span></a>
+          </div>
+        </div>
+        <button class="side-link side-toggle hs-collapse-toggle" aria-expanded="false" aria-controls="navForms" type="button" data-hs-collapse="#navForms">
+          <i class="bi bi-ui-checks ic-green"></i><span>فرم&zwnj;ها</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </button>
+        <div id="navForms" class="hs-collapse hidden">
+          <div class="side-sub">
+            <a href="forms-basic.html" class="side-sublink"><i class="bi bi-input-cursor-text"></i><span>عناصر پایه فرم</span></a>
+            <a href="datepicker.html" class="side-sublink"><i class="bi bi-calendar3"></i><span>انتخاب تاریخ</span></a>
+            <a href="forms-editors.html" class="side-sublink"><i class="bi bi-pencil-square"></i><span>ویرایشگر متن</span></a>
+          </div>
+        </div>
+        <button class="side-link side-toggle hs-collapse-toggle" aria-expanded="false" aria-controls="navTables" type="button" data-hs-collapse="#navTables">
+          <i class="bi bi-table ic-green"></i><span>جدول&zwnj;ها</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </button>
+        <div id="navTables" class="hs-collapse hidden">
+          <div class="side-sub">
+            <a href="tables-basic.html" class="side-sublink"><i class="bi bi-table"></i><span>جدول&zwnj;های ساده</span></a>
+            <a href="tables-advanced.html" class="side-sublink"><i class="bi bi-grid-3x3-gap-fill"></i><span>جدول&zwnj;های پیشرفته</span></a>
+          </div>
+        </div>
+        <button class="side-link side-toggle hs-collapse-toggle" aria-expanded="false" aria-controls="navPages" type="button" data-hs-collapse="#navPages">
+          <i class="bi bi-layers-fill ic-green"></i><span>صفحه&zwnj;های نمونه</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </button>
+        <div id="navPages" class="hs-collapse hidden">
+          <div class="side-sub">
+            <a href="pricing.html" class="side-sublink"><i class="bi bi-gem"></i><span>قیمت&zwnj;گذاری</span></a>
+            <a href="help.html" class="side-sublink"><i class="bi bi-question-circle-fill"></i><span>راهنما و پشتیبانی</span></a>
+            <a href="login.html" class="side-sublink"><i class="bi bi-box-arrow-in-left"></i><span>ورود</span></a>
+            <a href="register.html" class="side-sublink"><i class="bi bi-person-plus-fill"></i><span>ثبت&zwnj;نام</span></a>
+            <a href="forgot-password.html" class="side-sublink"><i class="bi bi-key-fill"></i><span>فراموشی رمز</span></a>
+            <a href="404.html" class="side-sublink"><i class="bi bi-exclamation-triangle-fill"></i><span>خطای ۴۰۴</span></a>
+          </div>
+        </div>
+        <a href="charts.html" class="side-link"><i class="bi bi-pie-chart-fill ic-green"></i><span>نمودارها</span></a>
+        <button class="side-link side-toggle hs-collapse-toggle" aria-expanded="false" aria-controls="navApps" type="button" data-hs-collapse="#navApps">
+          <i class="bi bi-grid-3x3-gap-fill ic-green"></i><span>اپلیکیشن&zwnj;ها</span><i class="bi bi-chevron-down toggle-chevron side-caret"></i>
+        </button>
+        <div id="navApps" class="hs-collapse hidden">
+          <div class="side-sub">
+            <a href="inbox.html" class="side-sublink"><i class="bi bi-envelope-fill"></i><span>صندوق پیام</span></a>
+            <a href="calendar.html" class="side-sublink"><i class="bi bi-calendar3"></i><span>تقویم</span></a>
+            <a href="notifications.html" class="side-sublink"><i class="bi bi-bell-fill"></i><span>اعلان&zwnj;ها</span></a>
+          </div>
+        </div>
+        <a href="settings.html" class="side-link"><i class="bi bi-gear-fill ic-green"></i><span>تنظیمات</span></a>
+      </nav>
+
+      <div class="premium-card text-center">
+        <img src="assets/img/crown.jpg" alt="" class="premium-crown">
+        <h3>سفارش قالب</h3>
+        <p>این قالب را برای پروژه&zwnj;ی خود تهیه کنید!</p>
+        <a href="pricing.html" class="btn btn-coral btn-sm">خرید</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ محتوای اصلی ============ -->
+  <main class="main">
+
+    <!-- ============ نوار بالا ============ -->
+    <header class="topbar">
+      <button class="icon-btn lg:hidden" type="button" aria-controls="sidebar" aria-label="باز کردن منو" data-hs-overlay="#sidebar" aria-haspopup="dialog" aria-expanded="false">
+        <i class="bi bi-list"></i>
+      </button>
+
+      <h1 class="page-title">پاپ&zwnj;اوورها</h1>
+
+      <form class="search-box" role="search" onsubmit="return false">
+        <i class="bi bi-search"></i>
+        <input type="search" placeholder="جستجو..." aria-label="جستجو">
+      </form>
+
+      <div class="topbar-actions">
+
+        <!-- تم روشن / تیره (theme.js) -->
+        <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="تغییر به تم تیره" title="تم تیره">
+          <i class="bi bi-moon-stars-fill ic-moon"></i>
+        </button>
+
+        <!-- اعلان&zwnj;ها: هر .notif-item.unread یکی به شمارنده اضافه می&zwnj;کند (app.js) -->
+        <div class="hs-dropdown relative [--placement:bottom-right] [--offset:12] [--auto-close:inside]">
+          <button class="hs-dropdown-toggle icon-btn" type="button" id="notifBtn" aria-expanded="false" aria-label="اعلان&zwnj;ها" aria-haspopup="menu">
+            <i class="bi bi-bell-fill ic-gold"></i>
+            <span class="badge-dot" id="notifBadge"></span>
+          </button>
+          <div class="hs-dropdown-menu dropdown-menu menu-clay notif-menu hidden" aria-labelledby="notifBtn">
+            <div class="menu-head">
+              <strong>اعلان&zwnj;ها</strong>
+              <span class="menu-count" id="notifCount"></span>
+              <button type="button" class="menu-link js-mark-all">خواندن همه</button>
+            </div>
+            <ul class="notif-list">
+            <li>
+              <a href="users-list.html" class="dropdown-item notif-item unread">
+                <span class="notif-icon tone-primary"><i class="bi bi-person-plus-fill"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text">کاربر جدید <b>سارا رحیمی</b> ثبت&zwnj;نام کرد.</span>
+                  <time>۵ دقیقه پیش</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="orders.html" class="dropdown-item notif-item unread">
+                <span class="notif-icon tone-success"><i class="bi bi-bag-check-fill"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text">سفارش <b>#۱۰۴۸</b> با موفقیت پرداخت شد.</span>
+                  <time>۱ ساعت پیش</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="settings.html" class="dropdown-item notif-item unread">
+                <span class="notif-icon tone-warning"><i class="bi bi-hdd-fill"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text">فضای ذخیره&zwnj;سازی سرور به <b>۸۵٪</b> رسیده است.</span>
+                  <time>امروز</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="reports.html" class="dropdown-item notif-item">
+                <span class="notif-icon tone-info"><i class="bi bi-chat-left-text-fill"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text"><b>علی مرادی</b> روی گزارش ماهانه نظر داد.</span>
+                  <time>دیروز</time>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="settings.html" class="dropdown-item notif-item">
+                <span class="notif-icon tone-secondary"><i class="bi bi-check2-circle"></i></span>
+                <span class="notif-body">
+                  <span class="notif-text">پشتیبان&zwnj;گیری خودکار هفتگی انجام شد.</span>
+                  <time>۲ روز پیش</time>
+                </span>
+              </a>
+            </li>
+            </ul>
+            <p class="notif-empty" hidden><i class="bi bi-check2-all"></i> همه&zwnj;ی اعلان&zwnj;ها خوانده شد.</p>
+            <a href="notifications.html" class="menu-foot">مشاهده&zwnj;ی همه&zwnj;ی اعلان&zwnj;ها <i class="bi bi-arrow-left"></i></a>
+          </div>
+        </div>
+
+        <!-- پروفایل -->
+        <div class="hs-dropdown relative [--placement:bottom-right] [--offset:12]">
+          <button class="hs-dropdown-toggle icon-btn icon-btn-green" type="button" id="profileBtn" aria-expanded="false" aria-label="حساب کاربری" aria-haspopup="menu">
+            <i class="bi bi-person-fill"></i>
+          </button>
+          <div class="hs-dropdown-menu dropdown-menu menu-clay profile-menu hidden" aria-labelledby="profileBtn">
+            <div class="profile-card">
+              <img src="assets/img/avatar.jpg" alt="" class="profile-card-img">
+              <div class="profile-card-info">
+                <strong>میا رضایی</strong>
+                <span>mia@example.com</span>
+              </div>
+              <span class="plan-pill">رایگان</span>
+            </div>
+            <ul class="menu-list">
+              <li><a href="profile.html" class="dropdown-item menu-item"><i class="bi bi-person"></i> پروفایل من</a></li>
+              <li><a href="inbox.html" class="dropdown-item menu-item"><i class="bi bi-envelope"></i> پیام&zwnj;ها</a></li>
+              <li><a href="settings.html" class="dropdown-item menu-item"><i class="bi bi-gear"></i> تنظیمات</a></li>
+              <li><a href="pricing.html" class="dropdown-item menu-item menu-item-accent"><i class="bi bi-gem"></i> ارتقا به نسخه&zwnj;ی حرفه&zwnj;ای</a></li>
+              <li><a href="help.html" class="dropdown-item menu-item"><i class="bi bi-question-circle"></i> راهنما و پشتیبانی</a></li>
+              <li><hr class="menu-sep"></li>
+              <li><a href="login.html" class="dropdown-item menu-item menu-item-danger"><i class="bi bi-box-arrow-left"></i> خروج از حساب</a></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </header>
+    <!-- معرفی صفحه -->
+    <section class="page-intro">
+      <span class="intro-icon intro-coral"><i class="bi bi-chat-square-text-fill"></i></span>
+      <p>پنجره&zwnj;ی کوچک توضیح کنار یک عنصر - برای راهنما، جزئیات بیشتر یا اطلاعات کاربر، بدون شلوغ کردن صفحه.</p>
+      <nav class="crumbs" aria-label="مسیر صفحه">
+        <a href="index.html">داشبورد</a><i class="bi bi-chevron-left"></i><span>رابط کاربری پایه</span><i class="bi bi-chevron-left"></i><span aria-current="page">پاپ&zwnj;اوورها</span>
+      </nav>
+    </section>
+
+    <div class="grid grid-cols-12 gap-4 xl:gap-6">
+
+      <!-- ۱. پایه -->
+      <div class="col-span-12 xl:col-span-6">
+        <section class="panel kit-panel h-full">
+          <div class="panel-head">
+            <div>
+              <h2>مثال پایه</h2>
+              <p>دکمه با کلاس <code>.hs-tooltip</code> و <code>[--trigger:click]</code>؛ عنوان در <code>.popover-header</code> و متن در <code>.popover-body</code> داخل <code>.hs-tooltip-content.popover</code>. Preline خودش فعالشان می&zwnj;کند.</p>
+            </div>
+            <div class="flex gap-2">
+              <button class="pill-btn code-toggle" type="button" aria-expanded="false"><i class="bi bi-code-slash"></i> کد</button>
+            </div>
+          </div>
+          <div class="demo">
+            <div class="pop-demo">
+              <button type="button" class="hs-tooltip [--placement:top] [--scope:window] [--trigger:click] btn btn-coral">نمایش پاپ&zwnj;اوور<span class="hs-tooltip-content hidden popover popover-clay" role="tooltip"><span class="popover-header">عنوان پاپ&zwnj;اوور</span><span class="popover-body">این یک پاپ&zwnj;اوور ساده است. با کلیک دوباره روی دکمه بسته می&zwnj;شود.</span></span></button>
+              <button type="button" class="hs-tooltip [--placement:top] [--scope:window] [--trigger:click] btn btn-outline-clay">بدون عنوان<span class="hs-tooltip-content hidden popover popover-clay" role="tooltip"><span class="popover-body">فقط متن، بدون عنوان.</span></span></button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ۲. جهت&zwnj;ها -->
+      <div class="col-span-12 xl:col-span-6">
+        <section class="panel kit-panel h-full">
+          <div class="panel-head">
+            <div>
+              <h2>جهت&zwnj;ها</h2>
+              <p>جهت با کلاس <code>[--placement:...]</code>: <code>top</code>، <code>right</code>، <code>bottom</code> و <code>left</code> (همان سمتی که روی صفحه می&zwnj;بینید). اگر جا نباشد، خودکار جهت مخالف را انتخاب می&zwnj;کند.</p>
+            </div>
+            <div class="flex gap-2">
+              <button class="pill-btn code-toggle" type="button" aria-expanded="false"><i class="bi bi-code-slash"></i> کد</button>
+            </div>
+          </div>
+          <div class="demo">
+            <div class="pop-demo justify-center">
+              <button type="button" class="hs-tooltip [--placement:top] [--scope:window] [--trigger:click] btn btn-clay"><i class="bi bi-arrow-up"></i> بالا<span class="hs-tooltip-content hidden popover popover-clay" role="tooltip"><span class="popover-header">پاپ&zwnj;اوور بالا</span><span class="popover-body">این پاپ&zwnj;اوور سمت بالا باز می&zwnj;شود.</span></span></button>
+              <button type="button" class="hs-tooltip [--placement:right] [--scope:window] [--trigger:click] btn btn-clay"><i class="bi bi-arrow-right"></i> راست<span class="hs-tooltip-content hidden popover popover-clay" role="tooltip"><span class="popover-header">پاپ&zwnj;اوور راست</span><span class="popover-body">این پاپ&zwnj;اوور سمت راست باز می&zwnj;شود.</span></span></button>
+              <button type="button" class="hs-tooltip [--placement:bottom] [--scope:window] [--trigger:click] btn btn-clay"><i class="bi bi-arrow-down"></i> پایین<span class="hs-tooltip-content hidden popover popover-clay" role="tooltip"><span class="popover-header">پاپ&zwnj;اوور پایین</span><span class="popover-body">این پاپ&zwnj;اوور سمت پایین باز می&zwnj;شود.</span></span></button>
+              <button type="button" class="hs-tooltip [--placement:left] [--scope:window] [--trigger:click] btn btn-clay"><i class="bi bi-arrow-left"></i> چپ<span class="hs-tooltip-content hidden popover popover-clay" role="tooltip"><span class="popover-header">پاپ&zwnj;اوور چپ</span><span class="popover-body">این پاپ&zwnj;اوور سمت چپ باز می&zwnj;شود.</span></span></button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ۳. رفتار -->
+      <div class="col-span-12 xl:col-span-6">
+        <section class="panel kit-panel h-full">
+          <div class="panel-head">
+            <div>
+              <h2>رفتار باز و بسته شدن</h2>
+              <p>با کلاس <code>[--trigger:...]</code>: <code>focus</code> (با کلیک بیرون بسته می&zwnj;شود - روی <code>&lt;a tabindex="0"&gt;</code>)، <code>hover</code>؛ برای دکمه&zwnj;ی غیرفعال، پاپ&zwnj;اوور را روی یک <code>span</code> دربرگیرنده بگذارید.</p>
+            </div>
+            <div class="flex gap-2">
+              <button class="pill-btn code-toggle" type="button" aria-expanded="false"><i class="bi bi-code-slash"></i> کد</button>
+            </div>
+          </div>
+          <div class="demo">
+            <div class="pop-demo">
+              <a tabindex="0" class="hs-tooltip [--placement:top] [--scope:window] [--trigger:focus] btn btn-green" role="button">کلیک بیرون می&zwnj;بندد<span class="hs-tooltip-content hidden popover popover-clay" role="tooltip"><span class="popover-header">بستن با کلیک بیرون</span><span class="popover-body">هر جای دیگر صفحه کلیک کنید تا بسته شود.</span></span></a>
+              <button type="button" class="hs-tooltip [--placement:top] [--scope:window] btn btn-soft-blue">با هاور<span class="hs-tooltip-content hidden popover popover-clay" role="tooltip"><span class="popover-header">روی هاور</span><span class="popover-body">با بردن ماوس روی دکمه نمایش داده می&zwnj;شود.</span></span></button>
+              <span class="hs-tooltip [--placement:top] [--scope:window] inline-block" tabindex="0">
+                <button class="btn btn-clay" type="button" disabled>دکمه&zwnj;ی غیرفعال</button>
+              <span class="hs-tooltip-content hidden popover popover-clay" role="tooltip"><span class="popover-body">این دکمه غیرفعال است؛ پاپ&zwnj;اوور روی عنصر دربرگیرنده است.</span></span></span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ۴. محتوای غنی -->
+      <div class="col-span-12 xl:col-span-6">
+        <section class="panel kit-panel h-full">
+          <div class="panel-head">
+            <div>
+              <h2>محتوای غنی و راهنمای فرم</h2>
+              <p>کارت کاربر با عکس و دکمه (HTML از یک <code>&lt;template&gt;</code> با <code>data-template</code> روی <code>.popover-body</code>) و آیکون راهنما کنار برچسب فرم.</p>
+            </div>
+            <div class="flex gap-2">
+              <button class="pill-btn code-toggle" type="button" aria-expanded="false"><i class="bi bi-code-slash"></i> کد</button>
+            </div>
+          </div>
+          <div class="demo">
+            <div class="w-full">
+              <p class="help-text mb-4">
+                این وظیفه را
+                <a href="#" class="hs-tooltip [--placement:top] [--scope:window] term">سارا رحیمی<span class="hs-tooltip-content hidden popover popover-clay" role="tooltip"><span class="popover-body" data-template="tplUserCard"></span></span></a>
+                ایجاد کرده است.
+              </p>
+              <label class="form-label-clay flex items-center gap-2" for="apiKey">
+                کلید API
+                <button type="button" class="hs-tooltip [--placement:top] [--scope:window] [--trigger:focus] info-dot" aria-label="راهنمای کلید API"><i class="bi bi-question-circle-fill"></i><span class="hs-tooltip-content hidden popover popover-clay" role="tooltip"><span class="popover-header">کلید API چیست؟</span><span class="popover-body">کدی که برنامه&zwnj;های دیگر با آن به حساب شما دسترسی پیدا می&zwnj;کنند. آن را با کسی به اشتراک نگذارید.</span></span></button>
+              </label>
+              <input type="text" class="form-control form-control-clay" id="apiKey" value="sk_live_••••••••••••" dir="ltr" readonly>
+              <template id="tplUserCard">
+                <div class="popover-user">
+                  <img src="assets/img/avatars/sara.svg" alt="">
+                  <div><strong>سارا رحیمی</strong><small>طراح رابط کاربری، تهران</small></div>
+                </div>
+                <div class="popover-stats"><span><b>۲۴</b> پروژه</span><span><b>۱۸۶</b> وظیفه</span><span><b>۳۲۰</b> دنبال&zwnj;کننده</span></div>
+                <a href="#" class="btn btn-coral btn-sm w-full">مشاهده&zwnj;ی پروفایل</a>
+              </template>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ۵. راهنمای ابزار -->
+      <div class="col-span-12 xl:col-span-6">
+        <section class="panel kit-panel h-full">
+          <div class="panel-head">
+            <div>
+              <h2>راهنمای ابزار (Tooltip)</h2>
+              <p>متن کوتاه روی هاور یا فوکوس با <code>.hs-tooltip</code> - مناسب دکمه&zwnj;های فقط&zwnj;آیکون (کنارش <code>aria-label</code> هم بگذارید).</p>
+            </div>
+            <div class="flex gap-2">
+              <button class="pill-btn code-toggle" type="button" aria-expanded="false"><i class="bi bi-code-slash"></i> کد</button>
+            </div>
+          </div>
+          <div class="demo">
+            <div class="pg-demo">
+            <div class="pop-demo justify-center">
+              <button type="button" class="hs-tooltip [--placement:top] [--scope:window] btn btn-clay">بالا<span class="hs-tooltip-content hidden tooltip tooltip-clay" role="tooltip"><span class="tooltip-inner">راهنمای بالا</span></span></button>
+              <button type="button" class="hs-tooltip [--placement:right] [--scope:window] btn btn-clay">راست<span class="hs-tooltip-content hidden tooltip tooltip-clay" role="tooltip"><span class="tooltip-inner">راهنمای راست</span></span></button>
+              <button type="button" class="hs-tooltip [--placement:bottom] [--scope:window] btn btn-clay">پایین<span class="hs-tooltip-content hidden tooltip tooltip-clay" role="tooltip"><span class="tooltip-inner">راهنمای پایین</span></span></button>
+              <button type="button" class="hs-tooltip [--placement:left] [--scope:window] btn btn-clay">چپ<span class="hs-tooltip-content hidden tooltip tooltip-clay" role="tooltip"><span class="tooltip-inner">راهنمای چپ</span></span></button>
+            </div>
+            <div class="pop-demo">
+              <div class="join" role="toolbar" aria-label="ابزار ویرایش">
+                <button type="button" class="hs-tooltip [--placement:top] [--scope:window] btn btn-icon" aria-label="پررنگ"><i class="bi bi-type-bold"></i><span class="hs-tooltip-content hidden tooltip tooltip-clay" role="tooltip"><span class="tooltip-inner">پررنگ (Ctrl+B)</span></span></button>
+                <button type="button" class="hs-tooltip [--placement:top] [--scope:window] btn btn-icon" aria-label="کج"><i class="bi bi-type-italic"></i><span class="hs-tooltip-content hidden tooltip tooltip-clay" role="tooltip"><span class="tooltip-inner">کج (Ctrl+I)</span></span></button>
+                <button type="button" class="hs-tooltip [--placement:top] [--scope:window] btn btn-icon" aria-label="لینک"><i class="bi bi-link-45deg"></i><span class="hs-tooltip-content hidden tooltip tooltip-clay" role="tooltip"><span class="tooltip-inner">لینک</span></span></button>
+                <button type="button" class="hs-tooltip [--placement:top] [--scope:window] btn btn-icon" aria-label="تصویر"><i class="bi bi-image"></i><span class="hs-tooltip-content hidden tooltip tooltip-clay" role="tooltip"><span class="tooltip-inner">تصویر</span></span></button>
+              </div>
+              <p class="help-text mb-0">قالب بر پایه&zwnj;ی <abbr class="hs-tooltip [--placement:top] [--scope:window]">Tailwind CSS<span class="hs-tooltip-content hidden tooltip tooltip-clay" role="tooltip"><span class="tooltip-inner">یک فریم&zwnj;ورک CSS بر پایه&zwnj;ی کلاس&zwnj;های کاربردی</span></span></abbr> ساخته شده است.</p>
+            </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ۶. رنگ -->
+      <div class="col-span-12 xl:col-span-6">
+        <section class="panel kit-panel h-full">
+          <div class="panel-head">
+            <div>
+              <h2>رنگ عنوان</h2>
+              <p>با افزودن کلاس رنگ به <code>.hs-tooltip-content</code> (مثلاً <code>popover-clay is-tone tone-success</code>) عنوان رنگی می&zwnj;شود.</p>
+            </div>
+            <div class="flex gap-2">
+              <button class="pill-btn code-toggle" type="button" aria-expanded="false"><i class="bi bi-code-slash"></i> کد</button>
+            </div>
+          </div>
+          <div class="demo">
+            <div class="pop-demo">
+              <button type="button" class="hs-tooltip [--placement:top] [--scope:window] [--trigger:click] btn btn-soft-peach">اصلی<span class="hs-tooltip-content hidden popover popover-clay is-tone tone-primary" role="tooltip"><span class="popover-header">عنوان اصلی</span><span class="popover-body">متن نمونه برای پاپ&zwnj;اوور اصلی.</span></span></button>
+              <button type="button" class="hs-tooltip [--placement:top] [--scope:window] [--trigger:click] btn btn-soft-green">موفقیت<span class="hs-tooltip-content hidden popover popover-clay is-tone tone-success" role="tooltip"><span class="popover-header">عنوان موفقیت</span><span class="popover-body">متن نمونه برای پاپ&zwnj;اوور موفقیت.</span></span></button>
+              <button type="button" class="hs-tooltip [--placement:top] [--scope:window] [--trigger:click] btn btn-soft-yellow">هشدار<span class="hs-tooltip-content hidden popover popover-clay is-tone tone-warning" role="tooltip"><span class="popover-header">عنوان هشدار</span><span class="popover-body">متن نمونه برای پاپ&zwnj;اوور هشدار.</span></span></button>
+              <button type="button" class="hs-tooltip [--placement:top] [--scope:window] [--trigger:click] btn btn-soft-red">خطر<span class="hs-tooltip-content hidden popover popover-clay is-tone tone-danger" role="tooltip"><span class="popover-header">عنوان خطر</span><span class="popover-body">متن نمونه برای پاپ&zwnj;اوور خطر.</span></span></button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- toast used by App.notify() -->
+<div class="toast-container fixed bottom-0 start-0 p-4">
+  <div id="appToast" class="toast items-center" role="status" aria-live="polite" aria-atomic="true">
+    <div class="flex">
+      <div class="toast-body"><i class="bi bi-check2-circle ms-1"></i> <span id="appToastText"></span></div>
+      <button type="button" class="btn-close ms-2 m-auto" aria-label="بستن" data-toast-dismiss></button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/vendor/preline/preline.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/ui-kit.js"></script>
+<script src="assets/js/popovers.js"></script>
+</body>
+</html>

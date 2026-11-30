@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="صفحه&zwnj;ی ثبت&zwnj;نام در پنل مدیریت">
+  <title>ثبت&zwnj;نام | پنل مدیریت</title>
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <!-- theme first: applies light/dark before paint (no flash) -->
+  <script src="assets/js/theme.js"></script>
+
+  <!-- vendor (all local - works offline; see assets/vendor) -->
+  <link href="assets/vendor/vazirmatn/vazirmatn.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- template styles (auth.css only on login / register / forgot-password) -->
+  <link href="assets/css/app.css" rel="stylesheet">
+  
+</head>
+<body>
+
+<!-- صفحه&zwnj;های ورود بدون سایدبار و هدر هستند: ستون فرم + ستون تصویر -->
+<div class="auth-shell">
+
+  <!-- ============ ستون فرم ============ -->
+  <main class="auth-main">
+    <div class="auth-top">
+      <a href="index.html" class="auth-brand"><span class="brand-mark"><i class="bi bi-flower1"></i></span> شنل</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="تغییر به تم تیره" title="تم تیره">
+        <i class="bi bi-moon-stars-fill ic-moon"></i>
+      </button>
+    </div>
+
+    <div class="auth-content">
+      <h1 class="auth-title">ساخت حساب جدید</h1>
+      <p class="auth-lead">چند ثانیه بیشتر طول نمی&zwnj;کشد. اطلاعات زیر را کامل کنید.</p>
+
+      <form class="auth-form js-auth-form" action="#" method="post" novalidate data-success="حساب شما ساخته شد" data-redirect="login.html">
+        <div class="mb-4">
+          <label class="form-label-clay" for="regName">نام و نام خانوادگی</label>
+          <div class="field">
+            <i class="bi bi-person field-icon"></i>
+            <input type="text" class="form-control field-input" id="regName" name="name" placeholder="مثلاً سارا محمدی" autocomplete="name" minlength="3" required>
+          </div>
+          <div class="invalid-feedback">نام خود را وارد کنید (حداقل ۳ حرف).</div>
+        </div>
+        <div class="mb-4">
+          <label class="form-label-clay" for="regEmail">ایمیل</label>
+          <div class="field">
+            <i class="bi bi-envelope field-icon"></i>
+            <input type="email" class="form-control field-input" id="regEmail" name="email" dir="ltr" placeholder="name@example.com" autocomplete="email" required>
+          </div>
+          <div class="invalid-feedback">یک ایمیل معتبر وارد کنید.</div>
+        </div>
+        <div class="mb-4">
+          <label class="form-label-clay" for="regPass">رمز عبور</label>
+          <div class="field">
+            <i class="bi bi-lock field-icon"></i>
+            <input type="password" class="form-control field-input" id="regPass" name="regPass" dir="ltr" placeholder="••••••••" autocomplete="new-password" required>
+            <button type="button" class="field-btn js-pass-toggle" aria-label="نمایش رمز" aria-pressed="false"><i class="bi bi-eye"></i></button>
+          </div>
+          <div class="pass-meter js-pass-meter" data-for="#regPass" data-level="0" aria-live="polite">
+            <span></span><span></span><span></span><span></span><span class="pass-meter-label"></span>
+          </div>
+          <ul class="pass-rules js-pass-rules" data-for="#regPass">
+            <li data-rule="length"><i class="bi bi-circle"></i> حداقل ۸ کاراکتر</li>
+            <li data-rule="number"><i class="bi bi-circle"></i> دست&zwnj;کم یک عدد</li>
+            <li data-rule="case"><i class="bi bi-circle"></i> حرف کوچک و بزرگ انگلیسی</li>
+            <li data-rule="symbol"><i class="bi bi-circle"></i> یک نماد مثل ! یا @</li>
+          </ul>
+          <div class="invalid-feedback">رمز عبور باید حداقل «خوب» باشد.</div>
+        </div>
+        <div class="mb-4">
+          <label class="form-label-clay" for="regPass2">تکرار رمز عبور</label>
+          <div class="field">
+            <i class="bi bi-lock field-icon"></i>
+            <input type="password" class="form-control field-input" id="regPass2" name="regPass2" dir="ltr" placeholder="••••••••" autocomplete="new-password" required data-match="#regPass">
+            <button type="button" class="field-btn js-pass-toggle" aria-label="نمایش رمز" aria-pressed="false"><i class="bi bi-eye"></i></button>
+          </div>
+          <div class="invalid-feedback">تکرار رمز با رمز عبور یکسان نیست.</div>
+        </div>
+        <div class="form-check mb-6">
+          <input class="form-check-input check-clay" type="checkbox" id="regTerms" name="terms" required>
+          <label class="form-check-label" for="regTerms"><a href="help.html#terms" class="auth-link" target="_blank">قوانین و شرایط</a> را خوانده&zwnj;ام و می&zwnj;پذیرم.</label>
+          <div class="invalid-feedback">برای ادامه باید قوانین را بپذیرید.</div>
+        </div>
+        <button type="submit" class="btn btn-coral btn-lg w-full auth-submit"><i class="bi bi-person-plus"></i> ثبت&zwnj;نام</button>
+      </form>
+
+      <div class="auth-divider">یا ثبت&zwnj;نام با</div>
+      <div class="social-row">
+        <button type="button" class="btn btn-clay js-social" data-provider="گوگل"><i class="bi bi-google"></i> گوگل</button>
+        <button type="button" class="btn btn-clay js-social" data-provider="گیت&zwnj;هاب"><i class="bi bi-github"></i> گیت&zwnj;هاب</button>
+      </div>
+
+      <p class="auth-switch">قبلاً ثبت&zwnj;نام کرده&zwnj;اید؟ <a href="login.html" class="auth-link">وارد شوید</a></p>
+    </div>
+
+    <footer class="auth-foot">
+      <span>© ۱۴۰۵ شنل - همه&zwnj;ی حقوق محفوظ است.</span>
+      <span><a href="help.html">پشتیبانی</a> | <a href="help.html#privacy">حریم خصوصی</a></span>
+    </footer>
+  </main>
+
+  <!-- ============ ستون تصویر (فقط دسکتاپ؛ زیر ۹۹۲ پیکسل پنهان می&zwnj;شود) ============ -->
+  <aside class="auth-side" aria-hidden="true">
+    <div class="side-copy">
+      <h2>به جمع ما بپیوندید</h2>
+      <p>با یک حساب رایگان، همه&zwnj;ی ابزارهای پنل در اختیار شماست.</p>
+      <ul class="side-list">
+        <li><i class="bi bi-lightning-charge-fill"></i> راه&zwnj;اندازی در کمتر از یک دقیقه</li>
+        <li><i class="bi bi-graph-up-arrow"></i> گزارش&zwnj;های لحظه&zwnj;ای و نمودارهای خوانا</li>
+        <li><i class="bi bi-people-fill"></i> کار گروهی با هم&zwnj;تیمی&zwnj;ها</li>
+      </ul>
+    </div>
+    <div class="auth-art">
+      <div class="art-card art-chart">
+        <small>بازدید این هفته</small>
+        <strong>۱۲٬۴۸۰</strong><span class="art-trend"><i class="bi bi-arrow-up-short"></i>۱۸٪</span>
+        <div class="art-bars">
+          <span style="--h:40%"></span><span style="--h:65%"></span><span style="--h:50%"></span><span style="--h:80%"></span><span style="--h:60%"></span><span style="--h:95%"></span>
+        </div>
+      </div>
+      <div class="art-card art-users">
+        <small>کاربران جدید</small>
+        <strong>+۲۴۰</strong>
+        <div class="avatar-group is-tight">
+          <span class="avatar avatar-sm is-circle"><img src="assets/img/avatars/sara.svg" alt=""></span><span class="avatar avatar-sm is-circle"><img src="assets/img/avatars/ali.svg" alt=""></span><span class="avatar avatar-sm is-circle"><img src="assets/img/avatars/negar.svg" alt=""></span><span class="avatar avatar-sm is-circle"><img src="assets/img/avatars/reza.svg" alt=""></span>
+        </div>
+      </div>
+      <div class="art-card art-badge"><i class="bi bi-shield-check"></i><span>اطلاعات شما نزد ما امن است</span></div>
+    </div>
+  </aside>
+
+</div>
+
+<!-- toast used by App.notify() -->
+<div class="toast-container fixed bottom-0 start-0 p-4">
+  <div id="appToast" class="toast items-center" role="status" aria-live="polite" aria-atomic="true">
+    <div class="flex">
+      <div class="toast-body"><i class="bi bi-check2-circle ms-1"></i> <span id="appToastText"></span></div>
+      <button type="button" class="btn-close ms-2 m-auto" aria-label="بستن" data-toast-dismiss></button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/vendor/preline/preline.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/auth.js"></script>
+</body>
+</html>
