@@ -3,7 +3,7 @@
 **Free, open-source Persian (Farsi) right-to-left admin dashboard template** with a soft "clay" look, light & dark themes and 44 ready pages, in two editions: **Bootstrap 5.3** and **Tailwind CSS 4**.
 
 قالب داشبورد مدیریتی **فارسی و راست‌چین، رایگان و متن‌باز** با ظاهر نرم «خمیری» (Claymorphism)، تم روشن و تیره و ۴۴ صفحه‌ی آماده، در دو نسخه‌ی **Bootstrap** و **Tailwind**.
-
+**🔗 Live demo / دموی زنده:** [Bootstrap edition](https://mehranmg.github.io/shenel-admin-dashboard/bootstrap/) · [Tailwind edition](https://mehranmg.github.io/shenel-admin-dashboard/tailwind/)
 ![Shenel dashboard - light theme](docs/screenshots/dashboard-light.webp)
 
 <p align="center">
